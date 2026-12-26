@@ -50,10 +50,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p extracted
-          unzip -o model-ayin.zip -d extracted
+          unzip -o model-ayin-system.zip -d extracted
           script="$(find extracted -name 'bedikat_ayin.py' -type f | head -n 1)"
           if [ -z "$script" ]; then
-            echo "bedikat_ayin.py not found in model-ayin.zip" >&2
+            echo "bedikat_ayin.py not found in model-ayin-system.zip" >&2
             find extracted -type f | head -n 100
             exit 1
           fi
