@@ -1,83 +1,51 @@
 name: Model Ayin Daily
-
 on:
   schedule:
-    # 08:00 Asia/Jerusalem, Tuesday-Saturday.
-    # GitHub cron runs in UTC, so trigger at both possible UTC hours
-    # (05:00 during daylight saving, 06:00 in winter) and let the
-    # guard step below run the job only at 08:00 Jerusalem time.
     - cron: "0 5 * * 2-6"
     - cron: "0 6 * * 2-6"
   workflow_dispatch:
-
 permissions:
-  contents: read
-
-concurrency:
-  group: model-ayin-daily
-  cancel-in-progress: false
-
+  contents: write
 jobs:
-  run:
+  scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    env:
+      FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
     steps:
-      - name: Check Jerusalem time
-        id: guard
+      - uses: actions/checkout@v4
+      - name: Gate to 08:00 Asia/Jerusalem
+        if: github.event_name == 'schedule'
         run: |
-          hour="$(TZ=Asia/Jerusalem date +%H)"
-          echo "Jerusalem hour: $hour"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$hour" = "08" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping: not 08:00 Asia/Jerusalem."
-          fi
-
-      - name: Check out repository
-        if: steps.guard.outputs.run == 'true'
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        if: steps.guard.outputs.run == 'true'
-        uses: actions/setup-python@v5
+          H=$(TZ=Asia/Jerusalem date +%H)
+          if [ "$H" != "08" ]; then echo "skip local hour $H"; echo "SKIP=1" >> $GITHUB_ENV; fi
+      - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        if: env.SKIP != '1'
         with:
-          python-version: "3.12"
-
-      - name: Unzip and run Model Ayin
-        if: steps.guard.outputs.run == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p extracted
-          unzip -o model-ayin-system.zip -d extracted
-          script="$(find extracted -name 'bedikat_ayin.py' -type f | head -n 1)"
-          if [ -z "$script" ]; then
-            echo "bedikat_ayin.py not found in model-ayin-system.zip" >&2
-            find extracted -type f | head -n 100
-            exit 1
-          fi
-          workdir="$(dirname "$script")"
-          echo "Running $script from $workdir"
-          if [ -f "$workdir/requirements.txt" ]; then
-            python -m pip install --upgrade pip
-            python -m pip install -r "$workdir/requirements.txt"
-          elif [ -f extracted/requirements.txt ]; then
-            python -m pip install --upgrade pip
-            python -m pip install -r extracted/requirements.txt
-          fi
-          mkdir -p /home/runner/workspace/stock-analysis/reports
-          cd "$workdir"
-          python bedikat_ayin.py create DAILY 2>&1 | tee "$GITHUB_WORKSPACE/model-ayin.log"
-
-      - name: Upload output artifact
-        if: always() && steps.guard.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
+          path: data/cache
+          key: ayin-bars-${{ github.run_id }}
+          restore-keys: ayin-bars-
+      - name: Test
+        if: env.SKIP != '1'
+        run: python tests/test_ayin.py
+      - name: Daily real-data run (sectors + scan + shadow + report)
+        if: env.SKIP != '1'
+        run: python main.py daily --universe data/universe.txt --top 30 --out output
+      - uses: actions/upload-artifact@v4
+        if: env.SKIP != '1'
         with:
           name: model-ayin-output-${{ github.run_id }}
-          path: |
-            extracted/
-            model-ayin.log
-            /home/runner/workspace/stock-analysis/reports/
-          if-no-files-found: warn
+          path: output/
           retention-days: 30
+      - name: Commit journal back
+        if: env.SKIP != '1'
+        run: |
+          git config user.name "model-ayin"
+          git config user.email "model-ayin@users.noreply.github.com"
+          git add journal/ output/report.md || true
+          git diff --cached --quiet || git commit -m "daily $(date -u +%F)"
+          git push || true
