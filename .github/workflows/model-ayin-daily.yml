@@ -66,6 +66,7 @@ jobs:
             python -m pip install --upgrade pip
             python -m pip install -r extracted/requirements.txt
           fi
+          mkdir -p /home/runner/workspace/stock-analysis/reports
           cd "$workdir"
           python bedikat_ayin.py create DAILY 2>&1 | tee "$GITHUB_WORKSPACE/model-ayin.log"
 
@@ -77,5 +78,6 @@ jobs:
           path: |
             extracted/
             model-ayin.log
+            /home/runner/workspace/stock-analysis/reports/
           if-no-files-found: warn
           retention-days: 30
