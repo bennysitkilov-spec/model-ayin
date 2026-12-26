@@ -1,0 +1,129 @@
+"""Model Ayin 1.1 scanner: separate Value / Breakout / News scores, P0-P3 gates.
+No single weighted score. Verdict can be NOT_DECIDED. Official close only."""
+from . import data, indicators as ind, api
+
+SECTOR_ETFS = {"XLK": "Technology", "XLC": "Communication", "XLY": "ConsumerDisc",
+               "XLP": "ConsumerStaples", "XLE": "Energy", "XLF": "Financials",
+               "XLV": "Health", "XLI": "Industrials", "XLB": "Materials",
+               "XLRE": "RealEstate", "XLU": "Utilities"}
+
+def sector_strength():
+    """Relative strength of sector ETFs vs SPY over 20/60/120d."""
+    spy = ind.closes(data.fetch_bars("SPY"))
+    out = {}
+    for etf, name in SECTOR_ETFS.items():
+        c = ind.closes(data.fetch_bars(etf))
+        if len(c) < 121 or len(spy) < 121:
+            out[etf] = {"sector": name, "status": "NA_NO_SOURCE"}; continue
+        rs = {f"rs{n}": round((ind.ret(c, n) - ind.ret(spy, n)) * 100, 2) for n in (20, 60, 120)}
+        out[etf] = {"sector": name, **rs,
+                    "score": round(sum(rs.values()) / 3, 2), "status": "OK"}
+    return dict(sorted(out.items(), key=lambda kv: -(kv[1].get("score") or -999)))
+
+def analyze(ticker, bars=None, fundamentals=None, news=None, cfg=None):
+    cfg = cfg or {}
+    min_price = cfg.get("min_price", 5); min_dvol = cfg.get("min_dollar_volume", 20e6)
+    bars = bars if bars is not None else data.fetch_bars(ticker)
+    r = {"ticker": ticker, "gates": {}, "scores": {}, "verdict": "NOT_DECIDED",
+         "source": "yahoo-chart", "as_of": bars[-1]["date"] if bars else None}
+    # P0 data integrity
+    if len(bars) < 210:
+        r["gates"]["P0"] = "BLOCK insufficient history"; return r
+    c = ind.closes(bars); price = c[-1]
+    dvol = ind.dollar_volume(bars)
+    if price < min_price or (dvol or 0) < min_dvol:
+        r["gates"]["P0"] = f"BLOCK liquidity price={price:.2f} dvol={dvol:,.0f}"; 
+        r["price"] = round(price, 2); return r
+    r["gates"]["P0"] = "OK"
+    sma20, sma50, sma200 = ind.sma(c, 20), ind.sma(c, 50), ind.sma(c, 200)
+    rsi, atr = ind.rsi(c), ind.atr(bars)
+    ph, vr = ind.prior_high(bars, 20), ind.volume_ratio(bars)
+    dd = ind.drawdown_52w(bars)
+    # Breakout score 0-100 (hypothesis thresholds, to be falsified by backtest/shadow)
+    bo, reasons = 0, []
+    if ph and price > ph * 1.005: bo += 35; reasons.append(f"close>{ph:.2f} prior20high")
+    if vr and vr >= 1.5: bo += 25; reasons.append(f"volume {vr:.2f}x")
+    elif vr and vr >= 1.2: bo += 10; reasons.append(f"volume {vr:.2f}x weak")
+    if price > sma20 > sma50: bo += 20; reasons.append("above SMA20>SMA50")
+    if rsi and 55 <= rsi <= 75: bo += 20; reasons.append(f"RSI {rsi:.1f}")
+    elif rsi and rsi > 75: reasons.append(f"RSI {rsi:.1f} extended")
+    # Value score: forward PE when available; else labelled price-proxy only
+    f = fundamentals if fundamentals is not None else data.fetch_fundamentals(ticker)
+    val, vreasons = 0, []
+    fpe = f.get("forward_pe")
+    if fpe:
+        val += 50 if fpe < 15 else 35 if fpe < 20 else 20 if fpe < 30 else 5
+        vreasons.append(f"forwardPE {fpe:.1f}")
+    else:
+        vreasons.append("forwardPE NA_NO_SOURCE (proxy only)")
+    if dd is not None:
+        val += 25 if dd < -0.35 else 15 if dd < -0.20 else 5 if dd < -0.10 else 0
+        vreasons.append(f"drawdown52w {dd*100:.1f}%")
+    dev200 = price / sma200 - 1
+    if -0.25 < dev200 < 0.05: val += 25; vreasons.append(f"vsSMA200 {dev200*100:.1f}%")
+    # News score 0-3 + priced-in check
+    n = news if news is not None else data.fetch_news(ticker)
+    ret10 = ind.ret(c, 10) or 0
+    priced_in = bool(n["score"] >= 2 and ret10 > 0.08)
+    # Risk plan: R = max(2*ATR, 2% entry); reject risk > 8%; target 2R
+    risk = max(2 * atr, 0.02 * price) if atr else None
+    plan = None
+    if risk and risk / price <= 0.08:
+        plan = {"entry_ref": round(price, 2), "stop": round(price - risk, 2),
+                "target_2r": round(price + 2 * risk, 2), "risk_pct": round(risk / price * 100, 2),
+                "horizon_days": 20, "success": "+2R before -1R within 20 trading days"}
+        r["gates"]["P3"] = "OK"
+    else:
+        r["gates"]["P3"] = "BLOCK risk>8% or no ATR"
+    r["gates"]["P1"] = "OK" if fpe else "WARN value unverified (no forward PE)"
+    r["gates"]["P2"] = "OK" if n["status"] == "OK" else "WARN news NA_NO_SOURCE"
+    r.update(price=round(price, 2), sma20=round(sma20, 2), sma50=round(sma50, 2),
+             sma200=round(sma200, 2), rsi=round(rsi, 1) if rsi else None,
+             atr=round(atr, 2) if atr else None, volume_ratio=round(vr, 2) if vr else None,
+             base_volume_ratio=round(ind.base_volume_ratio(bars), 2) if ind.base_volume_ratio(bars) else None,
+             drawdown_52w_pct=round(dd * 100, 1) if dd is not None else None,
+             dollar_volume=round(dvol), sector=f.get("sector"), market_cap=f.get("market_cap"),
+             forward_pe=fpe, plan=plan)
+    r["scores"] = {"breakout": bo, "value": val, "news": n["score"]}
+    r["reasons"] = {"breakout": reasons, "value": vreasons,
+                    "news_items": [i["title"] for i in n["items"][:3]],
+                    "news_priced_in": priced_in}
+    # Verdict: AND gates, no compensation by average
+    if bo >= 80 and plan and not priced_in:
+        r["verdict"] = "BREAKOUT_CANDIDATE"
+    elif val >= 60 and bo >= 40 and plan:
+        r["verdict"] = "CHEAP_WATCH"
+    elif bo >= 55 and plan:
+        r["verdict"] = "WATCH"
+    else:
+        r["verdict"] = "NO_SIGNAL"
+    return r
+
+def scan(tickers, cfg=None, with_news=True, enrich_top=30):
+    """Two-pass: fast price-only pass over universe, then enrich top candidates
+    with news + fundamentals + SEC EDGAR + optional Finnhub. Avoids 626x slow calls."""
+    results, errors = [], []
+    empty_news = {"status": "SKIPPED", "items": [], "score": 0}
+    for t in tickers:
+        try:
+            results.append(analyze(t, cfg=cfg, fundamentals={}, news=empty_news))
+        except Exception as e:
+            errors.append({"ticker": t, "error": type(e).__name__, "detail": str(e)[:120]})
+    rank = {"BREAKOUT_CANDIDATE": 0, "CHEAP_WATCH": 1, "WATCH": 2, "NO_SIGNAL": 3, "NOT_DECIDED": 4}
+    def key(r):
+        return (rank.get(r["verdict"], 9),
+                -(r["scores"].get("breakout", 0) + r["scores"].get("value", 0)))
+    results.sort(key=key)
+    if with_news:
+        for i, r in enumerate(results[:enrich_top]):
+            if r["gates"].get("P0") != "OK":
+                continue
+            try:
+                enriched = analyze(r["ticker"], cfg=cfg)
+                enriched["sec"] = api.sec_recent_filings(r["ticker"])
+                enriched["finnhub"] = api.finnhub_quote(r["ticker"])
+                results[i] = enriched
+            except Exception as e:
+                errors.append({"ticker": r["ticker"], "error": "enrich:" + type(e).__name__})
+        results.sort(key=key)
+    return {"results": results, "errors": errors}

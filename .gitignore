@@ -1,0 +1,4 @@
+data/cache/
+output/*.json
+__pycache__/
+*.pyc
