@@ -32,3 +32,13 @@ Muse מנהל, ChatGPT+Claude ביקורת עיוורת. אין כניסה בל�
   שם `FINNHUB_API_KEY`, ערך המפתח מהחשבון. בלי מפתח מסומן NA_NO_KEY והמערכת רצה על המקורות החינמיים.
   אופציונלי גם `SEC_USER_AGENT` עם שם ומייל ל-EDGAR. מפתחות לעולם לא נכנסים לקוד/למאגר.
 - GitHub Actions: שלישי-שבת 08:00 Asia/Jerusalem, טסטים, daily, artifact 30 יום, commit יומן+דוח חזרה למאגר.
+
+## מודל ע 2.0 — מקצועי, 24 מקורות
+ראה `SOURCES.md`. פקודות חדשות:
+    python main.py sources
+    python main.py dossier --ticker HII --portfolio-value 386623 --out output
+מקורות: Yahoo/SEC EDGAR+XBRL+Form4/FINRA שורט/אופציות/חדשות כפולות/
+StockTwits/מאקרו FRED-Treasury-BLS-CBOE/הקשר שוק, ועוד.
+TradingView/X קישור בלבד (אין API חינמי לגיטימי), borrow ידני,
+Finnhub/AlphaVantage/FMP רק עם מפתח דלה ב-GitHub Secrets.
+המודל לא יורש הרשאות Muse/דפדפן; אין "גישה בלתי מוגבלת".
