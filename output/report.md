@@ -1,41 +1,36 @@
-# מודל ע — דוח יומי 2026-12-26 06:33 UTC
+# מודל ע — דוח יומי 2026-12-29 06:29 UTC
 
 פסק קודם: רשימת מועמדות בלבד, לא הוראת קנייה. אישור/ביטול בסגירה רשמית בלבד.
 
 ## סקטורים (חוזק יחסי מול SPY)
 
-- Communication (XLC): RS20 +8.75 RS60 +9.33 RS120 +7.44
-- Energy (XLE): RS20 -1.00 RS60 +4.24 RS120 +15.49
-- Health (XLV): RS20 -4.42 RS60 +10.81 RS120 +11.66
-- RealEstate (XLRE): RS20 +0.37 RS60 +14.11 RS120 +2.89
-- ConsumerStaples (XLP): RS20 -6.21 RS60 +14.17 RS120 +7.08
+- Communication (XLC): RS20 +7.47 RS60 +9.78 RS120 +7.93
+- Health (XLV): RS20 -2.89 RS60 +12.57 RS120 +12.96
+- RealEstate (XLRE): RS20 +1.61 RS60 +15.15 RS120 +4.54
+- ConsumerStaples (XLP): RS20 -4.42 RS60 +15.29 RS120 +7.92
+- Energy (XLE): RS20 -0.04 RS60 +3.04 RS120 +13.81
 
 ## מועמדות
 
-1. **BSX** $47.05 WATCH פריצה 75 ערך 50 חדשות 0 | ביטול $44.42 יעד $52.31 | as_of 2026-12-24 מקור yahoo-chart
-2. **DOX** $47.25 WATCH פריצה 55 ערך 50 חדשות 2 | ביטול $44.76 יעד $52.24 | as_of 2026-12-24 מקור yahoo-chart
-3. **HWM** $249.84 WATCH פריצה 75 ערך 30 חדשות 0 | ביטול $236.24 יעד $277.04 | as_of 2026-12-24 מקור yahoo-chart
-4. **EPD** $38.17 WATCH פריצה 75 ערך 25 חדשות 0 | ביטול $36.82 יעד $40.87 | as_of 2026-12-24 מקור yahoo-chart
-5. **INVH** $28.29 WATCH פריצה 75 ערך 25 חדשות 0 | ביטול $27.43 יעד $30.02 | as_of 2026-12-24 מקור yahoo-chart
-6. **IRT** $16.04 WATCH פריצה 75 ערך 25 חדשות 0 | ביטול $15.44 יעד $17.25 | as_of 2026-12-24 מקור yahoo-chart
-7. **TRMB** $58.29 WATCH פריצה 55 ערך 40 חדשות 2 | ביטול $55.1 יעד $64.66 | as_of 2026-12-24 מקור yahoo-chart
-8. **CPT** $101.76 WATCH פריצה 55 ערך 30 חדשות 0 | ביטול $98.33 יעד $108.62 | as_of 2026-12-24 מקור yahoo-chart
-9. **ATI** $224.32 WATCH פריצה 75 ערך 0 חדשות 0 | ביטול $210.12 יעד $252.71 | as_of 2026-12-24 מקור yahoo-chart
-10. **DIS** $136.27 WATCH פריצה 75 ערך 0 חדשות 3 | ביטול $131.06 יעד $146.69 | as_of 2026-12-24 מקור yahoo-chart
-11. **GE** $360.12 WATCH פריצה 75 ערך 0 חדשות 1 | ביטול $340.4 יעד $399.57 | as_of 2026-12-24 מקור yahoo-chart
-12. **KMI** $34.06 WATCH פריצה 75 ערך 0 חדשות 0 | ביטול $32.66 יעד $36.87 | as_of 2026-12-24 מקור yahoo-chart
-13. **RTX** $211.38 WATCH פריצה 75 ערך 0 חדשות 3 | ביטול $203.45 יעד $227.24 | as_of 2026-12-24 מקור yahoo-chart
-14. **SBRA** $22.65 WATCH פריצה 75 ערך 0 חדשות 0 | ביטול $21.82 יעד $24.31 | as_of 2026-12-24 מקור yahoo-chart
-15. **UDR** $38.71 WATCH פריצה 75 ערך 0 חדשות 0 | ביטול $37.51 יעד $41.12 | as_of 2026-12-24 מקור yahoo-chart
-16. **VTR** $93.13 WATCH פריצה 75 ערך 0 חדשות 1 | ביטול $89.33 יעד $100.73 | as_of 2026-12-24 מקור yahoo-chart
-17. **WELL** $266.81 WATCH פריצה 75 ערך 0 חדשות 0 | ביטול $257.48 יעד $285.46 | as_of 2026-12-24 מקור yahoo-chart
-18. **AHR** $66.31 WATCH פריצה 55 ערך 0 חדשות 2 | ביטול $63.7 יעד $71.53 | as_of 2026-12-24 מקור yahoo-chart
-19. **AMT** $204.29 WATCH פריצה 55 ערך 0 חדשות 1 | ביטול $197.12 יעד $218.62 | as_of 2026-12-24 מקור yahoo-chart
-20. **CCI** $91.89 WATCH פריצה 55 ערך 0 חדשות 1 | ביטול $87.9 יעד $99.87 | as_of 2026-12-24 מקור yahoo-chart
+1. **TPR** $130.84 WATCH פריצה 65 ערך 40 חדשות 0 | ביטול $122.23 יעד $148.06 | as_of 2026-12-28 מקור yahoo-chart
+2. **CVLT** $187.38 WATCH פריצה 75 ערך 0 חדשות 0 | ביטול $173.84 יעד $214.47 | as_of 2026-12-28 מקור yahoo-chart
+3. **NUE** $278.66 WATCH פריצה 75 ערך 0 חדשות 3 | ביטול $262.88 יעד $310.21 | as_of 2026-12-28 מקור yahoo-chart
+4. **DHC** $8.43 NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+5. **DPC** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+6. **HAWK** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+7. **HONA** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+8. **HTGC** $16.17 NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+9. **INIO** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+10. **LFTO** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+11. **MBGL** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+12. **MMED** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+13. **NLST** $6.25 NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+14. **SUNB** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
+15. **VYLR** $None NOT_DECIDED פריצה None ערך None חדשות None | ביטול $None יעד $None | as_of 2026-12-28 מקור yahoo-chart
 
 ## Shadow / יומן
 
-- {'rows': 24, 'checked': 0, 'resolved': 0, 'note': 'no resolved shadow signals yet'}
+- {'rows': 27, 'checked': 24, 'resolved': 0, 'note': 'no resolved shadow signals yet'}
 
 ## מקורות וחוסרים
 
