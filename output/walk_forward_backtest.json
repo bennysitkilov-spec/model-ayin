@@ -1,0 +1,632 @@
+{
+  "generated_at_utc": "2027-01-01T15:17:49+00:00",
+  "test_years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "train_years_per_fold": 3,
+  "base_cost_pct_per_side": 0.1,
+  "horizon_bars": 20,
+  "universe_size": 626,
+  "tickers_fetched": 614,
+  "coverage": 0.9808,
+  "errors": [
+    {
+      "ticker": "AGLT",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "DPC",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "HAWK",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "HONA",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "INFQ",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "INIO",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "LFTO",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "MBGL",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "MMED",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "SUNB",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "VRNS",
+      "error": "too_few_bars"
+    },
+    {
+      "ticker": "VYLR",
+      "error": "too_few_bars"
+    }
+  ],
+  "folds": [
+    {
+      "test_year": 2022,
+      "train_years": [
+        2019,
+        2021
+      ],
+      "train_x1": {
+        "n": 2973,
+        "expectancy_r": 0.0604,
+        "total_r": 179.63,
+        "win_rate": 0.4497,
+        "profit_factor": 1.114,
+        "max_drawdown_r": 132.83,
+        "max_consecutive_losses": 73,
+        "median_r": -0.5497,
+        "stdev_r": 1.2306
+      },
+      "model": {
+        "x1": {
+          "n": 618,
+          "expectancy_r": -0.112,
+          "total_r": -69.19,
+          "win_rate": 0.3819,
+          "profit_factor": 0.798,
+          "max_drawdown_r": 99.13,
+          "max_consecutive_losses": 32,
+          "median_r": -0.8279,
+          "stdev_r": 1.1166
+        },
+        "x2": {
+          "n": 618,
+          "expectancy_r": -0.1495,
+          "total_r": -92.42,
+          "win_rate": 0.3754,
+          "profit_factor": 0.742,
+          "max_drawdown_r": 113.06,
+          "max_consecutive_losses": 32,
+          "median_r": -0.8653,
+          "stdev_r": 1.1174
+        },
+        "x3": {
+          "n": 618,
+          "expectancy_r": -0.1871,
+          "total_r": -115.65,
+          "win_rate": 0.3673,
+          "profit_factor": 0.69,
+          "max_drawdown_r": 129.49,
+          "max_consecutive_losses": 32,
+          "median_r": -0.9027,
+          "stdev_r": 1.1184
+        }
+      },
+      "breakout_only": {
+        "x1": {
+          "n": 1548,
+          "expectancy_r": -0.0655,
+          "total_r": -101.35,
+          "win_rate": 0.3966,
+          "profit_factor": 0.885,
+          "max_drawdown_r": 323.07,
+          "max_consecutive_losses": 77,
+          "median_r": -1.0256,
+          "stdev_r": 1.1853
+        },
+        "x2": {
+          "n": 1548,
+          "expectancy_r": -0.1031,
+          "total_r": -159.59,
+          "win_rate": 0.3902,
+          "profit_factor": 0.826,
+          "max_drawdown_r": 348.33,
+          "max_consecutive_losses": 77,
+          "median_r": -1.0513,
+          "stdev_r": 1.1859
+        },
+        "x3": {
+          "n": 1548,
+          "expectancy_r": -0.1407,
+          "total_r": -217.84,
+          "win_rate": 0.3844,
+          "profit_factor": 0.772,
+          "max_drawdown_r": 373.59,
+          "max_consecutive_losses": 77,
+          "median_r": -1.0769,
+          "stdev_r": 1.1866
+        }
+      },
+      "spy_buy_hold": {
+        "return_pct": -18.18,
+        "max_drawdown_pct": 24.5,
+        "n_days": 251
+      },
+      "universe_equal_weight_buy_hold": {
+        "return_pct": -12.38,
+        "max_drawdown_pct": 23.32,
+        "n_days": 251
+      }
+    },
+    {
+      "test_year": 2023,
+      "train_years": [
+        2020,
+        2022
+      ],
+      "train_x1": {
+        "n": 2583,
+        "expectancy_r": 0.001,
+        "total_r": 2.61,
+        "win_rate": 0.4212,
+        "profit_factor": 1.002,
+        "max_drawdown_r": 132.83,
+        "max_consecutive_losses": 73,
+        "median_r": -1.0252,
+        "stdev_r": 1.2148
+      },
+      "model": {
+        "x1": {
+          "n": 1198,
+          "expectancy_r": 0.1097,
+          "total_r": 131.44,
+          "win_rate": 0.4416,
+          "profit_factor": 1.215,
+          "max_drawdown_r": 116.55,
+          "max_consecutive_losses": 25,
+          "median_r": -0.3459,
+          "stdev_r": 1.2525
+        },
+        "x2": {
+          "n": 1198,
+          "expectancy_r": 0.0665,
+          "total_r": 79.72,
+          "win_rate": 0.4349,
+          "profit_factor": 1.124,
+          "max_drawdown_r": 131.39,
+          "max_consecutive_losses": 25,
+          "median_r": -0.3875,
+          "stdev_r": 1.2527
+        },
+        "x3": {
+          "n": 1198,
+          "expectancy_r": 0.0234,
+          "total_r": 27.99,
+          "win_rate": 0.429,
+          "profit_factor": 1.042,
+          "max_drawdown_r": 163.91,
+          "max_consecutive_losses": 25,
+          "median_r": -0.4372,
+          "stdev_r": 1.253
+        }
+      },
+      "breakout_only": {
+        "x1": {
+          "n": 2307,
+          "expectancy_r": 0.169,
+          "total_r": 389.85,
+          "win_rate": 0.4686,
+          "profit_factor": 1.342,
+          "max_drawdown_r": 188.78,
+          "max_consecutive_losses": 57,
+          "median_r": -0.1926,
+          "stdev_r": 1.272
+        },
+        "x2": {
+          "n": 2307,
+          "expectancy_r": 0.1252,
+          "total_r": 288.78,
+          "win_rate": 0.4621,
+          "profit_factor": 1.242,
+          "max_drawdown_r": 209.9,
+          "max_consecutive_losses": 57,
+          "median_r": -0.2349,
+          "stdev_r": 1.2728
+        },
+        "x3": {
+          "n": 2307,
+          "expectancy_r": 0.0814,
+          "total_r": 187.71,
+          "win_rate": 0.4556,
+          "profit_factor": 1.15,
+          "max_drawdown_r": 244.26,
+          "max_consecutive_losses": 57,
+          "median_r": -0.2731,
+          "stdev_r": 1.2739
+        }
+      },
+      "spy_buy_hold": {
+        "return_pct": 26.18,
+        "max_drawdown_pct": 9.97,
+        "n_days": 250
+      },
+      "universe_equal_weight_buy_hold": {
+        "return_pct": 30.43,
+        "max_drawdown_pct": 15.05,
+        "n_days": 250
+      }
+    },
+    {
+      "test_year": 2024,
+      "train_years": [
+        2021,
+        2023
+      ],
+      "train_x1": {
+        "n": 2743,
+        "expectancy_r": 0.0509,
+        "total_r": 139.57,
+        "win_rate": 0.4331,
+        "profit_factor": 1.096,
+        "max_drawdown_r": 145.56,
+        "max_consecutive_losses": 35,
+        "median_r": -0.4868,
+        "stdev_r": 1.2264
+      },
+      "model": {
+        "x1": {
+          "n": 1286,
+          "expectancy_r": 0.2023,
+          "total_r": 260.17,
+          "win_rate": 0.4876,
+          "profit_factor": 1.423,
+          "max_drawdown_r": 47.07,
+          "max_consecutive_losses": 26,
+          "median_r": -0.1095,
+          "stdev_r": 1.2662
+        },
+        "x2": {
+          "n": 1286,
+          "expectancy_r": 0.158,
+          "total_r": 203.22,
+          "win_rate": 0.4829,
+          "profit_factor": 1.316,
+          "max_drawdown_r": 51.26,
+          "max_consecutive_losses": 26,
+          "median_r": -0.1491,
+          "stdev_r": 1.266
+        },
+        "x3": {
+          "n": 1286,
+          "expectancy_r": 0.1137,
+          "total_r": 146.26,
+          "win_rate": 0.4767,
+          "profit_factor": 1.217,
+          "max_drawdown_r": 57.52,
+          "max_consecutive_losses": 26,
+          "median_r": -0.1861,
+          "stdev_r": 1.2658
+        }
+      },
+      "breakout_only": {
+        "x1": {
+          "n": 2468,
+          "expectancy_r": 0.0706,
+          "total_r": 174.31,
+          "win_rate": 0.44,
+          "profit_factor": 1.131,
+          "max_drawdown_r": 148.71,
+          "max_consecutive_losses": 45,
+          "median_r": -0.5905,
+          "stdev_r": 1.2577
+        },
+        "x2": {
+          "n": 2468,
+          "expectancy_r": 0.0238,
+          "total_r": 58.81,
+          "win_rate": 0.4356,
+          "profit_factor": 1.042,
+          "max_drawdown_r": 200.84,
+          "max_consecutive_losses": 45,
+          "median_r": -0.6399,
+          "stdev_r": 1.2577
+        },
+        "x3": {
+          "n": 2468,
+          "expectancy_r": -0.023,
+          "total_r": -56.69,
+          "win_rate": 0.4271,
+          "profit_factor": 0.961,
+          "max_drawdown_r": 260.17,
+          "max_consecutive_losses": 45,
+          "median_r": -0.7035,
+          "stdev_r": 1.2579
+        }
+      },
+      "spy_buy_hold": {
+        "return_pct": 24.89,
+        "max_drawdown_pct": 8.41,
+        "n_days": 252
+      },
+      "universe_equal_weight_buy_hold": {
+        "return_pct": 24.03,
+        "max_drawdown_pct": 9.01,
+        "n_days": 252
+      }
+    },
+    {
+      "test_year": 2025,
+      "train_years": [
+        2022,
+        2024
+      ],
+      "train_x1": {
+        "n": 3091,
+        "expectancy_r": 0.1029,
+        "total_r": 318.22,
+        "win_rate": 0.4484,
+        "profit_factor": 1.203,
+        "max_drawdown_r": 134.48,
+        "max_consecutive_losses": 32,
+        "median_r": -0.3094,
+        "stdev_r": 1.2382
+      },
+      "model": {
+        "x1": {
+          "n": 1065,
+          "expectancy_r": 0.0586,
+          "total_r": 62.37,
+          "win_rate": 0.4423,
+          "profit_factor": 1.112,
+          "max_drawdown_r": 100.34,
+          "max_consecutive_losses": 21,
+          "median_r": -0.4635,
+          "stdev_r": 1.2317
+        },
+        "x2": {
+          "n": 1065,
+          "expectancy_r": 0.0176,
+          "total_r": 18.71,
+          "win_rate": 0.4319,
+          "profit_factor": 1.032,
+          "max_drawdown_r": 111.94,
+          "max_consecutive_losses": 21,
+          "median_r": -0.5033,
+          "stdev_r": 1.2322
+        },
+        "x3": {
+          "n": 1065,
+          "expectancy_r": -0.0234,
+          "total_r": -24.95,
+          "win_rate": 0.4207,
+          "profit_factor": 0.959,
+          "max_drawdown_r": 123.59,
+          "max_consecutive_losses": 21,
+          "median_r": -0.543,
+          "stdev_r": 1.2328
+        }
+      },
+      "breakout_only": {
+        "x1": {
+          "n": 2382,
+          "expectancy_r": 0.0169,
+          "total_r": 40.16,
+          "win_rate": 0.4249,
+          "profit_factor": 1.031,
+          "max_drawdown_r": 193.67,
+          "max_consecutive_losses": 52,
+          "median_r": -0.9079,
+          "stdev_r": 1.2267
+        },
+        "x2": {
+          "n": 2382,
+          "expectancy_r": -0.0244,
+          "total_r": -58.21,
+          "win_rate": 0.4186,
+          "profit_factor": 0.957,
+          "max_drawdown_r": 222.21,
+          "max_consecutive_losses": 52,
+          "median_r": -0.9641,
+          "stdev_r": 1.2274
+        },
+        "x3": {
+          "n": 2382,
+          "expectancy_r": -0.0657,
+          "total_r": -156.58,
+          "win_rate": 0.4139,
+          "profit_factor": 0.889,
+          "max_drawdown_r": 255.26,
+          "max_consecutive_losses": 52,
+          "median_r": -1.0106,
+          "stdev_r": 1.2282
+        }
+      },
+      "spy_buy_hold": {
+        "return_pct": 17.72,
+        "max_drawdown_pct": 18.76,
+        "n_days": 250
+      },
+      "universe_equal_weight_buy_hold": {
+        "return_pct": 25.54,
+        "max_drawdown_pct": 21.97,
+        "n_days": 250
+      }
+    },
+    {
+      "test_year": 2026,
+      "train_years": [
+        2023,
+        2025
+      ],
+      "train_x1": {
+        "n": 3496,
+        "expectancy_r": 0.1209,
+        "total_r": 422.63,
+        "win_rate": 0.4548,
+        "profit_factor": 1.238,
+        "max_drawdown_r": 128.48,
+        "max_consecutive_losses": 26,
+        "median_r": -0.3092,
+        "stdev_r": 1.2546
+      },
+      "model": {
+        "x1": {
+          "n": 1063,
+          "expectancy_r": 0.0547,
+          "total_r": 58.15,
+          "win_rate": 0.4318,
+          "profit_factor": 1.104,
+          "max_drawdown_r": 56.43,
+          "max_consecutive_losses": 22,
+          "median_r": -0.4831,
+          "stdev_r": 1.2319
+        },
+        "x2": {
+          "n": 1063,
+          "expectancy_r": 0.0175,
+          "total_r": 18.64,
+          "win_rate": 0.4299,
+          "profit_factor": 1.032,
+          "max_drawdown_r": 64.01,
+          "max_consecutive_losses": 22,
+          "median_r": -0.5369,
+          "stdev_r": 1.2318
+        },
+        "x3": {
+          "n": 1063,
+          "expectancy_r": -0.0196,
+          "total_r": -20.87,
+          "win_rate": 0.4224,
+          "profit_factor": 0.965,
+          "max_drawdown_r": 79.34,
+          "max_consecutive_losses": 22,
+          "median_r": -0.5632,
+          "stdev_r": 1.2318
+        }
+      },
+      "breakout_only": {
+        "x1": {
+          "n": 2272,
+          "expectancy_r": 0.0461,
+          "total_r": 104.63,
+          "win_rate": 0.4274,
+          "profit_factor": 1.085,
+          "max_drawdown_r": 111.47,
+          "max_consecutive_losses": 25,
+          "median_r": -0.8014,
+          "stdev_r": 1.2522
+        },
+        "x2": {
+          "n": 2272,
+          "expectancy_r": 0.0077,
+          "total_r": 17.53,
+          "win_rate": 0.4243,
+          "profit_factor": 1.014,
+          "max_drawdown_r": 124.96,
+          "max_consecutive_losses": 25,
+          "median_r": -0.8454,
+          "stdev_r": 1.2519
+        },
+        "x3": {
+          "n": 2272,
+          "expectancy_r": -0.0306,
+          "total_r": -69.57,
+          "win_rate": 0.4173,
+          "profit_factor": 0.948,
+          "max_drawdown_r": 170.15,
+          "max_consecutive_losses": 26,
+          "median_r": -0.8797,
+          "stdev_r": 1.2518
+        }
+      },
+      "spy_buy_hold": {
+        "return_pct": 7.26,
+        "max_drawdown_pct": 11.62,
+        "n_days": 251
+      },
+      "universe_equal_weight_buy_hold": {
+        "return_pct": 20.97,
+        "max_drawdown_pct": 9.68,
+        "n_days": 251
+      }
+    }
+  ],
+  "pooled_out_of_sample": {
+    "model": {
+      "x1": {
+        "n": 5230,
+        "expectancy_r": 0.0847,
+        "total_r": 442.95,
+        "win_rate": 0.444,
+        "profit_factor": 1.165,
+        "max_drawdown_r": 134.48,
+        "max_consecutive_losses": 32,
+        "median_r": -0.359,
+        "stdev_r": 1.2356
+      },
+      "x2": {
+        "n": 5230,
+        "expectancy_r": 0.0436,
+        "total_r": 227.87,
+        "win_rate": 0.438,
+        "profit_factor": 1.081,
+        "max_drawdown_r": 192.5,
+        "max_consecutive_losses": 32,
+        "median_r": -0.3975,
+        "stdev_r": 1.2356
+      },
+      "x3": {
+        "n": 5230,
+        "expectancy_r": 0.0024,
+        "total_r": 12.79,
+        "win_rate": 0.4304,
+        "profit_factor": 1.004,
+        "max_drawdown_r": 250.63,
+        "max_consecutive_losses": 32,
+        "median_r": -0.4419,
+        "stdev_r": 1.2357
+      }
+    },
+    "breakout_only": {
+      "x1": {
+        "n": 10977,
+        "expectancy_r": 0.0554,
+        "total_r": 607.6,
+        "win_rate": 0.434,
+        "profit_factor": 1.103,
+        "max_drawdown_r": 323.07,
+        "max_consecutive_losses": 77,
+        "median_r": -0.6425,
+        "stdev_r": 1.245
+      },
+      "x2": {
+        "n": 10977,
+        "expectancy_r": 0.0134,
+        "total_r": 147.32,
+        "win_rate": 0.4287,
+        "profit_factor": 1.024,
+        "max_drawdown_r": 364.04,
+        "max_consecutive_losses": 77,
+        "median_r": -0.6813,
+        "stdev_r": 1.2453
+      },
+      "x3": {
+        "n": 10977,
+        "expectancy_r": -0.0285,
+        "total_r": -312.96,
+        "win_rate": 0.4222,
+        "profit_factor": 0.951,
+        "max_drawdown_r": 486.73,
+        "max_consecutive_losses": 77,
+        "median_r": -0.7182,
+        "stdev_r": 1.2457
+      }
+    },
+    "spy_buy_hold_compounded_return_pct": 62.8,
+    "universe_ew_buy_hold_compounded_return_pct": 115.26
+  }
+}
