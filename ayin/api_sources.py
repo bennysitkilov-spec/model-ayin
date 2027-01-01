@@ -458,3 +458,29 @@ def tradytics(symbol):  # noqa: F811
 
 FETCHERS.update({"alphavantage": alphavantage, "fmp": fmp,
                  "tiingo": tiingo, "tradytics": tradytics})
+
+
+# Alpha Vantage: GLOBAL_QUOTE primary (news sentiment was NA_EMPTY for the
+# top tickers; distinct URL also avoids the in-run cache key collision with
+# the news endpoint on the same /query path). News remains the fallback.
+def alphavantage(symbol):  # noqa: F811
+    def parse(p):
+        q = (p or {}).get("Global Quote") or {}
+        if not q.get("05. price"):
+            return None
+        data = {"price": q.get("05. price"),
+                "change_percent": q.get("10. change percent"),
+                "volume": q.get("06. volume")}
+        return data, q.get("07. latest trading day")
+    primary = _fetch("alphavantage", symbol,
+                     "https://www.alphavantage.co/query?function=GLOBAL_QUOTE", parse,
+                     params={"symbol": symbol, "apikey": _key("alphavantage")})
+    if primary["status"] == "OK":
+        return primary
+    return _with_fallback(primary, _orig_fetchers["alphavantage"](symbol))
+
+
+
+FETCHERS["alphavantage"] = alphavantage
+
+
