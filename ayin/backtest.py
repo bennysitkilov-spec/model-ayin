@@ -2,7 +2,9 @@
 signal uses bars[:t+1], entry = next open, stop-first on ambiguous days,
 costs both sides, per-ticker cooldown, chronological 60/20/20 split.
 Limitations: survivorship (current universe), Yahoo adjusted prices, no slippage beyond cost_pct."""
-from . import data, indicators as ind
+from . import data
+from .execution import evaluate_trade
+from . import indicators as ind
 
 def signal_at(bars, t):
     """Breakout score at close of day t using only data up to t."""
@@ -19,7 +21,6 @@ def signal_at(bars, t):
     if rsi is not None and 55 <= rsi <= 75: score += 20
     if score < 80 or not atr: return None
     risk = max(2 * atr, 0.02 * price)
-    if risk / price > 0.08: return None
     return {"score": score, "risk": risk, "base_volume_ratio": ind.base_volume_ratio(hist)}
 
 def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20, sector="UNKNOWN"):
@@ -29,30 +30,26 @@ def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20, sector="UNKNOWN"):
         sig = signal_at(bars, t)
         if not sig:
             t += 1; continue
-        entry = bars[t + 1]["open"]
         risk = sig["risk"]
-        # Re-check stop distance at the actual (next-open) entry: a gap down
-        # can push risk/entry past the 8% cap validated at signal close.
-        if not entry or entry <= 0 or risk <= 0 or risk / entry > 0.08:
-            t += 1; continue
-        stop, target = entry - risk, entry + 2 * risk
-        outcome, exit_i = None, t + horizon
-        for i in range(t + 1, t + 1 + horizon):
-            if bars[i]["low"] <= stop: outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] <= stop else -1.0), i; break
-            if bars[i]["high"] >= target: outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] >= target else 2.0), i; break
-        if outcome is None:
-            outcome = (bars[exit_i]["close"] - entry) / risk
-        outcome -= 2 * cost_pct * entry / risk
-        trades.append({"ticker": ticker, "sector": sector or "UNKNOWN", "risk_pct_of_entry": round(risk/entry, 6),
-                       "signal_date": bars[t]["date"], "entry_date": bars[t + 1]["date"],
-                       "entry": round(entry, 2), "stop": round(stop, 2), "target": round(target, 2),
-                       "outcome_r": round(outcome, 3), "exit_date": bars[exit_i]["date"],
-                       "base_volume_ratio": round(sig["base_volume_ratio"], 2)
-                       if sig["base_volume_ratio"] else None})
-        t = exit_i + 1  # cooldown: no overlapping trades per ticker
+        ev = evaluate_trade(bars[t]["date"], risk, bars[t+1:],
+            horizon=horizon, cost_pct=cost_pct)
+        if ev["status"] in ("PENDING", "OPEN"):
+            break
+        exit_i = next(j for j in range(t+1, len(bars))
+            if bars[j]["date"] == (ev["exit_date"] or ev["entry_date"]))
+        trades.append({"ticker": ticker, "signal_date": bars[t]["date"],
+            "entry_date": ev["entry_date"], "entry": round(ev["entry"],4), "stop": round(ev["stop"],4), "target": round(ev["target"],4), "risk": round(risk,4),
+            "exit_date": ev["exit_date"], "status": ev["status"], "stop": round(ev["stop"],4), "target": round(ev["target"],4),
+            "risk": round(risk,4), "risk_pct_of_entry": round(risk/ev["entry"],5),
+            "base_volume_ratio": sig.get("base_volume_ratio"),
+            "sector": sector, "score": sig.get("score"),
+            "outcome_r": (round(ev["outcome_r"],4)
+                if ev["outcome_r"] is not None else None)})
+        t = exit_i + 1
     return trades
 
 def _stats(trades):
+    trades=[t for t in trades if t.get("outcome_r") is not None]
     if not trades: return {"n": 0}
     rs = [t["outcome_r"] for t in trades]
     return {"n": len(rs), "expectancy_r": round(sum(rs) / len(rs), 3),
