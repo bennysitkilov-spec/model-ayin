@@ -1,0 +1,25 @@
+# Portfolio tickers (24, no quantities) - Finnhub realtime subscription
+SGOV
+QBTS
+O
+NU
+MRVL
+NVDA
+ORCL
+SMCI
+INTC
+TGT
+CLSK
+CRWV
+MRK
+SOFI
+MU
+GOOGL
+UNH
+NOW
+RKLB
+IBM
+ONDS
+MP
+NICE
+RARE
