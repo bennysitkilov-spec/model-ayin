@@ -58,8 +58,8 @@ def main():
         os.makedirs(args.out, exist_ok=True)
         sectors = scanner.sector_strength()
         out = scanner.scan(tickers)
-        for r in out["results"][:args.top]:
-            if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH"):
+        for r in out["results"]:  # ALL signals to journal+Shadow, not only top
+            if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH"):
                 journal.record(r)
         shadow = {**journal.update_outcomes(), **journal.summary()}
         md = report_mod.build(out, sectors, shadow, api.api_status())
@@ -72,8 +72,8 @@ def main():
         out = scanner.scan(tickers, with_news=not args.no_news)
         shown = out["results"][:args.top]
         if args.record:
-            for r in shown:
-                if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH"):
+            for r in out["results"]:  # ALL signals, not only shown/top
+                if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH"):
                     journal.record(r)
         print(json.dumps({"scanned": len(tickers), "errors": out["errors"],
                           "results": shown}, ensure_ascii=False, indent=2))

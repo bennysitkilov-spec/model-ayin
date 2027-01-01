@@ -1,6 +1,10 @@
+import os
 """Model Ayin 1.1 scanner: separate Value / Breakout / News scores, P0-P3 gates.
 No single weighted score. Verdict can be NOT_DECIDED. Official close only."""
 from . import data, indicators as ind, api, api_sources
+from .history_agent import history_agent
+from .quality_gates import liquidity_gate
+from .risk import kill_switch
 
 SECTOR_ETFS = {"XLK": "Technology", "XLC": "Communication", "XLY": "ConsumerDisc",
                "XLP": "ConsumerStaples", "XLE": "Energy", "XLF": "Financials",
@@ -97,7 +101,33 @@ def analyze(ticker, bars=None, fundamentals=None, news=None, cfg=None):
         r["verdict"] = "WATCH"
     else:
         r["verdict"] = "NO_SIGNAL"
+    quality = liquidity_gate(closes=[b["close"] for b in bars], volumes=[b["volume"] for b in bars], spread_pct=(f or {}).get("spread_pct"))
+    try:
+        hist = history_agent(bars)
+    except Exception as e:
+        hist = {"status": "NA_ERROR", "error": str(e)}
+    dd = os.environ.get("AYIN_PORTFOLIO_DRAWDOWN_PCT")
+    kill = kill_switch([r["price"]], portfolio_drawdown_pct=float(dd) if dd not in (None, "") else None)
+    if os.environ.get("AYIN_KILL_SWITCH") == "1":
+        kill = {**kill, "entries_allowed": False, "reasons": kill.get("reasons", []) + ["manual AYIN_KILL_SWITCH=1"]}
+    blocking = [x for x in quality["reasons"] if not x.startswith("NA:")]
+    quality["blocking_reasons"] = blocking  # NA spread is flagged, not silent
+    if r["verdict"] == "BREAKOUT_CANDIDATE" and blocking:
+        r["verdict"] = "BLOCKED_QUALITY"
+    if r["verdict"] == "BREAKOUT_CANDIDATE" and not kill.get("entries_allowed", True):
+        r["verdict"] = "BLOCKED_KILL_SWITCH"
+    r.update(quality=quality, history=hist, kill_switch=kill)
     return r
+
+SIGNAL_VERDICTS = ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH")
+
+def select_candidates(results, limit=30):
+    """Select BEFORE enrichment: P0-passed signals only, with backfill;
+    P0 failures / NO_SIGNAL never consume an enrichment slot."""
+    eligible = [r for r in results if r.get("gates", {}).get("P0") == "OK" and r.get("verdict") in SIGNAL_VERDICTS]
+    rank = {v: i for i, v in enumerate(SIGNAL_VERDICTS)}
+    eligible.sort(key=lambda r: (rank[r["verdict"]], -r["scores"].get("breakout", 0), -r["scores"].get("value", 0)))
+    return eligible[:limit] if limit else eligible
 
 def scan(tickers, cfg=None, with_news=True, enrich_top=30):
     """Two-pass: fast price-only pass over universe, then enrich top candidates
@@ -109,15 +139,15 @@ def scan(tickers, cfg=None, with_news=True, enrich_top=30):
             results.append(analyze(t, cfg=cfg, fundamentals={}, news=empty_news))
         except Exception as e:
             errors.append({"ticker": t, "error": type(e).__name__, "detail": str(e)[:120]})
-    rank = {"BREAKOUT_CANDIDATE": 0, "CHEAP_WATCH": 1, "WATCH": 2, "NO_SIGNAL": 3, "NOT_DECIDED": 4}
+    rank = {"BREAKOUT_CANDIDATE": 0, "CHEAP_WATCH": 1, "WATCH": 2, "BLOCKED_QUALITY": 3, "BLOCKED_KILL_SWITCH": 3, "NO_SIGNAL": 4, "NOT_DECIDED": 5}
     def key(r):
         return (rank.get(r["verdict"], 9),
                 -(r["scores"].get("breakout", 0) + r["scores"].get("value", 0)))
     results.sort(key=key)
     if with_news:
-        for i, r in enumerate(results[:enrich_top]):
-            if r["gates"].get("P0") != "OK":
-                continue
+        by_ticker = {r["ticker"]: i for i, r in enumerate(results)}
+        for r in select_candidates(results, enrich_top):
+            i = by_ticker[r["ticker"]]
             try:
                 enriched = analyze(r["ticker"], cfg=cfg)
                 enriched["sec"] = api.sec_recent_filings(r["ticker"])
@@ -130,10 +160,13 @@ def scan(tickers, cfg=None, with_news=True, enrich_top=30):
       
         # a failed source is an explicit NA record, not a scan failure.
         try:
-            api_summary = api_sources.enrich_candidates(results)
+            api_summary = api_sources.enrich_candidates(select_candidates(results, enrich_top))
         except Exception as e:
             errors.append({"ticker": "API_SOURCES", "error": type(e).__name__})
             api_summary = api_sources.summarize(results)
-        return {"results": results, "errors": errors,
-                "api_sources": api_summary,
-                "macro_fred": api_sources.fred_macro() if results else None}
+    try:
+        macro = api_sources.fred_macro() if results else None
+    except Exception as e:  # network failure must not kill scan
+        macro = {"status": "NA_NETWORK", "error": type(e).__name__}
+        errors.append({"ticker": "FRED_MACRO", "error": type(e).__name__})
+    return {"results": results, "errors": errors, "api_sources": api_summary, "macro_fred": macro}
