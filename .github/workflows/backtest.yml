@@ -17,17 +17,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
       - name: Regression tests (sector/stop/risk)
         run: python -m unittest discover -s tests -p "test_backtest_sector_stop_risk.py" -v
       - name: Run main.py backtest
         env:
           TICKERS: ${{ inputs.tickers }}
         run: |
+          set -o pipefail
           python main.py backtest --tickers "$TICKERS" | tee backtest.json
           echo '```json' >> "$GITHUB_STEP_SUMMARY"
           cat backtest.json >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: backtest-result
           path: backtest.json
+          if-no-files-found: ignore
