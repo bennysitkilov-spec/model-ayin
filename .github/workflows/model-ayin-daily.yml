@@ -11,10 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-      FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
       ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+      FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+      FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+      TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+      TRADYTICS_API_KEY: ${{ secrets.TRADYTICS_API_KEY }}
+      TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      AYIN_API_TOP_N: "5"
     steps:
       - uses: actions/checkout@v4
       - name: Gate to 08:00 Asia/Jerusalem
@@ -25,6 +31,9 @@ jobs:
       - uses: actions/setup-python@v5
         if: env.SKIP != '1'
         with: { python-version: "3.12" }
+      - name: Install dependencies
+        if: env.SKIP != '1'
+        run: pip install -r requirements.txt
       - uses: actions/cache@v4
         if: env.SKIP != '1'
         with:
@@ -33,10 +42,15 @@ jobs:
           restore-keys: ayin-bars-
       - name: Test
         if: env.SKIP != '1'
-        run: python tests/test_ayin.py
+        run: |
+          python tests/test_ayin.py
+          python -m unittest discover -s tests -p 'test_api_sources.py' -v
       - name: Daily real-data run (sectors + scan + shadow + report)
         if: env.SKIP != '1'
         run: python main.py daily --universe data/universe.txt --top 30 --out output
+      - name: Verify report uses all 8 API sources (no keys printed)
+        if: env.SKIP != '1'
+        run: python scripts/verify_api_report.py output/scan.json output/report.md
       - uses: actions/upload-artifact@v4
         if: env.SKIP != '1'
         with:
@@ -48,6 +62,6 @@ jobs:
         run: |
           git config user.name "model-ayin"
           git config user.email "model-ayin@users.noreply.github.com"
-          git add journal/ output/report.md || true
+          git add -f journal/ output/report.md output/scan.json || true
           git diff --cached --quiet || git commit -m "daily $(date -u +%F)"
           git push || true
