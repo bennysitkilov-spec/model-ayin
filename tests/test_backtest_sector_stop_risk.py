@@ -53,3 +53,12 @@ def test_run_ticker_entry_stop_target_and_risk_cap():
         assert tr["stop"] < tr["entry"] < tr["target"]
         assert 0 < tr["risk_pct_of_entry"] <= 0.08
         assert abs((tr["target"] - tr["entry"]) - 2 * (tr["entry"] - tr["stop"])) < 0.03
+
+import unittest
+class TestBacktestSectorStopRisk(unittest.TestCase):
+    test_tight_stop = lambda self: test_tight_stop_capped_to_sector_not_skipped()
+    test_unknown_sector = lambda self: test_unknown_sector_not_one_shared_bucket()
+    test_sector_remainder = lambda self: test_sector_remainder_too_small_still_skips()
+    test_entry_date = lambda self: test_capital_occupied_from_entry_date_not_signal()
+    test_run_ticker = lambda self: test_run_ticker_entry_stop_target_and_risk_cap()
+if __name__ == "__main__": unittest.main()
