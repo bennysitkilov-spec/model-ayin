@@ -96,8 +96,8 @@ def main():
                           "results": shown}, ensure_ascii=False, indent=2))
     elif args.cmd == "backtest":
         out = backtest.run(tickers, sectors=load_sectors(tickers))
-        sample = out.pop("sample_trades", [])
-        print(json.dumps({**out, "sample_trades": sample[:10]}, ensure_ascii=False, indent=2))
+        trades = out.pop("trades", [])
+        print(json.dumps({**out, "sample_trades": trades[:10]}, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
     main()
