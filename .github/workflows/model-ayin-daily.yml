@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: model-ayin-daily-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -23,6 +26,8 @@ jobs:
       AYIN_API_TOP_N: "5"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - name: Gate to 08:00 Asia/Jerusalem
         if: github.event_name == 'schedule'
         run: |
@@ -44,7 +49,12 @@ jobs:
         if: env.SKIP != '1'
         run: |
           python tests/test_ayin.py
-          python -m unittest discover -s tests -p 'test_api_sources.py' -v
+        run: pip install pytest && python -m pytest -q
+      - name: last_run guard
+        id: guard
+        run: |
+          today=$(TZ=Asia/Jerusalem date +%F)
+          if grep -qx "$today ${{ github.sha }}" journal/last_run.txt 2>/dev/null; then echo "skip=true" >> $GITHUB_OUTPUT; else echo "skip=false" >> $GITHUB_OUTPUT; fi
       - name: Daily real-data run (sectors + scan + shadow + report)
         if: env.SKIP != '1'
         run: python main.py daily --universe data/universe.txt --top 30 --out output
@@ -62,6 +72,7 @@ jobs:
         run: |
           git config user.name "model-ayin"
           git config user.email "model-ayin@users.noreply.github.com"
-          git add -f journal/ output/report.md output/scan.json || true
-          git diff --cached --quiet || git commit -m "daily $(date -u +%F)"
-          git push || true
+          printf "%s %s\n" "$(TZ=Asia/Jerusalem date +%F)" "${{ github.sha }}" > journal/last_run.txt
+          git add -f journal/ output/report.md output/scan.json
+          git diff --cached --quiet || git commit -m "daily $(TZ=Asia/Jerusalem date +%F)"
+          git push origin HEAD:${{ github.ref_name }}
