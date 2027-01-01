@@ -59,7 +59,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:35:48.135708+00:00",
+        "fetched_at": "2027-01-01T13:43:32.435071+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -68,14 +68,14 @@
         "price": 56.3,
         "prev_close": 50.03,
         "day_change_pct": 12.5325,
-        "fetched_at": "2027-01-01T13:35:48.383450+00:00"
+        "fetched_at": "2027-01-01T13:43:32.601173+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "FCX",
           "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:40:44+00:00",
+          "available_ts": "2027-01-01T13:48:20+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "empty or unusable payload",
@@ -87,7 +87,7 @@
           "source": "finnhub",
           "symbol": "FCX",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:44+00:00",
+          "available_ts": "2027-01-01T13:48:20+00:00",
           "provider_ts": "2026-12-31T21:00:00+00:00",
           "data": {
             "c": 56.3,
@@ -106,12 +106,21 @@
         {
           "source": "fmp",
           "symbol": "FCX",
-          "status": "NA_HTTP_402",
-          "available_ts": "2027-01-01T13:40:44+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:22+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "non-200 response",
-          "calls_used": 1,
+          "data": {
+            "price": 56.3,
+            "companyName": "Freeport-McMoRan Inc.",
+            "sector": "Basic Materials",
+            "industry": "Copper",
+            "marketCap": 80934620400,
+            "beta": 1.424,
+            "exchange": "NYSE",
+            "fallback_from": "NA_HTTP_402"
+          },
+          "reason": null,
+          "calls_used": 2,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -119,7 +128,7 @@
           "source": "fred",
           "symbol": "FCX",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "available_ts": "2027-01-01T13:48:23+00:00",
           "provider_ts": "2026-12-30",
           "data": {
             "series": {
@@ -147,7 +156,7 @@
           "source": "massive",
           "symbol": "FCX",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "available_ts": "2027-01-01T13:48:23+00:00",
           "provider_ts": "2026-12-31T02:00:00+00:00",
           "data": {
             "o": 55.8,
@@ -165,23 +174,37 @@
         {
           "source": "tiingo",
           "symbol": "FCX",
-          "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:40:46+00:00",
-          "provider_ts": null,
-          "data": null,
-          "reason": "empty or unusable payload",
-          "calls_used": 1,
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:24+00:00",
+          "provider_ts": "2026-12-31T00:00:00+00:00",
+          "data": {
+            "close": 56.3,
+            "adjClose": 56.3,
+            "open": 55.8,
+            "high": 57.5,
+            "low": 55.5,
+            "volume": 42542872,
+            "fallback_from": "NA_EMPTY"
+          },
+          "reason": null,
+          "calls_used": 2,
           "budget": 50,
           "min_interval_s": 1.0
         },
         {
           "source": "tradytics",
           "symbol": "FCX",
-          "status": "NA_ERROR",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:25+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "ConnectionError",
+          "data": {
+            "fields": {},
+            "keys": [
+              "data",
+              "meta"
+            ]
+          },
+          "reason": null,
           "calls_used": 1,
           "budget": 20,
           "min_interval_s": 2.0
@@ -190,7 +213,7 @@
           "source": "twelvedata",
           "symbol": "FCX",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "available_ts": "2027-01-01T13:48:25+00:00",
           "provider_ts": "2026-12-31",
           "data": {
             "close": "56.30000",
@@ -207,11 +230,14 @@
       ],
       "sources_used": [
         "finnhub",
+        "fmp",
         "fred",
         "massive",
+        "tiingo",
+        "tradytics",
         "twelvedata"
       ],
-      "available_ts": "2027-01-01T13:40:46+00:00"
+      "available_ts": "2027-01-01T13:48:25+00:00"
     },
     {
       "ticker": "EPD",
@@ -272,7 +298,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:35:58.302014+00:00",
+        "fetched_at": "2027-01-01T13:43:42.383131+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -281,14 +307,14 @@
         "price": 37.61,
         "prev_close": 38.2,
         "day_change_pct": -1.5445,
-        "fetched_at": "2027-01-01T13:35:58.462339+00:00"
+        "fetched_at": "2027-01-01T13:43:42.512794+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "EPD",
           "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:40:56+00:00",
+          "available_ts": "2027-01-01T13:48:33+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "empty or unusable payload",
@@ -300,7 +326,7 @@
           "source": "finnhub",
           "symbol": "EPD",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:57+00:00",
+          "available_ts": "2027-01-01T13:48:33+00:00",
           "provider_ts": "2026-12-31T21:00:00+00:00",
           "data": {
             "c": 37.61,
@@ -319,12 +345,21 @@
         {
           "source": "fmp",
           "symbol": "EPD",
-          "status": "NA_HTTP_402",
-          "available_ts": "2027-01-01T13:40:57+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:34+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "non-200 response",
-          "calls_used": 2,
+          "data": {
+            "price": 37.61,
+            "companyName": "Enterprise Products Partners L.P.",
+            "sector": "Energy",
+            "industry": "Oil & Gas Midstream",
+            "marketCap": 81109908709,
+            "beta": 0.472,
+            "exchange": "NYSE",
+            "fallback_from": "NA_HTTP_402"
+          },
+          "reason": null,
+          "calls_used": 4,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -332,7 +367,7 @@
           "source": "fred",
           "symbol": "EPD",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "available_ts": "2027-01-01T13:48:23+00:00",
           "provider_ts": "2026-12-30",
           "data": {
             "series": {
@@ -360,7 +395,7 @@
           "source": "massive",
           "symbol": "EPD",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:58+00:00",
+          "available_ts": "2027-01-01T13:48:36+00:00",
           "provider_ts": "2026-12-31T02:00:00+00:00",
           "data": {
             "o": 38.36,
@@ -378,23 +413,37 @@
         {
           "source": "tiingo",
           "symbol": "EPD",
-          "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:40:58+00:00",
-          "provider_ts": null,
-          "data": null,
-          "reason": "empty or unusable payload",
-          "calls_used": 2,
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:37+00:00",
+          "provider_ts": "2026-12-31T00:00:00+00:00",
+          "data": {
+            "close": 37.61,
+            "adjClose": 37.61,
+            "open": 38.36,
+            "high": 38.5769,
+            "low": 37.515,
+            "volume": 5797506,
+            "fallback_from": "NA_EMPTY"
+          },
+          "reason": null,
+          "calls_used": 4,
           "budget": 50,
           "min_interval_s": 1.0
         },
         {
           "source": "tradytics",
           "symbol": "EPD",
-          "status": "NA_ERROR",
-          "available_ts": "2027-01-01T13:40:58+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:37+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "ConnectionError",
+          "data": {
+            "fields": {},
+            "keys": [
+              "data",
+              "meta"
+            ]
+          },
+          "reason": null,
           "calls_used": 2,
           "budget": 20,
           "min_interval_s": 2.0
@@ -403,7 +452,7 @@
           "source": "twelvedata",
           "symbol": "EPD",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:59+00:00",
+          "available_ts": "2027-01-01T13:48:37+00:00",
           "provider_ts": "2026-12-31",
           "data": {
             "close": "37.61000",
@@ -420,11 +469,14 @@
       ],
       "sources_used": [
         "finnhub",
+        "fmp",
         "fred",
         "massive",
+        "tiingo",
+        "tradytics",
         "twelvedata"
       ],
-      "available_ts": "2027-01-01T13:40:59+00:00"
+      "available_ts": "2027-01-01T13:48:37+00:00"
     },
     {
       "ticker": "KMI",
@@ -485,7 +537,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:36:08.431400+00:00",
+        "fetched_at": "2027-01-01T13:43:52.193270+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -494,14 +546,14 @@
         "price": 33.37,
         "prev_close": 34.04,
         "day_change_pct": -1.9683,
-        "fetched_at": "2027-01-01T13:36:08.605654+00:00"
+        "fetched_at": "2027-01-01T13:43:52.378868+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "KMI",
           "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:41:09+00:00",
+          "available_ts": "2027-01-01T13:48:45+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "empty or unusable payload",
@@ -513,7 +565,7 @@
           "source": "finnhub",
           "symbol": "KMI",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:09+00:00",
+          "available_ts": "2027-01-01T13:48:45+00:00",
           "provider_ts": "2026-12-31T21:00:00+00:00",
           "data": {
             "c": 33.37,
@@ -532,12 +584,21 @@
         {
           "source": "fmp",
           "symbol": "KMI",
-          "status": "NA_HTTP_402",
-          "available_ts": "2027-01-01T13:41:09+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:47+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "non-200 response",
-          "calls_used": 3,
+          "data": {
+            "price": 33.37,
+            "companyName": "Kinder Morgan, Inc.",
+            "sector": "Energy",
+            "industry": "Oil & Gas Midstream",
+            "marketCap": 74338857192,
+            "beta": 0.589,
+            "exchange": "NYSE",
+            "fallback_from": "NA_HTTP_402"
+          },
+          "reason": null,
+          "calls_used": 6,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -545,7 +606,7 @@
           "source": "fred",
           "symbol": "KMI",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "available_ts": "2027-01-01T13:48:23+00:00",
           "provider_ts": "2026-12-30",
           "data": {
             "series": {
@@ -573,7 +634,7 @@
           "source": "massive",
           "symbol": "KMI",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:11+00:00",
+          "available_ts": "2027-01-01T13:48:48+00:00",
           "provider_ts": "2026-12-31T02:00:00+00:00",
           "data": {
             "o": 34.3,
@@ -591,23 +652,37 @@
         {
           "source": "tiingo",
           "symbol": "KMI",
-          "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:41:11+00:00",
-          "provider_ts": null,
-          "data": null,
-          "reason": "empty or unusable payload",
-          "calls_used": 3,
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:49+00:00",
+          "provider_ts": "2026-12-31T00:00:00+00:00",
+          "data": {
+            "close": 33.37,
+            "adjClose": 33.37,
+            "open": 34.3,
+            "high": 34.3,
+            "low": 33.31,
+            "volume": 19564310,
+            "fallback_from": "NA_EMPTY"
+          },
+          "reason": null,
+          "calls_used": 6,
           "budget": 50,
           "min_interval_s": 1.0
         },
         {
           "source": "tradytics",
           "symbol": "KMI",
-          "status": "NA_ERROR",
-          "available_ts": "2027-01-01T13:41:11+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:50+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "ConnectionError",
+          "data": {
+            "fields": {},
+            "keys": [
+              "data",
+              "meta"
+            ]
+          },
+          "reason": null,
           "calls_used": 3,
           "budget": 20,
           "min_interval_s": 2.0
@@ -616,7 +691,7 @@
           "source": "twelvedata",
           "symbol": "KMI",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:11+00:00",
+          "available_ts": "2027-01-01T13:48:50+00:00",
           "provider_ts": "2026-12-31",
           "data": {
             "close": "33.37000",
@@ -633,11 +708,14 @@
       ],
       "sources_used": [
         "finnhub",
+        "fmp",
         "fred",
         "massive",
+        "tiingo",
+        "tradytics",
         "twelvedata"
       ],
-      "available_ts": "2027-01-01T13:41:11+00:00"
+      "available_ts": "2027-01-01T13:48:50+00:00"
     },
     {
       "ticker": "CCC",
@@ -697,7 +775,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:36:18.552685+00:00",
+        "fetched_at": "2027-01-01T13:44:02.186001+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -706,14 +784,14 @@
         "price": 7.76,
         "prev_close": 7.74,
         "day_change_pct": 0.2584,
-        "fetched_at": "2027-01-01T13:36:18.788887+00:00"
+        "fetched_at": "2027-01-01T13:44:02.449265+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "CCC",
           "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:41:21+00:00",
+          "available_ts": "2027-01-01T13:48:58+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "empty or unusable payload",
@@ -725,7 +803,7 @@
           "source": "finnhub",
           "symbol": "CCC",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:22+00:00",
+          "available_ts": "2027-01-01T13:48:58+00:00",
           "provider_ts": "2026-12-31T21:00:00+00:00",
           "data": {
             "c": 7.76,
@@ -744,12 +822,21 @@
         {
           "source": "fmp",
           "symbol": "CCC",
-          "status": "NA_HTTP_402",
-          "available_ts": "2027-01-01T13:41:22+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:48:59+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "non-200 response",
-          "calls_used": 4,
+          "data": {
+            "price": 7.76,
+            "companyName": "CCC Intelligent Solutions Holdings Inc.",
+            "sector": "Technology",
+            "industry": "Software - Application",
+            "marketCap": 4589527840,
+            "beta": 0.454,
+            "exchange": "NASDAQ",
+            "fallback_from": "NA_HTTP_402"
+          },
+          "reason": null,
+          "calls_used": 8,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -757,7 +844,7 @@
           "source": "fred",
           "symbol": "CCC",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "available_ts": "2027-01-01T13:48:23+00:00",
           "provider_ts": "2026-12-30",
           "data": {
             "series": {
@@ -785,7 +872,7 @@
           "source": "massive",
           "symbol": "CCC",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:23+00:00",
+          "available_ts": "2027-01-01T13:49:01+00:00",
           "provider_ts": "2026-12-31T02:00:00+00:00",
           "data": {
             "o": 7.75,
@@ -803,23 +890,37 @@
         {
           "source": "tiingo",
           "symbol": "CCC",
-          "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:41:23+00:00",
-          "provider_ts": null,
-          "data": null,
-          "reason": "empty or unusable payload",
-          "calls_used": 4,
+          "status": "OK",
+          "available_ts": "2027-01-01T13:49:02+00:00",
+          "provider_ts": "2026-12-31T00:00:00+00:00",
+          "data": {
+            "close": 7.76,
+            "adjClose": 7.76,
+            "open": 7.75,
+            "high": 7.76,
+            "low": 7.75,
+            "volume": 34834629,
+            "fallback_from": "NA_EMPTY"
+          },
+          "reason": null,
+          "calls_used": 8,
           "budget": 50,
           "min_interval_s": 1.0
         },
         {
           "source": "tradytics",
           "symbol": "CCC",
-          "status": "NA_ERROR",
-          "available_ts": "2027-01-01T13:41:23+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:49:02+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "ConnectionError",
+          "data": {
+            "fields": {},
+            "keys": [
+              "data",
+              "meta"
+            ]
+          },
+          "reason": null,
           "calls_used": 4,
           "budget": 20,
           "min_interval_s": 2.0
@@ -828,7 +929,7 @@
           "source": "twelvedata",
           "symbol": "CCC",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:24+00:00",
+          "available_ts": "2027-01-01T13:49:02+00:00",
           "provider_ts": "2026-12-31",
           "data": {
             "close": "7.76000",
@@ -845,11 +946,14 @@
       ],
       "sources_used": [
         "finnhub",
+        "fmp",
         "fred",
         "massive",
+        "tiingo",
+        "tradytics",
         "twelvedata"
       ],
-      "available_ts": "2027-01-01T13:41:24+00:00"
+      "available_ts": "2027-01-01T13:49:02+00:00"
     },
     {
       "ticker": "IONQ",
@@ -903,7 +1007,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:36:28.854268+00:00",
+        "fetched_at": "2027-01-01T13:44:12.386675+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -912,14 +1016,14 @@
         "price": 32.49,
         "prev_close": 33.92,
         "day_change_pct": -4.2158,
-        "fetched_at": "2027-01-01T13:36:29.056944+00:00"
+        "fetched_at": "2027-01-01T13:44:12.495896+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "IONQ",
           "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:41:34+00:00",
+          "available_ts": "2027-01-01T13:49:10+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "empty or unusable payload",
@@ -931,7 +1035,7 @@
           "source": "finnhub",
           "symbol": "IONQ",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:34+00:00",
+          "available_ts": "2027-01-01T13:49:10+00:00",
           "provider_ts": "2026-12-31T21:00:00+00:00",
           "data": {
             "c": 32.49,
@@ -950,12 +1054,21 @@
         {
           "source": "fmp",
           "symbol": "IONQ",
-          "status": "NA_HTTP_402",
-          "available_ts": "2027-01-01T13:41:34+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:49:12+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "non-200 response",
-          "calls_used": 5,
+          "data": {
+            "price": 32.49,
+            "companyName": "IonQ, Inc.",
+            "sector": "Technology",
+            "industry": "Computer Hardware",
+            "marketCap": 15039032801,
+            "beta": 3.422,
+            "exchange": "NYSE",
+            "fallback_from": "NA_HTTP_402"
+          },
+          "reason": null,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -963,7 +1076,7 @@
           "source": "fred",
           "symbol": "IONQ",
           "status": "OK",
-          "available_ts": "2027-01-01T13:40:46+00:00",
+          "available_ts": "2027-01-01T13:48:23+00:00",
           "provider_ts": "2026-12-30",
           "data": {
             "series": {
@@ -991,7 +1104,7 @@
           "source": "massive",
           "symbol": "IONQ",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:13+00:00",
           "provider_ts": "2026-12-31T02:00:00+00:00",
           "data": {
             "o": 33.66,
@@ -1009,23 +1122,37 @@
         {
           "source": "tiingo",
           "symbol": "IONQ",
-          "status": "NA_EMPTY",
-          "available_ts": "2027-01-01T13:41:36+00:00",
-          "provider_ts": null,
-          "data": null,
-          "reason": "empty or unusable payload",
-          "calls_used": 5,
+          "status": "OK",
+          "available_ts": "2027-01-01T13:49:14+00:00",
+          "provider_ts": "2026-12-31T00:00:00+00:00",
+          "data": {
+            "close": 32.49,
+            "adjClose": 32.49,
+            "open": 33.66,
+            "high": 34.96,
+            "low": 32.15,
+            "volume": 105377422,
+            "fallback_from": "NA_EMPTY"
+          },
+          "reason": null,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
         {
           "source": "tradytics",
           "symbol": "IONQ",
-          "status": "NA_ERROR",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "status": "OK",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
-          "data": null,
-          "reason": "ConnectionError",
+          "data": {
+            "fields": {},
+            "keys": [
+              "data",
+              "meta"
+            ]
+          },
+          "reason": null,
           "calls_used": 5,
           "budget": 20,
           "min_interval_s": 2.0
@@ -1034,7 +1161,7 @@
           "source": "twelvedata",
           "symbol": "IONQ",
           "status": "OK",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": "2026-12-31",
           "data": {
             "close": "32.49000",
@@ -1051,11 +1178,14 @@
       ],
       "sources_used": [
         "finnhub",
+        "fmp",
         "fred",
         "massive",
+        "tiingo",
+        "tradytics",
         "twelvedata"
       ],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "AXON",
@@ -1108,7 +1238,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:36:38.956100+00:00",
+        "fetched_at": "2027-01-01T13:44:22.401078+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -1117,14 +1247,14 @@
         "price": 423.08,
         "prev_close": 433.06,
         "day_change_pct": -2.3045,
-        "fetched_at": "2027-01-01T13:36:39.162797+00:00"
+        "fetched_at": "2027-01-01T13:44:22.532178+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1136,7 +1266,7 @@
           "source": "finnhub",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1148,11 +1278,11 @@
           "source": "fmp",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1160,7 +1290,7 @@
           "source": "fred",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1172,7 +1302,7 @@
           "source": "massive",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1184,11 +1314,11 @@
           "source": "tiingo",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1196,7 +1326,7 @@
           "source": "tradytics",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1208,7 +1338,7 @@
           "source": "twelvedata",
           "symbol": "AXON",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1218,7 +1348,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "BE",
@@ -1271,7 +1401,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:36:49.394569+00:00",
+        "fetched_at": "2027-01-01T13:44:32.417661+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -1280,14 +1410,14 @@
         "price": 205.54,
         "prev_close": 210.36,
         "day_change_pct": -2.2913,
-        "fetched_at": "2027-01-01T13:36:49.707192+00:00"
+        "fetched_at": "2027-01-01T13:44:32.516506+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1299,7 +1429,7 @@
           "source": "finnhub",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1311,11 +1441,11 @@
           "source": "fmp",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1323,7 +1453,7 @@
           "source": "fred",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1335,7 +1465,7 @@
           "source": "massive",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1347,11 +1477,11 @@
           "source": "tiingo",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1359,7 +1489,7 @@
           "source": "tradytics",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1371,7 +1501,7 @@
           "source": "twelvedata",
           "symbol": "BE",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1381,7 +1511,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "BKD",
@@ -1434,7 +1564,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:36:59.722110+00:00",
+        "fetched_at": "2027-01-01T13:44:42.419759+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -1443,14 +1573,14 @@
         "price": 10.51,
         "prev_close": 10.63,
         "day_change_pct": -1.1289,
-        "fetched_at": "2027-01-01T13:36:59.896251+00:00"
+        "fetched_at": "2027-01-01T13:44:42.560873+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1462,7 +1592,7 @@
           "source": "finnhub",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1474,11 +1604,11 @@
           "source": "fmp",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1486,7 +1616,7 @@
           "source": "fred",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1498,7 +1628,7 @@
           "source": "massive",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1510,11 +1640,11 @@
           "source": "tiingo",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1522,7 +1652,7 @@
           "source": "tradytics",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1534,7 +1664,7 @@
           "source": "twelvedata",
           "symbol": "BKD",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1544,7 +1674,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "BSX",
@@ -1604,7 +1734,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:37:09.813693+00:00",
+        "fetched_at": "2027-01-01T13:44:52.521344+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -1613,14 +1743,14 @@
         "price": 45.9,
         "prev_close": 45.33,
         "day_change_pct": 1.2574,
-        "fetched_at": "2027-01-01T13:37:10.120241+00:00"
+        "fetched_at": "2027-01-01T13:44:52.740688+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1632,7 +1762,7 @@
           "source": "finnhub",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1644,11 +1774,11 @@
           "source": "fmp",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1656,7 +1786,7 @@
           "source": "fred",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1668,7 +1798,7 @@
           "source": "massive",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1680,11 +1810,11 @@
           "source": "tiingo",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1692,7 +1822,7 @@
           "source": "tradytics",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1704,7 +1834,7 @@
           "source": "twelvedata",
           "symbol": "BSX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1714,7 +1844,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "FSLY",
@@ -1767,7 +1897,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:37:20.128140+00:00",
+        "fetched_at": "2027-01-01T13:45:02.533247+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -1776,14 +1906,14 @@
         "price": 20.94,
         "prev_close": 21.67,
         "day_change_pct": -3.3687,
-        "fetched_at": "2027-01-01T13:37:20.310028+00:00"
+        "fetched_at": "2027-01-01T13:45:02.654964+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1795,7 +1925,7 @@
           "source": "finnhub",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1807,11 +1937,11 @@
           "source": "fmp",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1819,7 +1949,7 @@
           "source": "fred",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1831,7 +1961,7 @@
           "source": "massive",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1843,11 +1973,11 @@
           "source": "tiingo",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1855,7 +1985,7 @@
           "source": "tradytics",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1867,7 +1997,7 @@
           "source": "twelvedata",
           "symbol": "FSLY",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1877,7 +2007,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "MP",
@@ -1930,7 +2060,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:37:30.319378+00:00",
+        "fetched_at": "2027-01-01T13:45:12.524530+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -1939,14 +2069,14 @@
         "price": 42.14,
         "prev_close": 42.05,
         "day_change_pct": 0.214,
-        "fetched_at": "2027-01-01T13:37:30.511813+00:00"
+        "fetched_at": "2027-01-01T13:45:12.621662+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1958,7 +2088,7 @@
           "source": "finnhub",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1970,11 +2100,11 @@
           "source": "fmp",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -1982,7 +2112,7 @@
           "source": "fred",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -1994,7 +2124,7 @@
           "source": "massive",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2006,11 +2136,11 @@
           "source": "tiingo",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2018,7 +2148,7 @@
           "source": "tradytics",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2030,7 +2160,7 @@
           "source": "twelvedata",
           "symbol": "MP",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2040,7 +2170,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "NRG",
@@ -2100,7 +2230,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:37:40.508966+00:00",
+        "fetched_at": "2027-01-01T13:45:22.523829+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -2109,14 +2239,14 @@
         "price": 104.87,
         "prev_close": 106.74,
         "day_change_pct": -1.7519,
-        "fetched_at": "2027-01-01T13:37:40.683942+00:00"
+        "fetched_at": "2027-01-01T13:45:22.704505+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2128,7 +2258,7 @@
           "source": "finnhub",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2140,11 +2270,11 @@
           "source": "fmp",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2152,7 +2282,7 @@
           "source": "fred",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2164,7 +2294,7 @@
           "source": "massive",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2176,11 +2306,11 @@
           "source": "tiingo",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2188,7 +2318,7 @@
           "source": "tradytics",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2200,7 +2330,7 @@
           "source": "twelvedata",
           "symbol": "NRG",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2210,7 +2340,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "ROL",
@@ -2270,7 +2400,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:37:50.814262+00:00",
+        "fetched_at": "2027-01-01T13:45:32.442024+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -2279,14 +2409,14 @@
         "price": 38.3,
         "prev_close": 38.77,
         "day_change_pct": -1.2123,
-        "fetched_at": "2027-01-01T13:37:51.022591+00:00"
+        "fetched_at": "2027-01-01T13:45:32.544517+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2298,7 +2428,7 @@
           "source": "finnhub",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2310,11 +2440,11 @@
           "source": "fmp",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2322,7 +2452,7 @@
           "source": "fred",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2334,7 +2464,7 @@
           "source": "massive",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2346,11 +2476,11 @@
           "source": "tiingo",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2358,7 +2488,7 @@
           "source": "tradytics",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2370,7 +2500,7 @@
           "source": "twelvedata",
           "symbol": "ROL",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2380,7 +2510,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "STX",
@@ -2433,7 +2563,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:38:01.022011+00:00",
+        "fetched_at": "2027-01-01T13:45:42.146546+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -2442,14 +2572,14 @@
         "price": 599.93,
         "prev_close": 606.58,
         "day_change_pct": -1.0963,
-        "fetched_at": "2027-01-01T13:38:01.282985+00:00"
+        "fetched_at": "2027-01-01T13:45:42.265991+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2461,7 +2591,7 @@
           "source": "finnhub",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2473,11 +2603,11 @@
           "source": "fmp",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2485,7 +2615,7 @@
           "source": "fred",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2497,7 +2627,7 @@
           "source": "massive",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2509,11 +2639,11 @@
           "source": "tiingo",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2521,7 +2651,7 @@
           "source": "tradytics",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2533,7 +2663,7 @@
           "source": "twelvedata",
           "symbol": "STX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2543,7 +2673,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "WDC",
@@ -2596,7 +2726,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:38:11.263651+00:00",
+        "fetched_at": "2027-01-01T13:45:51.982780+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -2605,14 +2735,14 @@
         "price": 346.05,
         "prev_close": 352.82,
         "day_change_pct": -1.9188,
-        "fetched_at": "2027-01-01T13:38:11.444625+00:00"
+        "fetched_at": "2027-01-01T13:45:52.118303+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2624,7 +2754,7 @@
           "source": "finnhub",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2636,11 +2766,11 @@
           "source": "fmp",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2648,7 +2778,7 @@
           "source": "fred",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2660,7 +2790,7 @@
           "source": "massive",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2672,11 +2802,11 @@
           "source": "tiingo",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2684,7 +2814,7 @@
           "source": "tradytics",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2696,7 +2826,7 @@
           "source": "twelvedata",
           "symbol": "WDC",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2706,7 +2836,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "AMRZ",
@@ -2766,7 +2896,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:38:21.449377+00:00",
+        "fetched_at": "2027-01-01T13:46:01.746283+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -2775,14 +2905,14 @@
         "price": 44.04,
         "prev_close": 44.65,
         "day_change_pct": -1.3662,
-        "fetched_at": "2027-01-01T13:38:21.610760+00:00"
+        "fetched_at": "2027-01-01T13:46:01.948073+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2794,7 +2924,7 @@
           "source": "finnhub",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2806,11 +2936,11 @@
           "source": "fmp",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2818,7 +2948,7 @@
           "source": "fred",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2830,7 +2960,7 @@
           "source": "massive",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2842,11 +2972,11 @@
           "source": "tiingo",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2854,7 +2984,7 @@
           "source": "tradytics",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2866,7 +2996,7 @@
           "source": "twelvedata",
           "symbol": "AMRZ",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2876,7 +3006,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "CHRW",
@@ -2936,7 +3066,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:38:31.603432+00:00",
+        "fetched_at": "2027-01-01T13:46:11.837330+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -2945,14 +3075,14 @@
         "price": 150.23,
         "prev_close": 145.42,
         "day_change_pct": 3.3077,
-        "fetched_at": "2027-01-01T13:38:31.904043+00:00"
+        "fetched_at": "2027-01-01T13:46:12.021129+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2964,7 +3094,7 @@
           "source": "finnhub",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -2976,11 +3106,11 @@
           "source": "fmp",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -2988,7 +3118,7 @@
           "source": "fred",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3000,7 +3130,7 @@
           "source": "massive",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3012,11 +3142,11 @@
           "source": "tiingo",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -3024,7 +3154,7 @@
           "source": "tradytics",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3036,7 +3166,7 @@
           "source": "twelvedata",
           "symbol": "CHRW",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3046,7 +3176,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "EIX",
@@ -3096,9 +3226,9 @@
           "vsSMA200 -2.3%"
         ],
         "news_items": [
+          "A 65-Year-Old With $350,000 in Edison International, Clearway Energy and Healthpeak Collects $1,741 a Month in Dividends. How Safe Is Each Check?",
           "A $400,000 Portfolio in UPS, Altria and Edison International Pays $22,844 a Year in Dividends. Here’s What Happens if One Cuts",
-          "3 Utility Dividend Stocks to Buy in January Including One Yielding Nearly 6%",
-          "A $1,500,000 Portfolio in Edison International, Clearway Energy and Altria Pays $86,216 a Year in Dividends. Here’s What Happens if One Cuts"
+          "3 Utility Dividend Stocks to Buy in January Including One Yielding Nearly 6%"
         ],
         "news_priced_in": false
       },
@@ -3106,7 +3236,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:38:41.820685+00:00",
+        "fetched_at": "2027-01-01T13:46:21.811961+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3115,14 +3245,14 @@
         "price": 64,
         "prev_close": 64.27,
         "day_change_pct": -0.4201,
-        "fetched_at": "2027-01-01T13:38:42.015723+00:00"
+        "fetched_at": "2027-01-01T13:46:21.990985+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3134,7 +3264,7 @@
           "source": "finnhub",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3146,11 +3276,11 @@
           "source": "fmp",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -3158,7 +3288,7 @@
           "source": "fred",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3170,7 +3300,7 @@
           "source": "massive",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3182,11 +3312,11 @@
           "source": "tiingo",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -3194,7 +3324,7 @@
           "source": "tradytics",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3206,7 +3336,7 @@
           "source": "twelvedata",
           "symbol": "EIX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3216,7 +3346,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "HWM",
@@ -3276,7 +3406,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:38:52.293628+00:00",
+        "fetched_at": "2027-01-01T13:46:31.694783+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3285,14 +3415,14 @@
         "price": 239.44,
         "prev_close": 245.71,
         "day_change_pct": -2.5518,
-        "fetched_at": "2027-01-01T13:38:52.473055+00:00"
+        "fetched_at": "2027-01-01T13:46:31.828565+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3304,7 +3434,7 @@
           "source": "finnhub",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3316,11 +3446,11 @@
           "source": "fmp",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -3328,7 +3458,7 @@
           "source": "fred",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3340,7 +3470,7 @@
           "source": "massive",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3352,11 +3482,11 @@
           "source": "tiingo",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -3364,7 +3494,7 @@
           "source": "tradytics",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3376,7 +3506,7 @@
           "source": "twelvedata",
           "symbol": "HWM",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3386,7 +3516,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "LHX",
@@ -3446,7 +3576,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:39:02.411871+00:00",
+        "fetched_at": "2027-01-01T13:46:41.510686+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3455,14 +3585,14 @@
         "price": 273.5,
         "prev_close": 275.91,
         "day_change_pct": -0.8735,
-        "fetched_at": "2027-01-01T13:39:02.585270+00:00"
+        "fetched_at": "2027-01-01T13:46:41.659116+00:00"
       },
       "api_sources": [
         {
           "source": "alphavantage",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3474,7 +3604,7 @@
           "source": "finnhub",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3486,11 +3616,11 @@
           "source": "fmp",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -3498,7 +3628,7 @@
           "source": "fred",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3510,7 +3640,7 @@
           "source": "massive",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3522,11 +3652,11 @@
           "source": "tiingo",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
-          "calls_used": 5,
+          "calls_used": 10,
           "budget": 50,
           "min_interval_s": 1.0
         },
@@ -3534,7 +3664,7 @@
           "source": "tradytics",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3546,7 +3676,7 @@
           "source": "twelvedata",
           "symbol": "LHX",
           "status": "NA_NOT_ENRICHED",
-          "available_ts": "2027-01-01T13:41:36+00:00",
+          "available_ts": "2027-01-01T13:49:15+00:00",
           "provider_ts": null,
           "data": null,
           "reason": "outside top 5 API enrichment (rate budget)",
@@ -3556,7 +3686,7 @@
         }
       ],
       "sources_used": [],
-      "available_ts": "2027-01-01T13:41:36+00:00"
+      "available_ts": "2027-01-01T13:49:15+00:00"
     },
     {
       "ticker": "MOS",
@@ -3616,7 +3746,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:39:12.498378+00:00",
+        "fetched_at": "2027-01-01T13:46:51.163059+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3625,7 +3755,7 @@
         "price": 21.59,
         "prev_close": 21.43,
         "day_change_pct": 0.7466,
-        "fetched_at": "2027-01-01T13:39:12.796613+00:00"
+        "fetched_at": "2027-01-01T13:46:51.330900+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -3689,7 +3819,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:39:22.761112+00:00",
+        "fetched_at": "2027-01-01T13:47:01.045981+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3698,7 +3828,7 @@
         "price": 168.815,
         "prev_close": 168.08,
         "day_change_pct": 0.4373,
-        "fetched_at": "2027-01-01T13:39:22.934491+00:00"
+        "fetched_at": "2027-01-01T13:47:01.162031+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -3762,7 +3892,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:39:32.851117+00:00",
+        "fetched_at": "2027-01-01T13:47:11.049944+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3771,7 +3901,7 @@
         "price": 138.68,
         "prev_close": 142.48,
         "day_change_pct": -2.667,
-        "fetched_at": "2027-01-01T13:39:33.036947+00:00"
+        "fetched_at": "2027-01-01T13:47:11.156986+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -3828,7 +3958,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:39:42.994445+00:00",
+        "fetched_at": "2027-01-01T13:47:20.986161+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3837,7 +3967,7 @@
         "price": 50.11,
         "prev_close": 51.28,
         "day_change_pct": -2.2816,
-        "fetched_at": "2027-01-01T13:39:43.208371+00:00"
+        "fetched_at": "2027-01-01T13:47:21.220726+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -3893,7 +4023,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:39:53.333143+00:00",
+        "fetched_at": "2027-01-01T13:47:31.018074+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3902,7 +4032,7 @@
         "price": 34.25,
         "prev_close": 36.69,
         "day_change_pct": -6.6503,
-        "fetched_at": "2027-01-01T13:39:53.506403+00:00"
+        "fetched_at": "2027-01-01T13:47:31.120403+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -3966,7 +4096,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:40:03.407406+00:00",
+        "fetched_at": "2027-01-01T13:47:40.847942+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -3975,7 +4105,7 @@
         "price": 31.88,
         "prev_close": 31.97,
         "day_change_pct": -0.2815,
-        "fetched_at": "2027-01-01T13:40:03.627029+00:00"
+        "fetched_at": "2027-01-01T13:47:40.977799+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -4039,7 +4169,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:40:13.582364+00:00",
+        "fetched_at": "2027-01-01T13:47:50.794576+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -4048,7 +4178,7 @@
         "price": 53.09,
         "prev_close": 52.41,
         "day_change_pct": 1.2975,
-        "fetched_at": "2027-01-01T13:40:13.753013+00:00"
+        "fetched_at": "2027-01-01T13:47:50.960444+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -4104,7 +4234,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:40:23.827608+00:00",
+        "fetched_at": "2027-01-01T13:48:00.615158+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -4113,7 +4243,7 @@
         "price": 16.72,
         "prev_close": 17.03,
         "day_change_pct": -1.8203,
-        "fetched_at": "2027-01-01T13:40:24.064327+00:00"
+        "fetched_at": "2027-01-01T13:48:00.754790+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -4176,7 +4306,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:40:33.973759+00:00",
+        "fetched_at": "2027-01-01T13:48:10.667039+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -4185,7 +4315,7 @@
         "price": 18.42,
         "prev_close": 18.25,
         "day_change_pct": 0.9315,
-        "fetched_at": "2027-01-01T13:40:34.143943+00:00"
+        "fetched_at": "2027-01-01T13:48:10.798052+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -4249,7 +4379,7 @@
         "source": "sec-edgar",
         "status": "NA_NO_SOURCE",
         "items": [],
-        "fetched_at": "2027-01-01T13:40:44.050215+00:00",
+        "fetched_at": "2027-01-01T13:48:20.561212+00:00",
         "error": "HTTPError"
       },
       "finnhub": {
@@ -4258,7 +4388,7 @@
         "price": 47.83,
         "prev_close": 48.58,
         "day_change_pct": -1.5438,
-        "fetched_at": "2027-01-01T13:40:44.297287+00:00"
+        "fetched_at": "2027-01-01T13:48:20.722758+00:00"
       },
       "api_sources": [],
       "sources_used": [],
@@ -33485,7 +33615,7 @@
       "na_statuses": [
         "NA_EMPTY"
       ],
-      "available_ts": "2027-01-01T13:41:34+00:00",
+      "available_ts": "2027-01-01T13:49:10+00:00",
       "calls_used": 5,
       "budget": 20,
       "min_interval_s": 12.5
@@ -33496,7 +33626,7 @@
       "ok": 5,
       "na": 0,
       "na_statuses": [],
-      "available_ts": "2027-01-01T13:41:34+00:00",
+      "available_ts": "2027-01-01T13:49:10+00:00",
       "calls_used": 5,
       "budget": 50,
       "min_interval_s": 1.1
@@ -33504,13 +33634,11 @@
     "fmp": {
       "source": "fmp",
       "key": "SET",
-      "ok": 0,
-      "na": 5,
-      "na_statuses": [
-        "NA_HTTP_402"
-      ],
-      "available_ts": "2027-01-01T13:41:34+00:00",
-      "calls_used": 5,
+      "ok": 5,
+      "na": 0,
+      "na_statuses": [],
+      "available_ts": "2027-01-01T13:49:12+00:00",
+      "calls_used": 10,
       "budget": 50,
       "min_interval_s": 1.0
     },
@@ -33520,7 +33648,7 @@
       "ok": 5,
       "na": 0,
       "na_statuses": [],
-      "available_ts": "2027-01-01T13:40:46+00:00",
+      "available_ts": "2027-01-01T13:48:23+00:00",
       "calls_used": 3,
       "budget": 20,
       "min_interval_s": 0.6
@@ -33531,7 +33659,7 @@
       "ok": 5,
       "na": 0,
       "na_statuses": [],
-      "available_ts": "2027-01-01T13:41:36+00:00",
+      "available_ts": "2027-01-01T13:49:13+00:00",
       "calls_used": 5,
       "budget": 20,
       "min_interval_s": 12.5
@@ -33539,25 +33667,21 @@
     "tiingo": {
       "source": "tiingo",
       "key": "SET",
-      "ok": 0,
-      "na": 5,
-      "na_statuses": [
-        "NA_EMPTY"
-      ],
-      "available_ts": "2027-01-01T13:41:36+00:00",
-      "calls_used": 5,
+      "ok": 5,
+      "na": 0,
+      "na_statuses": [],
+      "available_ts": "2027-01-01T13:49:14+00:00",
+      "calls_used": 10,
       "budget": 50,
       "min_interval_s": 1.0
     },
     "tradytics": {
       "source": "tradytics",
       "key": "SET",
-      "ok": 0,
-      "na": 5,
-      "na_statuses": [
-        "NA_ERROR"
-      ],
-      "available_ts": "2027-01-01T13:41:36+00:00",
+      "ok": 5,
+      "na": 0,
+      "na_statuses": [],
+      "available_ts": "2027-01-01T13:49:15+00:00",
       "calls_used": 5,
       "budget": 20,
       "min_interval_s": 2.0
@@ -33568,7 +33692,7 @@
       "ok": 5,
       "na": 0,
       "na_statuses": [],
-      "available_ts": "2027-01-01T13:41:36+00:00",
+      "available_ts": "2027-01-01T13:49:15+00:00",
       "calls_used": 5,
       "budget": 20,
       "min_interval_s": 8.0
@@ -33578,7 +33702,7 @@
     "source": "fred",
     "symbol": "MACRO",
     "status": "OK",
-    "available_ts": "2027-01-01T13:40:46+00:00",
+    "available_ts": "2027-01-01T13:48:23+00:00",
     "provider_ts": "2026-12-30",
     "data": {
       "series": {
