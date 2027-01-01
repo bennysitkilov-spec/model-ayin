@@ -9,21 +9,6 @@ def ema(vals, n):
     k = 2 / (n + 1); e = sum(vals[:n]) / n
     for v in vals[n:]: e = v * k + e * (1 - k)
     return e
-def rsi(vals, n=14):
-    if len(vals) < n + 1: return None
-    gains = losses = 0.0
-    for i in range(-n, 0):
-        d = vals[i] - vals[i - 1]
-        gains += max(d, 0); losses += max(-d, 0)
-    if losses == 0: return 100.0
-    return 100 - 100 / (1 + (gains / n) / (losses / n))
-def atr(bars, n=14):
-    if len(bars) < n + 1: return None
-    trs = []
-    for i in range(-n, 0):
-        b, p = bars[i], bars[i - 1]
-        trs.append(max(b["high"] - b["low"], abs(b["high"] - p["close"]), abs(b["low"] - p["close"])))
-    return sum(trs) / n
 def ret(vals, n):
     return vals[-1] / vals[-1 - n] - 1 if len(vals) > n and vals[-1 - n] else None
 def dollar_volume(bars, n=20):
@@ -44,3 +29,30 @@ def prior_high(bars, n=20):
 def drawdown_52w(bars):
     hi = max(b["high"] for b in bars[-252:])
     return bars[-1]["close"] / hi - 1 if hi else None
+def rsi(vals, n=14):
+    """Wilder RSI. Flat series -> 50 (not 100); all gains -> 100, all losses -> 0."""
+    if len(vals) < n + 1: return None
+    gains = losses = 0.0
+    for i in range(1, n + 1):
+        d = vals[i] - vals[i - 1]
+        gains += max(d, 0); losses += max(-d, 0)
+    avg_gain, avg_loss = gains / n, losses / n
+    for i in range(n + 1, len(vals)):
+        d = vals[i] - vals[i - 1]
+        avg_gain = (avg_gain * (n - 1) + max(d, 0)) / n
+        avg_loss = (avg_loss * (n - 1) + max(-d, 0)) / n
+    if avg_loss == 0:
+        return 50.0 if avg_gain == 0 else 100.0
+    if avg_gain == 0:
+        return 0.0
+    return 100 - 100 / (1 + avg_gain / avg_loss)
+def atr(bars, n=14):
+    """Wilder ATR (smoothed true range), not a simple mean of the last n TRs."""
+    if len(bars) < n + 1: return None
+    def tr(i):
+        b, p = bars[i], bars[i - 1]
+        return max(b["high"] - b["low"], abs(b["high"] - p["close"]), abs(b["low"] - p["close"]))
+    value = sum(tr(i) for i in range(1, n + 1)) / n
+    for i in range(n + 1, len(bars)):
+        value = (value * (n - 1) + tr(i)) / n
+    return value
