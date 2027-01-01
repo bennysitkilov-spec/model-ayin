@@ -1,0 +1,451 @@
+{
+  "universe_n": 626,
+  "fetched_n": 612,
+  "errors": [
+    {
+      "ticker": "AGLT",
+      "error": "bars=226"
+    },
+    {
+      "ticker": "DPC",
+      "error": "bars=132"
+    },
+    {
+      "ticker": "HAWK",
+      "error": "bars=165"
+    },
+    {
+      "ticker": "HONA",
+      "error": "bars=139"
+    },
+    {
+      "ticker": "INFQ",
+      "error": "bars=221"
+    },
+    {
+      "ticker": "INIO",
+      "error": "bars=144"
+    },
+    {
+      "ticker": "LFTO",
+      "error": "bars=146"
+    },
+    {
+      "ticker": "MBGL",
+      "error": "bars=131"
+    },
+    {
+      "ticker": "MMED",
+      "error": "bars=208"
+    },
+    {
+      "ticker": "PURR",
+      "error": "bars=271"
+    },
+    {
+      "ticker": "Q",
+      "error": "bars=297"
+    },
+    {
+      "ticker": "SUNB",
+      "error": "bars=212"
+    },
+    {
+      "ticker": "VRNS",
+      "error": "bars=2"
+    },
+    {
+      "ticker": "VYLR",
+      "error": "bars=64"
+    }
+  ],
+  "validity": {
+    "run_ticker_sector_kwarg": "FAIL:TypeError:run_ticker() got an unexpected keyword argument 'sector'",
+    "lookahead_future_mutation_unchanged": true,
+    "entry": "next open t+1; signal bars[:t+1]",
+    "ambiguous_day": "stop before target",
+    "costs": "2*cost*entry/risk; sensitivity",
+    "survivorship": "FAIL current universe only",
+    "prices": "Yahoo adjclose ratio on OHLC",
+    "news_value_pit": "FAIL forward P/E and news current-only",
+    "portfolio": "caps 10 pos 30% sector 15% DD halt 1% risk"
+  },
+  "ablation_horizon20": {
+    "B1": {
+      "n": 6214,
+      "expectancy_r": 0.071,
+      "win_rate": 0.443,
+      "target_rate": 0.22
+    },
+    "B2": {
+      "n": 4578,
+      "expectancy_r": 0.07,
+      "win_rate": 0.442,
+      "target_rate": 0.227
+    },
+    "B3": {
+      "n": 701,
+      "expectancy_r": 0.084,
+      "win_rate": 0.439,
+      "target_rate": 0.243
+    },
+    "B5": {
+      "n": 3042,
+      "expectancy_r": 0.056,
+      "win_rate": 0.443,
+      "target_rate": 0.219
+    },
+    "B6": {
+      "n": 3042,
+      "expectancy_r": 0.056,
+      "win_rate": 0.443,
+      "target_rate": 0.219
+    },
+    "B4": {
+      "n": null,
+      "status": "NA_NO_PIT_NEWS_HISTORY"
+    },
+    "B0": {
+      "SPY_return_pct_from_bar210": 103.91,
+      "EW_universe_mean_return_pct_from_bar210": 123.35,
+      "period": [
+        "2022-11-02",
+        "2026-12-31"
+      ]
+    }
+  },
+  "horizons_forward_return": {
+    "B1": {
+      "1": {
+        "n": 6214,
+        "mean_pct": -0.196,
+        "median_pct": -0.177,
+        "hit_rate": 0.448
+      },
+      "3": {
+        "n": 6214,
+        "mean_pct": -0.076,
+        "median_pct": -0.165,
+        "hit_rate": 0.477
+      },
+      "5": {
+        "n": 6214,
+        "mean_pct": -0.042,
+        "median_pct": -0.087,
+        "hit_rate": 0.489
+      },
+      "10": {
+        "n": 6214,
+        "mean_pct": 0.471,
+        "median_pct": 0.285,
+        "hit_rate": 0.522
+      },
+      "20": {
+        "n": 6214,
+        "mean_pct": 0.929,
+        "median_pct": 0.661,
+        "hit_rate": 0.533
+      },
+      "40": {
+        "n": 6115,
+        "mean_pct": 1.489,
+        "median_pct": 0.96,
+        "hit_rate": 0.532
+      },
+      "60": {
+        "n": 5900,
+        "mean_pct": 2.482,
+        "median_pct": 1.357,
+        "hit_rate": 0.539
+      }
+    },
+    "B2": {
+      "1": {
+        "n": 4578,
+        "mean_pct": -0.19,
+        "median_pct": -0.166,
+        "hit_rate": 0.454
+      },
+      "3": {
+        "n": 4578,
+        "mean_pct": -0.127,
+        "median_pct": -0.163,
+        "hit_rate": 0.479
+      },
+      "5": {
+        "n": 4578,
+        "mean_pct": -0.096,
+        "median_pct": -0.085,
+        "hit_rate": 0.489
+      },
+      "10": {
+        "n": 4578,
+        "mean_pct": 0.492,
+        "median_pct": 0.328,
+        "hit_rate": 0.527
+      },
+      "20": {
+        "n": 4578,
+        "mean_pct": 0.99,
+        "median_pct": 0.552,
+        "hit_rate": 0.532
+      },
+      "40": {
+        "n": 4500,
+        "mean_pct": 1.569,
+        "median_pct": 0.932,
+        "hit_rate": 0.531
+      },
+      "60": {
+        "n": 4396,
+        "mean_pct": 2.733,
+        "median_pct": 1.327,
+        "hit_rate": 0.54
+      }
+    },
+    "B3": {
+      "1": {
+        "n": 701,
+        "mean_pct": -0.106,
+        "median_pct": -0.05,
+        "hit_rate": 0.489
+      },
+      "3": {
+        "n": 701,
+        "mean_pct": -0.051,
+        "median_pct": -0.233,
+        "hit_rate": 0.475
+      },
+      "5": {
+        "n": 701,
+        "mean_pct": 0.05,
+        "median_pct": -0.059,
+        "hit_rate": 0.492
+      },
+      "10": {
+        "n": 701,
+        "mean_pct": 0.693,
+        "median_pct": 0.403,
+        "hit_rate": 0.531
+      },
+      "20": {
+        "n": 701,
+        "mean_pct": 0.879,
+        "median_pct": 0.374,
+        "hit_rate": 0.524
+      },
+      "40": {
+        "n": 693,
+        "mean_pct": 0.273,
+        "median_pct": -0.011,
+        "hit_rate": 0.498
+      },
+      "60": {
+        "n": 675,
+        "mean_pct": 0.726,
+        "median_pct": -0.186,
+        "hit_rate": 0.495
+      }
+    },
+    "B5": {
+      "1": {
+        "n": 3042,
+        "mean_pct": -0.23,
+        "median_pct": -0.175,
+        "hit_rate": 0.454
+      },
+      "3": {
+        "n": 3042,
+        "mean_pct": -0.189,
+        "median_pct": -0.203,
+        "hit_rate": 0.473
+      },
+      "5": {
+        "n": 3042,
+        "mean_pct": -0.15,
+        "median_pct": -0.083,
+        "hit_rate": 0.492
+      },
+      "10": {
+        "n": 3042,
+        "mean_pct": 0.256,
+        "median_pct": 0.185,
+        "hit_rate": 0.516
+      },
+      "20": {
+        "n": 3042,
+        "mean_pct": 0.72,
+        "median_pct": 0.588,
+        "hit_rate": 0.532
+      },
+      "40": {
+        "n": 2990,
+        "mean_pct": 0.887,
+        "median_pct": 0.564,
+        "hit_rate": 0.52
+      },
+      "60": {
+        "n": 2920,
+        "mean_pct": 1.587,
+        "median_pct": 0.706,
+        "hit_rate": 0.519
+      }
+    },
+    "B6": {
+      "1": {
+        "n": 3042,
+        "mean_pct": -0.23,
+        "median_pct": -0.175,
+        "hit_rate": 0.454
+      },
+      "3": {
+        "n": 3042,
+        "mean_pct": -0.189,
+        "median_pct": -0.203,
+        "hit_rate": 0.473
+      },
+      "5": {
+        "n": 3042,
+        "mean_pct": -0.15,
+        "median_pct": -0.083,
+        "hit_rate": 0.492
+      },
+      "10": {
+        "n": 3042,
+        "mean_pct": 0.256,
+        "median_pct": 0.185,
+        "hit_rate": 0.516
+      },
+      "20": {
+        "n": 3042,
+        "mean_pct": 0.72,
+        "median_pct": 0.588,
+        "hit_rate": 0.532
+      },
+      "40": {
+        "n": 2990,
+        "mean_pct": 0.887,
+        "median_pct": 0.564,
+        "hit_rate": 0.52
+      },
+      "60": {
+        "n": 2920,
+        "mean_pct": 1.587,
+        "median_pct": 0.706,
+        "hit_rate": 0.519
+      }
+    }
+  },
+  "B5_cost_sensitivity": {
+    "0.0": {
+      "n": 3042,
+      "expectancy_r": 0.096,
+      "win_rate": 0.451,
+      "target_rate": 0.219
+    },
+    "0.001": {
+      "n": 3042,
+      "expectancy_r": 0.056,
+      "win_rate": 0.443,
+      "target_rate": 0.219
+    },
+    "0.002": {
+      "n": 3042,
+      "expectancy_r": 0.015,
+      "win_rate": 0.439,
+      "target_rate": 0.18
+    },
+    "0.003": {
+      "n": 3042,
+      "expectancy_r": -0.026,
+      "win_rate": 0.43,
+      "target_rate": 0.089
+    }
+  },
+  "B5_portfolio": {
+    "capital": 100000.0,
+    "final_equity": 87724.38,
+    "return_pct": -12.276,
+    "max_drawdown_pct": 15.125,
+    "n_taken": 94,
+    "n_skipped": 2948,
+    "limits": {
+      "max_positions": 10,
+      "max_sector_pct": 30.0,
+      "max_drawdown_pct": 15.0,
+      "risk_pct": 1.0
+    }
+  },
+  "shadow": {
+    "shadow_rows": 49,
+    "shadow_fields": [
+      "recorded_at",
+      "ticker",
+      "as_of",
+      "verdict",
+      "price",
+      "stop",
+      "target_2r",
+      "breakout_score",
+      "value_score",
+      "news_score",
+      "executed",
+      "status",
+      "outcome_r",
+      "ret_5d",
+      "ret_20d",
+      "ret_60d",
+      "notes"
+    ],
+    "missing_required_fields": [
+      "date",
+      "composite",
+      "breakout",
+      "value",
+      "news",
+      "entry",
+      "target",
+      "exit_date"
+    ],
+    "duplicate_date_ticker": 8,
+    "verdicts": {
+      "WATCH": 46,
+      "BREAKOUT_CANDIDATE": 3
+    },
+    "dates": [
+      null
+    ],
+    "value_zero_share": null,
+    "news_zero_share": null,
+    "outcome_filled": 12,
+    "decisions_rows": 49,
+    "decisions_fields": [
+      "recorded_at",
+      "ticker",
+      "as_of",
+      "verdict",
+      "price",
+      "stop",
+      "target_2r",
+      "breakout_score",
+      "value_score",
+      "news_score",
+      "executed",
+      "status",
+      "outcome_r",
+      "ret_5d",
+      "ret_20d",
+      "ret_60d",
+      "notes"
+    ]
+  },
+  "definitions": {
+    "B0": "SPY+EW buy-hold",
+    "B1": "breakout core",
+    "B2": "B1+trend",
+    "B3": "B2+PIT value proxy>=50",
+    "B4": "NA no PIT news",
+    "B5": "signal_at score>=80 proxy",
+    "B6": "B5 no history identical"
+  }
+}
