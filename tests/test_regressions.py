@@ -113,7 +113,7 @@ def test_audit_shadow_gap_loss():
             p = os.path.join(d, "shadow.csv")
             with open(p, "w", newline="") as f:
                 f.write("ticker,as_of,price,stop,target_2r,status,outcome_r\nTEST,2026-01-01,100,90,120,OPEN,\n")
-            rows = journal.update_outcomes(p)
+            journal.update_outcomes(p); rows = list(__import__("csv").DictReader(open(p)))
     finally:
         journal.data.fetch_bars = orig
     assert rows[0]["status"] == "STOPPED" and float(rows[0]["outcome_r"]) < -1.9, rows
