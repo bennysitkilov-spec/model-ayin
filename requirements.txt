@@ -1,1 +1,2 @@
-# stdlib only
+# requests: 8 API sources (ayin/api_sources.py) + scripts/test_secrets.py
+requests>=2.32
