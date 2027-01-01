@@ -1,0 +1,23 @@
+name: walk-forward-learning
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analyze walk-forward trades (discovery vs OOS)
+        run: python scripts/analyze_walk_forward_learning.py
+      - name: Commit learning report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/walk_forward_learning.md output/walk_forward_learning.json
+          git diff --cached --quiet || git commit -m "Walk-forward learning report: per year/regime/sector/score, OOS-validated rules only"
+          git push
