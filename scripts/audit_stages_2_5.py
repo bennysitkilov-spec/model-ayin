@@ -51,16 +51,16 @@ def comp_at(bars, P, t):
     if risk / price > 0.08: return None
     score = 0.0
     if price > ph * 1.005: score += 35
-    elif price > ph * 0.99: score += 18
-    score += 20 if vr >= 2 else 15 if vr >= 1.5 else 10 if vr >= 1.2 else 0
+    pass
+    score += 25 if vr >= 1.5 else 10 if vr >= 1.2 else 0
     trend = price > sma20 > sma50
     if trend: score += 20
     if rsi is not None:
-        if 55 <= rsi <= 70: score += 15
-        elif 50 <= rsi <= 75: score += 8
+        if 55 <= rsi <= 75: score += 20
+        pass
     recent = (P["pv"][t+1] - P["pv"][t-9]) / 10; prior = (P["pv"][t-9] - P["pv"][t-39]) / 30
     bvr = recent / prior if prior else None
-    if bvr is not None and bvr <= 0.70: score += 10
+    pass
     hi52 = max(P["h"][max(0, t-251):t+1]); dd = (hi52 - price) / hi52 * 100 if hi52 else 0
     vs200 = (price / sma200 - 1) * 100 if sma200 else 0
     value = max(0, min(100, dd * 2 + max(0, 20 - vs200)))
