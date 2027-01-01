@@ -60,7 +60,7 @@
     }
   ],
   "validity": {
-    "run_ticker_sector_kwarg": "FAIL:TypeError:run_ticker() got an unexpected keyword argument 'sector'",
+    "run_ticker_sector_kwarg": "OK",
     "lookahead_future_mutation_unchanged": true,
     "entry": "next open t+1; signal bars[:t+1]",
     "ambiguous_day": "stop before target",
@@ -90,16 +90,16 @@
       "target_rate": 0.243
     },
     "B5": {
-      "n": 3042,
-      "expectancy_r": 0.056,
-      "win_rate": 0.443,
-      "target_rate": 0.219
+      "n": 5248,
+      "expectancy_r": 0.078,
+      "win_rate": 0.445,
+      "target_rate": 0.223
     },
     "B6": {
-      "n": 3042,
-      "expectancy_r": 0.056,
-      "win_rate": 0.443,
-      "target_rate": 0.219
+      "n": 5248,
+      "expectancy_r": 0.078,
+      "win_rate": 0.445,
+      "target_rate": 0.223
     },
     "B4": {
       "n": null,
@@ -249,126 +249,126 @@
     },
     "B5": {
       "1": {
-        "n": 3042,
-        "mean_pct": -0.23,
-        "median_pct": -0.175,
-        "hit_rate": 0.454
+        "n": 5248,
+        "mean_pct": -0.202,
+        "median_pct": -0.184,
+        "hit_rate": 0.448
       },
       "3": {
-        "n": 3042,
-        "mean_pct": -0.189,
-        "median_pct": -0.203,
-        "hit_rate": 0.473
+        "n": 5248,
+        "mean_pct": -0.067,
+        "median_pct": -0.128,
+        "hit_rate": 0.484
       },
       "5": {
-        "n": 3042,
-        "mean_pct": -0.15,
-        "median_pct": -0.083,
-        "hit_rate": 0.492
+        "n": 5248,
+        "mean_pct": -0.037,
+        "median_pct": -0.081,
+        "hit_rate": 0.491
       },
       "10": {
-        "n": 3042,
-        "mean_pct": 0.256,
-        "median_pct": 0.185,
-        "hit_rate": 0.516
+        "n": 5248,
+        "mean_pct": 0.511,
+        "median_pct": 0.327,
+        "hit_rate": 0.525
       },
       "20": {
-        "n": 3042,
-        "mean_pct": 0.72,
-        "median_pct": 0.588,
-        "hit_rate": 0.532
+        "n": 5248,
+        "mean_pct": 1.038,
+        "median_pct": 0.742,
+        "hit_rate": 0.538
       },
       "40": {
-        "n": 2990,
-        "mean_pct": 0.887,
-        "median_pct": 0.564,
-        "hit_rate": 0.52
+        "n": 5156,
+        "mean_pct": 1.488,
+        "median_pct": 0.916,
+        "hit_rate": 0.532
       },
       "60": {
-        "n": 2920,
-        "mean_pct": 1.587,
-        "median_pct": 0.706,
-        "hit_rate": 0.519
+        "n": 5006,
+        "mean_pct": 2.563,
+        "median_pct": 1.357,
+        "hit_rate": 0.539
       }
     },
     "B6": {
       "1": {
-        "n": 3042,
-        "mean_pct": -0.23,
-        "median_pct": -0.175,
-        "hit_rate": 0.454
+        "n": 5248,
+        "mean_pct": -0.202,
+        "median_pct": -0.184,
+        "hit_rate": 0.448
       },
       "3": {
-        "n": 3042,
-        "mean_pct": -0.189,
-        "median_pct": -0.203,
-        "hit_rate": 0.473
+        "n": 5248,
+        "mean_pct": -0.067,
+        "median_pct": -0.128,
+        "hit_rate": 0.484
       },
       "5": {
-        "n": 3042,
-        "mean_pct": -0.15,
-        "median_pct": -0.083,
-        "hit_rate": 0.492
+        "n": 5248,
+        "mean_pct": -0.037,
+        "median_pct": -0.081,
+        "hit_rate": 0.491
       },
       "10": {
-        "n": 3042,
-        "mean_pct": 0.256,
-        "median_pct": 0.185,
-        "hit_rate": 0.516
+        "n": 5248,
+        "mean_pct": 0.511,
+        "median_pct": 0.327,
+        "hit_rate": 0.525
       },
       "20": {
-        "n": 3042,
-        "mean_pct": 0.72,
-        "median_pct": 0.588,
-        "hit_rate": 0.532
+        "n": 5248,
+        "mean_pct": 1.038,
+        "median_pct": 0.742,
+        "hit_rate": 0.538
       },
       "40": {
-        "n": 2990,
-        "mean_pct": 0.887,
-        "median_pct": 0.564,
-        "hit_rate": 0.52
+        "n": 5156,
+        "mean_pct": 1.488,
+        "median_pct": 0.916,
+        "hit_rate": 0.532
       },
       "60": {
-        "n": 2920,
-        "mean_pct": 1.587,
-        "median_pct": 0.706,
-        "hit_rate": 0.519
+        "n": 5006,
+        "mean_pct": 2.563,
+        "median_pct": 1.357,
+        "hit_rate": 0.539
       }
     }
   },
   "B5_cost_sensitivity": {
     "0.0": {
-      "n": 3042,
-      "expectancy_r": 0.096,
-      "win_rate": 0.451,
-      "target_rate": 0.219
+      "n": 5248,
+      "expectancy_r": 0.119,
+      "win_rate": 0.452,
+      "target_rate": 0.223
     },
     "0.001": {
-      "n": 3042,
-      "expectancy_r": 0.056,
-      "win_rate": 0.443,
-      "target_rate": 0.219
+      "n": 5248,
+      "expectancy_r": 0.078,
+      "win_rate": 0.445,
+      "target_rate": 0.223
     },
     "0.002": {
-      "n": 3042,
-      "expectancy_r": 0.015,
-      "win_rate": 0.439,
-      "target_rate": 0.18
+      "n": 5248,
+      "expectancy_r": 0.037,
+      "win_rate": 0.438,
+      "target_rate": 0.183
     },
     "0.003": {
-      "n": 3042,
-      "expectancy_r": -0.026,
-      "win_rate": 0.43,
-      "target_rate": 0.089
+      "n": 5248,
+      "expectancy_r": -0.003,
+      "win_rate": 0.431,
+      "target_rate": 0.09
     }
   },
   "B5_portfolio": {
     "capital": 100000.0,
-    "final_equity": 87724.38,
-    "return_pct": -12.276,
-    "max_drawdown_pct": 15.125,
-    "n_taken": 94,
-    "n_skipped": 2948,
+    "final_equity": 93036.1,
+    "return_pct": -6.964,
+    "max_drawdown_pct": 11.91,
+    "n_taken": 140,
+    "n_skipped": 5108,
     "limits": {
       "max_positions": 10,
       "max_sector_pct": 30.0,
