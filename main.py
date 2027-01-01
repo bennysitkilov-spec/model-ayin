@@ -8,12 +8,29 @@ Examples:
 """
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ayin import scanner, journal, backtest, api, report as report_mod, sources, dossier
+from ayin import scanner, journal, backtest, api, report as report_mod, sources, dossier, data
 
 def load_tickers(args):
     if args.tickers: return [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
     path = args.universe or os.path.join(os.path.dirname(__file__), "data", "universe.txt")
     return [l.strip().upper() for l in open(path) if l.strip() and not l.startswith("#")]
+
+def load_sectors(tickers):
+    """Sector map for backtest caps: data/sectors.json if present, else current
+    Yahoo sector per ticker (not point-in-time; coverage reported by backtest)."""
+    path = os.path.join(os.path.dirname(__file__), "data", "sectors.json")
+    if os.path.exists(path):
+        try:
+            m = json.load(open(path))
+            if isinstance(m, dict): return {t: m.get(t) for t in tickers if m.get(t)}
+        except Exception:
+            pass
+    from concurrent.futures import ThreadPoolExecutor
+    def one(t):
+        try: return t, data.fetch_fundamentals(t).get("sector")
+        except Exception: return t, None
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        return {t: s for t, s in ex.map(one, tickers) if s}
 
 def main():
     p = argparse.ArgumentParser(description="Model Ayin 2.0 professional multi-source")
@@ -33,9 +50,9 @@ def main():
     if args.cmd == "sources":
         reg = sources.registry()
         print(json.dumps({"registered_sources": len(reg), "sources": reg,
-          "permissions_note": "public no-key endpoints + owner keys in GitHub Secrets/env only; "
-          "cannot inherit Muse accounts/browser sessions; no broker passwords"},
-          ensure_ascii=False, indent=2)); return
+            "permissions_note": "public no-key endpoints + owner keys in GitHub Secrets/env only; "
+            "cannot inherit Muse accounts/browser sessions; no broker passwords"},
+            ensure_ascii=False, indent=2)); return
     if args.cmd == "dossier":
         holdings = json.load(open(args.holdings)) if args.holdings else None
         d = dossier.build(args.ticker, portfolio_value=args.portfolio_value,
@@ -72,15 +89,15 @@ def main():
         out = scanner.scan(tickers, with_news=not args.no_news)
         shown = out["results"][:args.top]
         if args.record:
-            for r in out["results"]:  # ALL signals, not only shown/top
+            for r in out["results"]:
                 if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH"):
                     journal.record(r)
         print(json.dumps({"scanned": len(tickers), "errors": out["errors"],
                           "results": shown}, ensure_ascii=False, indent=2))
     elif args.cmd == "backtest":
-        out = backtest.run(tickers)
-        trades = out.pop("trades")
-        print(json.dumps({**out, "sample_trades": trades[:10]}, ensure_ascii=False, indent=2))
+        out = backtest.run(tickers, sectors=load_sectors(tickers))
+        sample = out.pop("sample_trades", [])
+        print(json.dumps({**out, "sample_trades": sample[:10]}, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
     main()
