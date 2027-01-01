@@ -18,9 +18,9 @@ def macd(vals, fast=12, slow=26, signal=9):
     valid = [x for x in line if x is not None]
     sig = ema_series(valid, signal)
     hist = valid[-1] - sig[-1] if sig and sig[-1] is not None else None
-    return {"macd": round(valid[-1], 3), "signal": round(sig[-1], 3) if sig[-1] else None,
+    return {"macd": round(valid[-1], 3), "signal": round(sig[-1], 3) if sig[-1] is not None else None,
             "hist": round(hist, 3) if hist is not None else None,
-            "hist_prev": round(valid[-2] - sig[-2], 3) if len(valid) > 1 and sig[-2] else None}
+            "hist_prev": round(valid[-2] - sig[-2], 3) if len(valid) > 1 and sig[-2] is not None else None}
 
 def stochastic(bars, n=14):
     if len(bars) < n:
