@@ -17,15 +17,18 @@ def position_size(portfolio_value, entry, stop, risk_pct=0.5):
             "weight_pct": round(100 * shares * entry / portfolio_value, 2)}
 
 def _daily_returns(bars):
-    c = ind.closes(bars)
-    return [c[i] / c[i-1] - 1 for i in range(1, len(c)) if c[i-1]]
+    out = {}
+    for prev, cur in zip(bars, bars[1:]):
+        if prev.get("close") and cur.get("close") and cur.get("date"):
+            out[cur["date"]] = cur["close"] / prev["close"] - 1
+    return out
 
 def beta_correlation(bars, bench_bars, n=126):
-    a, b = _daily_returns(bars)[-n:], _daily_returns(bench_bars)[-n:]
-    m = min(len(a), len(b))
+    _ra, _rb = _daily_returns(bars), _daily_returns(bench_bars); _dates = sorted(set(_ra) & set(_rb))[-n:]; a = [_ra[d] for d in _dates]; b = [_rb[d] for d in _dates]
+    m = len(a)
     if m < 40:
         return {"status": "NA_NO_SOURCE", "note": "insufficient overlapping history"}
-    a, b = a[-m:], b[-m:]
+    a, b = a, b  # already date-aligned
     ma, mb = statistics.mean(a), statistics.mean(b)
     cov = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / m
     var_b = sum((y - mb) ** 2 for y in b) / m

@@ -1,6 +1,6 @@
 """Data layer: Yahoo Finance chart API (no key), RSS news, optional fundamentals.
 Every datum carries source + fetched_at. Missing data = None/NA, never invented."""
-import json, os, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import hashlib, json, os, re, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (ModelAyin/1.1)"}
@@ -20,7 +20,7 @@ def _get(url, timeout=20, retries=3):
 def fetch_bars(ticker, range_="2y", use_cache=True, max_age_h=12):
     """Return list of dicts date/open/high/low/close(adj)/volume, oldest first."""
     os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, f"{ticker}_{range_}.json")
+    _safe = re.sub(r"[^A-Za-z0-9._-]", "_", f"{ticker}_{range_}").strip(".") or "ticker"; _digest = hashlib.sha256(f"{ticker}\0{range_}".encode()).hexdigest()[:12]; path = os.path.join(CACHE, f"{_safe}-{_digest}.json")
     raw = None
     if use_cache and os.path.exists(path) and time.time() - os.path.getmtime(path) < max_age_h * 3600:
         raw = open(path, "rb").read()

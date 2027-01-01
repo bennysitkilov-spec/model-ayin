@@ -76,7 +76,75 @@ def test_shadow_journal_all_signals_not_only_top():
     src=open("main.py").read()
     assert src.count('for r in out["results"]:')>=2 and 'for r in shown:' not in src
 
-if __name__=="__main__":
+def test_audit_p1_p2_blocking():
+    r = scanner.analyze("TEST", bars=bars(), fundamentals={"forward_pe": 10, "spread_pct": 0.1}, news={"status": "NA_NO_SOURCE", "items": [], "score": 0})
+    assert r["gates"]["P2"].startswith("BLOCK") and r["verdict"] == "BLOCKED_GATES", r
+    r = scanner.analyze("TEST", bars=bars(), fundamentals={}, news={"status": "OK", "items": [], "score": 0})
+    assert r["gates"]["P1"].startswith("BLOCK") and r["verdict"] == "BLOCKED_GATES", r
+
+def test_audit_enrichment_fail_closed():
+    orig = (scanner.analyze, scanner.api_sources.enrich_candidates, scanner.api_sources.fred_macro)
+    calls = [0]
+    def fake(t, **k):
+        calls[0] += 1
+        if calls[0] > 1: raise ConnectionError("down")
+        return R(t, "WATCH")
+    scanner.analyze = fake
+    scanner.api_sources.enrich_candidates = lambda rs, top: {"status": "OK"}
+    scanner.api_sources.fred_macro = lambda: {"status": "OK"}
+    try:
+        out = scanner.scan(["AAA"], enrich_top=1)
+    finally:
+        scanner.analyze, scanner.api_sources.enrich_candidates, scanner.api_sources.fred_macro = orig
+    r = out["results"][0]
+    assert r["verdict"] == "BLOCKED_ENRICHMENT" and r["gates"]["P1"].startswith("BLOCK"), r
+
+def test_audit_kill_switch_two_sources():
+    r = scanner.analyze("TEST", bars=bars(), fundamentals={"forward_pe": 10, "spread_pct": 0.1}, news={"status": "OK", "items": [], "score": 0}, cfg={"price_sources": [1000.0]})
+    assert r["kill_switch"]["entries_allowed"] is False and r["verdict"] == "BLOCKED_KILL_SWITCH", r
+
+def test_audit_shadow_gap_loss():
+    import tempfile
+    from ayin import journal
+    orig = journal.data.fetch_bars
+    journal.data.fetch_bars = lambda t, **k: [{"date": "2026-01-02", "open": 80, "high": 85, "low": 75, "close": 82, "volume": 1}]
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "shadow.csv")
+            with open(p, "w", newline="") as f:
+                f.write("ticker,entry_date,entry,stop,target,status,outcome_r\nTEST,2026-01-01,100,90,120,OPEN,\n")
+            rows = journal.update_outcomes(p)
+    finally:
+        journal.data.fetch_bars = orig
+    assert rows[0]["status"] == "STOPPED" and float(rows[0]["outcome_r"]) < -1.9, rows
+
+def test_audit_beta_date_alignment():
+    from ayin import risk
+    sb, bb, sp, bp = [], [], 100.0, 100.0
+    for i in range(80):
+        d = f"2025-{i//28+1:02d}-{i%28+1:02d}"
+        if i:
+            r = 0.01 if i % 2 else -0.01; bp *= 1 + r; sp *= 1 + 2 * r
+        sb.append({"date": d, "close": sp}); bb.append({"date": d, "close": bp})
+    bb += [{"date": f"2026-01-{i+1:02d}", "close": 1000.0 if i % 2 else 10.0} for i in range(20)]
+    out = risk.beta_correlation(sb, bb)
+    assert out["status"] == "OK" and out["beta"] > 1.8, out
+
+def test_audit_cache_filename():
+    import json, tempfile
+    from ayin import data
+    orig = (data.CACHE, data._get)
+    payload = json.dumps({"chart": {"result": [{"timestamp": [1700000000], "indicators": {"quote": [{"open": [1], "high": [1], "low": [1], "close": [1], "volume": [1]}]}}]}}).encode()
+    with tempfile.TemporaryDirectory() as d:
+        data.CACHE = d; data._get = lambda url: payload
+        try:
+            assert data.fetch_bars("../BRK/B")
+        finally:
+            data.CACHE, data._get = orig
+        names = os.listdir(d)
+        assert len(names) == 1 and os.path.isfile(os.path.join(d, names[0])) and "/" not in names[0], names
+
+if __name__ == "__main__":
     for name,fn in sorted(list(globals().items())):
         if name.startswith("test_"): fn(); print("PASS",name)
     print("ALL REGRESSION TESTS PASSED")

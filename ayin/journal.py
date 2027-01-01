@@ -54,7 +54,7 @@ def update_outcomes(path=SHADOW, cost_pct=0.001):
                 row[key] = round((bars[horizon - 1]["close"] / entry - 1 - 2 * cost_pct) * 100, 2)
         for i, b in enumerate(bars[:20]):
             if b["low"] <= stop:
-                row.update(status="STOPPED", outcome_r=round(-1 - 2 * cost_pct * entry / risk, 3)); break
+                _exit = min(stop, float(b.get("open") or stop)); row.update(status="STOPPED", outcome_r=round((_exit - entry) / risk - 2 * cost_pct * entry / risk, 3)); break
             if b["high"] >= target:
                 row.update(status="TARGET_2R", outcome_r=round(2 - 2 * cost_pct * entry / risk, 3)); break
         else:
