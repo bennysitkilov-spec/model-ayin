@@ -53,3 +53,31 @@ MACD/Stochastic/Bollinger/פיבוטים/תמיכה-התנגדות), דובי, �
 גודל פוזיציה כחישוב בלבד, Kill Switch, וטבלת ראיות: סטטוס+קישור+שעה לכל מקור.
 חוסר גלוי מוריד ביטחון, לא מושמט. אישור/ביטול בסגירה רשמית בלבד.
 לא ייעוץ השקעות, לא בוצעה עסקה.
+
+
+## 8 API sources in daily scanner (ayin/api_sources.py)
+
+Top `AYIN_API_TOP_N` (default 5) candidates are enriched from all 8 sources;
+the next shown candidates get explicit `NA_NOT_ENRICHED`. Every record in
+`output/scan.json` carries `source`, `available_ts` (UTC, when available to
+us), `provider_ts`, `status` (`OK` or `NA_*`), `data` (null on NA) and the
+rate-limit state. The daily report lists per-candidate
+`source=status@available_ts` plus a per-source OK/NA/calls table.
+Keys come only from GitHub Secrets env vars and are never printed.
+
+| source | env var | use | min interval | per-run budget |
+|---|---|---|---|---|
+| alphavantage | ALPHAVANTAGE_API_KEY | news sentiment | 12.5s | 20 |
+| finnhub | FINNHUB_API_KEY | quote | 1.1s | 50 |
+| fmp | FMP_API_KEY | quote | 1.0s | 50 |
+| fred | FRED_API_KEY | macro DGS10/VIXCLS/DFF (once, shared) | 0.6s | 20 |
+| massive | MASSIVE_API_KEY | previous-day aggregate | 12.5s | 20 |
+| tiingo | TIINGO_API_KEY | IEX quote | 1.0s | 50 |
+| tradytics | TRADYTICS_API_KEY | options exposure | 2.0s | 20 |
+| twelvedata | TWELVEDATA_API_KEY | quote | 8.0s | 20 |
+
+Overrides: `AYIN_RATE_<SOURCE>_MIN_INTERVAL_S`, `AYIN_RATE_<SOURCE>_BUDGET`.
+NA handling: `NA_NO_KEY`, `NA_EMPTY`, `NA_HTTP_*`, `NA_RATE_BUDGET`,
+`NA_ERROR`, `NA_NOT_ENRICHED` — missing data is marked, never invented.
+Verify after a run: `python scripts/verify_api_report.py output/scan.json output/report.md`
+(also a step in the daily workflow; fails if a source is absent or a key leaked).
