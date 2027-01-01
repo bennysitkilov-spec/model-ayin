@@ -1,6 +1,6 @@
 # Sectors coverage
 
-- Generated: 2027-01-01T21:41:46+00:00
+- Generated: 2027-01-01T21:43:42+00:00
 - Universe: 626 tickers (data/universe.txt)
 - Covered: 620 (99.04%)
 - Missing: 6
