@@ -198,7 +198,8 @@ def apply_quality_gate(result,quality):
  blocking=q.get("blocking_reasons")
  if blocking is None:
   blocking=[] if q.get("passed",True) else q.get("reasons",["quality"])
- q["blocking_reasons"]=blocking; q["verdict_before"]=result.get("verdict")
+ q["verdict_before"]=verdict
+        q["blocking_reasons"]=blocking; q["verdict_before"]=result.get("verdict")
  result["quality_gate"]=q; result["quality"]=q
  if blocking: result["verdict"]="BLOCKED_QUALITY"
  return result
