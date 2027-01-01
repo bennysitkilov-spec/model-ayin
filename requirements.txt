@@ -1,2 +1,4 @@
 # requests: 8 API sources (ayin/api_sources.py) + scripts/test_secrets.py
 requests>=2.32
+# websocket-client: Finnhub realtime (ayin/finnhub_ws.py)
+websocket-client>=1.8
