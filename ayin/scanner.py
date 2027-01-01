@@ -21,18 +21,20 @@ SECTOR_ETFS = {"XLK": "Technology", "XLC": "Communication", "XLY": "ConsumerDisc
                "XLV": "Health", "XLI": "Industrials", "XLB": "Materials",
                "XLRE": "RealEstate", "XLU": "Utilities"}
 
-def sector_strength():
-    """Relative strength of sector ETFs vs SPY over 20/60/120d."""
-    spy = ind.closes(data.fetch_bars("SPY"))
-    out = {}
-    for etf, name in SECTOR_ETFS.items():
-        c = ind.closes(data.fetch_bars(etf))
-        if len(c) < 121 or len(spy) < 121:
-            out[etf] = {"sector": name, "status": "NA_NO_SOURCE"}; continue
-        rs = {f"rs{n}": round((ind.ret(c, n) - ind.ret(spy, n)) * 100, 2) for n in (20, 60, 120)}
-        out[etf] = {"sector": name, **rs,
-                    "score": round(sum(rs.values()) / 3, 2), "status": "OK"}
-    return dict(sorted(out.items(), key=lambda kv: -(kv[1].get("score") or -999)))
+def sector_strength(etfs=None):
+ spy=ind.closes(data.fetch_bars("SPY"))
+ out={}
+ for etf,name in (etfs or SECTOR_ETFS).items():
+  try:
+   c=ind.closes(data.fetch_bars(etf))
+   if len(c)<121 or len(spy)<121:
+    out[etf]={"sector":name,"status":"NA_NO_SOURCE"}; continue
+   rs={f"rs{n}":round((ind.ret(c,n)-ind.ret(spy,n))*100,2) for n in (20,60,120)}
+   out[etf]={"sector":name,"status":"OK",**rs,
+    "score":round(sum(rs.values())/3,2)}
+  except Exception as e:
+   out[etf]={"sector":name,"status":"ERROR","error":str(e)}
+ return dict(sorted(out.items(),key=lambda kv:-(kv[1].get("score") or -999)))
 
 def analyze(ticker, bars=None, fundamentals=None, news=None, cfg=None):
     cfg = cfg or {}
@@ -165,10 +167,9 @@ def scan(tickers, cfg=None, with_news=True, enrich_top=30):
                 enriched["sec"] = api.sec_recent_filings(r["ticker"])
                 enriched["finnhub"] = api.finnhub_quote(r["ticker"])
                 _q = enriched["finnhub"].get("c") if isinstance(enriched.get("finnhub"), dict) else None
-                if _q:
-                    _ks = kill_switch([enriched.get("price"), _q]); enriched["kill_switch_two_sources"] = _ks
-                    if not _ks["entries_allowed"] and enriched.get("verdict") in SIGNAL_VERDICTS:
-                        enriched["verdict"] = "BLOCKED_KILL_SWITCH"; enriched.setdefault("gates", {})["P0"] = "BLOCK kill switch two sources"
+                if enriched.get("verdict") in SIGNAL_VERDICTS:
+                    enriched=apply_kill_switch(enriched,enriched.get("finnhub"))
+                    enriched["kill_switch_two_sources"]=enriched["kill_switch"]
                 results[i] = enriched
             except Exception as e:
                 blocked = dict(r); blocked["gates"] = dict(r.get("gates") or {}); blocked["verdict"] = "BLOCKED_ENRICHMENT"; blocked["gates"]["P1"] = "BLOCK enrichment failed"; blocked["gates"]["P2"] = "BLOCK enrichment failed"; blocked["enrichment"] = {"status": "NA_ERROR", "error": type(e).__name__}; results[i] = blocked
@@ -191,3 +192,41 @@ def scan(tickers, cfg=None, with_news=True, enrich_top=30):
         macro = {"status": "NA_NETWORK", "error": type(e).__name__}
         errors.append({"ticker": "FRED_MACRO", "error": type(e).__name__})
     return {"results": results, "errors": errors, "api_sources": api_summary, "macro_fred": macro}
+
+def apply_quality_gate(result,quality):
+ result=dict(result); q=dict(quality or {})
+ blocking=q.get("blocking_reasons")
+ if blocking is None:
+  blocking=[] if q.get("passed",True) else q.get("reasons",["quality"])
+ q["verdict_before"]=verdict
+        q["blocking_reasons"]=blocking; q["verdict_before"]=result.get("verdict")
+ result["quality_gate"]=q; result["quality"]=q
+ if blocking: result["verdict"]="BLOCKED_QUALITY"
+ return result
+
+def market_closed_now(now=None):
+ from datetime import datetime
+ from zoneinfo import ZoneInfo
+ now=now or datetime.now(ZoneInfo("America/New_York"))
+ if now.weekday()>=5: return True
+ mins=now.hour*60+now.minute
+ return not (9*60+30 <= mins < 16*60)
+
+def apply_kill_switch(result,quote,market_closed=None,has_key=None):
+ result=dict(result)
+ if has_key is None: has_key=bool(os.environ.get("FINNHUB_API_KEY"))
+ if market_closed is None: market_closed=market_closed_now()
+ yahoo=result.get("price")
+ fin=(quote or {}).get("c") if isinstance(quote,dict) else quote
+ status="OK"; reasons=[]
+ if not has_key: status="NA_NO_KEY"; reasons=["NA_NO_KEY: FINNHUB_API_KEY missing"]
+ elif not market_closed: status="NA_MARKET_OPEN"; reasons=["NA_MARKET_OPEN: Finnhub/Yahoo not comparable"]
+ elif not fin or not yahoo: status="NA_NO_SOURCE"; reasons=["NA_NO_SOURCE: explicit two sources required"]
+ else:
+  gap=100*(max(fin,yahoo)/min(fin,yahoo)-1)
+  if gap>2.0: status="BLOCKED"; reasons=[f"price source gap {gap:.2f}% > limit"]
+ result["kill_switch"]={"status":status,"entries_allowed":status=="OK",
+  "reasons":reasons,"sources":{"yahoo":yahoo,"finnhub":fin},
+  "market_closed":bool(market_closed),"verdict_before":result.get("verdict")}
+ if status!="OK": result["verdict"]="BLOCKED_KILL_SWITCH"
+ return result

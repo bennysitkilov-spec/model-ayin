@@ -28,7 +28,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import data, indicators as ind
+from . import data
+from .execution import evaluate_trade
+from . import indicators as ind
 from .backtest import signal_at
 
 BASE_COST_PCT = 0.001  # 0.10% per side, same as ayin/backtest.py
@@ -39,30 +41,26 @@ TRAIN_YEARS = 3
 
 
 def _simulate(ticker, bars, t, risk, score=None):
-    entry = bars[t + 1]["open"]
-    stop, target = entry - risk, entry + 2 * risk
-    outcome, exit_i = None, t + HORIZON
-    for i in range(t + 1, t + 1 + HORIZON):
-        if bars[i]["low"] <= stop:
-            outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] < stop else -1.0), i
-            break
-        if bars[i]["high"] >= target:
-            outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] > target else 2.0), i
-            break
-    if outcome is None:
-        outcome = (bars[exit_i]["close"] - entry) / risk
-    return {
-        "ticker": ticker,
-        "signal_date": bars[t]["date"],
-        "entry_date": bars[t + 1]["date"],
-        "exit_date": bars[exit_i]["date"],
-        "entry": round(entry, 4),
-        "risk_pct": round(risk / entry, 5),
-        "score": score,
-        "gross_r": outcome,
-        "cost_r_x1": 2 * BASE_COST_PCT * entry / risk,
-    }, exit_i
-
+    ev = evaluate_trade(bars[t]["date"], risk, bars[t+1:],
+        horizon=HORIZON, cost_pct=BASE_COST_PCT)
+    if ev["status"] in ("PENDING", "OPEN"):
+        return None, t
+    if ev["status"] == "SKIPPED":
+        return {"ticker": ticker, "signal_date": bars[t]["date"],
+            "entry_date": ev["entry_date"], "exit_date": None,
+            "entry": round(ev["entry"], 4), "score": score,
+            "risk_pct": round(risk / ev["entry"], 5),
+            "status": "SKIPPED", "gross_r": None, "cost_r_x1": 0}, t
+    exit_i = next(j for j in range(t+1, len(bars))
+        if bars[j]["date"] == ev["exit_date"])
+    cost_r = 2 * BASE_COST_PCT * ev["entry"] / risk
+    return {"ticker": ticker, "signal_date": bars[t]["date"],
+        "entry_date": ev["entry_date"], "exit_date": ev["exit_date"],
+        "entry": round(ev["entry"], 4), "score": score,
+        "risk_pct": round(risk / ev["entry"], 5),
+        "status": ev["status"],
+        "gross_r": ev["outcome_r"] + cost_r,
+        "cost_r_x1": cost_r}, exit_i
 
 def _breakout_risk(bars, t):
     """Risk for the breakout-only baseline, or None if not a breakout."""
@@ -109,6 +107,7 @@ def _trades_for(ticker, bars, kind):
 
 
 def _stats(trades, mult):
+    trades=[t for t in trades if t.get("gross_r") is not None]
     if not trades:
         return {"n": 0}
     ordered = sorted(trades, key=lambda x: (x["exit_date"], x["signal_date"], x["ticker"]))
@@ -238,8 +237,8 @@ def run(tickers, out_dir="output"):
         for name, trades in (("model", oos), ("breakout_only", oos_base)):
             for x in sorted(trades, key=lambda z: (z["signal_date"], z["ticker"])):
                 writer.writerow([name, x["ticker"], x["signal_date"], x["entry_date"], x["exit_date"],
-                                 x["entry"], x["risk_pct"], x["score"], round(x["gross_r"], 4),
-                                 *[round(x["gross_r"] - m * x["cost_r_x1"], 4) for m in COST_MULTIPLIERS]])
+                                 x["entry"], x["risk_pct"], x["score"], round(x["gross_r"], 4) if x["gross_r"] is not None else "",
+                                 *[round(x["gross_r"] - m * x["cost_r_x1"], 4) if x["gross_r"] is not None else "" for m in COST_MULTIPLIERS]])
     (out / "walk_forward_backtest.md").write_text(_markdown(result), encoding="utf-8")
     return result
 
