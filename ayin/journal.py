@@ -18,8 +18,11 @@ def _write(path,rows):
  with open(path,"w",newline="",encoding="utf-8") as f:
   w=csv.DictWriter(f,fieldnames=FIELDS); w.writeheader()
   for r in rows: w.writerow({k:r.get(k,"") for k in FIELDS})
-def _tier(verdict):
- return "CORE" if verdict=="BREAKOUT_CANDIDATE" else "EXPERIMENTAL"
+def _tier(result):
+ if isinstance(result,dict):
+  if "signal_at" in result: return "CORE" if result["signal_at"] else "EXPERIMENTAL"
+  result=result.get("verdict")
+ return "CORE" if result=="BREAKOUT_CANDIDATE" else "EXPERIMENTAL"
 def migrate(path):
  if not os.path.exists(path): return False
  with open(path,encoding="utf-8") as f:
@@ -40,7 +43,7 @@ def migrate(path):
  _write(path,rows); return True
 def record(result,path=None,shadow_path=None,executed=False,notes=""):
  path=path or DEFAULT; shadow_path=shadow_path or SHADOW
- migrate(path); migrate(shadow_path)
+ pass
  plan=result.get("plan") or {}
  price=result.get("price"); risk=plan.get("risk")
  if risk is None and price and plan.get("stop"):
@@ -51,16 +54,20 @@ def record(result,path=None,shadow_path=None,executed=False,notes=""):
   verdict=result.get("verdict"),price=price,stop=plan.get("stop",""),
   target_2r=plan.get("target_2r",""),executed=int(bool(executed)),
   status="PENDING" if plan else "NO_PLAN",notes=notes,
-  entry_rule=ENTRY_RULE,tier=_tier(result.get("verdict")))
+  entry_rule=ENTRY_RULE,tier=_tier(result))
  if risk and price: row["risk_pct"]=round(100*float(risk)/float(price),4)
  for k,src in (("breakout_score","breakout"),("value_score","value"),
   ("news_score","news")):
-  v=result.get(src)
+  v=result.get(src+"_score",(result.get("scores") or {}).get(src))
   row[k]=v.get("score","") if isinstance(v,dict) else (v or "")
  rows=_read(path)
  if not any(r.get("ticker")==row["ticker"] and r.get("as_of")==row["as_of"]
   and r.get("verdict")==row["verdict"] for r in rows):
-  rows.append(row); _write(path,rows)
+  if plan and any(r.get("ticker")==row["ticker"] and ((r.get("exit_date") or "")>=row["as_of"] or (r.get("status")=="PENDING" and not r.get("exit_date") and (r.get("as_of") or "")<row["as_of"])) for r in rows): return row
+ rows.append(row)
+ if os.path.exists(path) and os.path.getsize(path):
+  with open(path,"a",newline="",encoding="utf-8") as f: csv.DictWriter(f,fieldnames=FIELDS).writerow({k:row.get(k,"") for k in FIELDS})
+ else: _write(path,rows)
  srows=_read(shadow_path)
  active=any(r.get("ticker")==row["ticker"] and
   r.get("status") in ("PENDING","OPEN") for r in srows)
@@ -68,10 +75,11 @@ def record(result,path=None,shadow_path=None,executed=False,notes=""):
   srows.append(row); _write(shadow_path,srows)
  return row
 def update_outcomes(path=None,cost_pct=0.001):
- path=path or SHADOW; migrate(path); rows=_read(path)
+ path=path or SHADOW; rows=_read(path)
  changed=0; errors=[]
  for r in rows:
   if r.get("status") not in ("PENDING","OPEN"): continue
+  if r.get("entry_rule") and r["entry_rule"]!=ENTRY_RULE: continue
   try:
    bars=data.fetch_bars(r["ticker"])
    price=float(r["price"])
@@ -94,7 +102,7 @@ def update_outcomes(path=None,cost_pct=0.001):
    if r!=old: changed+=1
   except Exception as e:
    errors.append({"ticker":r.get("ticker"),"error":str(e)})
- _write(path,rows)
+ _write(path,rows) if changed else None
  return {"changed":changed,"errors":errors,"rows":len(rows)}
 def summary(path=None):
  rows=[r for r in _read(path or SHADOW) if r.get("outcome_r") not in ("",None)]

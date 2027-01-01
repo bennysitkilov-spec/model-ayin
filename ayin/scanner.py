@@ -100,7 +100,7 @@ def analyze(ticker, bars=None, fundamentals=None, news=None, cfg=None):
              drawdown_52w_pct=round(dd * 100, 1) if dd is not None else None,
              dollar_volume=round(dvol), sector=ticker_sector(ticker, f), sector_etf=next((e for e,n in SECTOR_ETFS.items() if n==ticker_sector(ticker, f)), None), market_cap=f.get("market_cap"),
              forward_pe=fpe, plan=plan)
-    r["scores"] = {"breakout": bo, "value": val, "news": n["score"]}
+    r["scores"] = {"breakout": bo, "value": val, "news": n["score"]}; r["signal_at"] = bool(plan and bo >= 80 and len(bars) >= 210 and (plan["entry_ref"]-plan["stop"]) / price <= 0.08)
     r["reasons"] = {"breakout": reasons, "value": vreasons,
                     "news_items": [i["title"] for i in n["items"][:3]],
                     "news_priced_in": priced_in}
@@ -166,9 +166,9 @@ def scan(tickers, cfg=None, with_news=True, enrich_top=30):
                 enriched = analyze(r["ticker"], cfg=cfg)
                 enriched["sec"] = api.sec_recent_filings(r["ticker"])
                 enriched["finnhub"] = api.finnhub_quote(r["ticker"])
-                _q = enriched["finnhub"].get("c") if isinstance(enriched.get("finnhub"), dict) else None
+                _q = enriched["finnhub"].get("price",enriched["finnhub"].get("c")) if isinstance(enriched.get("finnhub"), dict) else None
                 if enriched.get("verdict") in SIGNAL_VERDICTS:
-                    enriched=apply_kill_switch(enriched,enriched.get("finnhub"))
+                    enriched=apply_quality_gate(apply_kill_switch(enriched,enriched.get("finnhub")),enriched.get("quality"))
                     enriched["kill_switch_two_sources"]=enriched["kill_switch"]
                 results[i] = enriched
             except Exception as e:

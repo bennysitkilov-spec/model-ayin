@@ -43,7 +43,7 @@ jobs:
         if: env.SKIP != '1'
         with:
           path: data/cache
-          key: ayin-bars-${{ github.run_id }}
+          key: ayin-bars-${{ hashFiles('data/universe.txt', 'requirements.txt') }}
           restore-keys: ayin-bars-
       - name: Test
         if: env.SKIP != '1'
@@ -54,21 +54,21 @@ jobs:
         id: guard
         run: |
           today=$(TZ=Asia/Jerusalem date +%F)
-          if grep -qx "$today ${{ github.sha }}" journal/last_run.txt 2>/dev/null; then echo "skip=true" >> $GITHUB_OUTPUT; else echo "skip=false" >> $GITHUB_OUTPUT; fi
+          if grep -q "^$today " journal/last_run.txt 2>/dev/null; then echo "skip=true" >> $GITHUB_OUTPUT; else echo "skip=false" >> $GITHUB_OUTPUT; fi
       - name: Daily real-data run (sectors + scan + shadow + report)
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
         run: python main.py daily --universe data/universe.txt --top 30 --out output
       - name: Verify report uses all 8 API sources (no keys printed)
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
         run: python scripts/verify_api_report.py output/scan.json output/report.md
       - uses: actions/upload-artifact@v4
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
         with:
-          name: model-ayin-output-${{ github.run_id }}
+          name: model-ayin-output
           path: output/
           retention-days: 30
       - name: Commit journal back
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "model-ayin"
           git config user.email "model-ayin@users.noreply.github.com"

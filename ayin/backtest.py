@@ -21,6 +21,7 @@ def signal_at(bars, t):
     if rsi is not None and 55 <= rsi <= 75: score += 20
     if score < 80 or not atr: return None
     risk = max(2 * atr, 0.02 * price)
+    if risk / price > 0.08: return None
     return {"score": score, "risk": risk, "base_volume_ratio": ind.base_volume_ratio(hist)}
 
 def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20, sector="UNKNOWN"):
@@ -40,7 +41,7 @@ def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20, sector="UNKNOWN"):
         trades.append({"ticker": ticker, "signal_date": bars[t]["date"],
             "entry_date": ev["entry_date"], "entry": round(ev["entry"],4), "stop": round(ev["stop"],4), "target": round(ev["target"],4), "risk": round(risk,4),
             "exit_date": ev["exit_date"], "status": ev["status"], "stop": round(ev["stop"],4), "target": round(ev["target"],4),
-            "risk": round(risk,4), "risk_pct_of_entry": round(risk/ev["entry"],5),
+            "risk": round(risk,4), "risk_pct_of_entry": round(risk/ev["entry"],5), "risk_pct_of_signal_close": round(risk/bars[t]["close"],5),
             "base_volume_ratio": sig.get("base_volume_ratio"),
             "sector": sector, "score": sig.get("score"),
             "outcome_r": (round(ev["outcome_r"],4)
@@ -97,7 +98,7 @@ def validate_component(baseline, component, min_n=200, min_improvement_r=0.10, t
 
 def purged_split(trades):
     """60/20/20 by signal order, purging trades whose exit overlaps next split."""
-    ts = sorted(trades, key=lambda x: x["signal_date"])
+    ts = sorted([t for t in trades if t.get("exit_date")], key=lambda x: x["signal_date"])
     n = len(ts); a, b = int(n*0.6), int(n*0.8)
     train, valid, test = ts[:a], ts[a:b], ts[b:]
     if valid: train = [t for t in train if t["exit_date"] < valid[0]["signal_date"]]
@@ -115,7 +116,7 @@ def portfolio_backtest(trades, capital=100000.0, max_positions=10, max_sector_pc
     equity = peak = float(capital); max_dd = 0.0; open_pos = []; taken = []; skipped = []
     def settle(upto, inclusive=False):
         nonlocal equity, peak, max_dd, open_pos
-        due = [p for p in open_pos if p["exit_date"] < upto or (inclusive and p["exit_date"] == upto)]
+        due = [p for p in open_pos if p.get("exit_date") and p["exit_date"] < upto or (inclusive and p["exit_date"] == upto)]
         open_pos = [p for p in open_pos if p not in due]
         for p in sorted(due, key=lambda x: x["exit_date"]):
             equity += p["risk_amount"] * p["outcome_r"]
@@ -123,6 +124,8 @@ def portfolio_backtest(trades, capital=100000.0, max_positions=10, max_sector_pc
             max_dd = max(max_dd, (peak-equity)/peak*100 if peak else 0)
     for t in sorted(trades, key=lambda x: (x.get("entry_date") or x["signal_date"], x["ticker"])):
         # Legacy trades without entry_date keep same-day settlement semantics.
+        if not t.get("exit_date") or t.get("outcome_r") is None:
+            skipped.append({**t, "skip_reason": t.get("status") or "NO_EXIT"}); continue
         settle(t.get("entry_date") or t["signal_date"], inclusive=not t.get("entry_date"))
         dd = (peak-equity)/peak*100 if peak else 0
         if dd >= max_drawdown_pct:
