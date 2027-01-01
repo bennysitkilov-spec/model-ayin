@@ -12,10 +12,10 @@ test-period outcomes.
 Costs: base cost is 0.10% per side (as in ayin/backtest.py), reported
 at x1 / x2 / x3 multipliers. Baselines: breakout-only trades (same
 entry/stop/target/horizon/costs, no score), SPY buy-and-hold, and an
-equal-weight buy-and-hold of the fetched universe.
+equal-weight daily-rebalanced (not buy-and-hold) of the fetched universe.
 
 Limitations: survivorship (current universe applied to past years),
-Yahoo adjusted prices, gap-through-stop fills at the stop (as in
+Yahoo adjusted prices, gap-through-stop/target fills at that bar's open (as in
 ayin/backtest.py), no slippage beyond the cost multiplier, and the
 R drawdown is a trade-sequence drawdown (trades overlap across
 tickers), not a portfolio equity drawdown.
@@ -41,13 +41,13 @@ TRAIN_YEARS = 3
 def _simulate(ticker, bars, t, risk, score=None):
     entry = bars[t + 1]["open"]
     stop, target = entry - risk, entry + 2 * risk
-    outcome, exit_i = None, min(t + HORIZON, len(bars) - 1)
-    for i in range(t + 1, min(t + 1 + HORIZON, len(bars))):
+    outcome, exit_i = None, t + HORIZON
+    for i in range(t + 1, t + 1 + HORIZON):
         if bars[i]["low"] <= stop:
-            outcome, exit_i = -1.0, i
+            outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] < stop else -1.0), i
             break
         if bars[i]["high"] >= target:
-            outcome, exit_i = 2.0, i
+            outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] > target else 2.0), i
             break
     if outcome is None:
         outcome = (bars[exit_i]["close"] - entry) / risk
@@ -84,7 +84,7 @@ def _breakout_risk(bars, t):
 
 def _trades_for(ticker, bars, kind):
     trades, t = [], 210
-    while t < len(bars) - 1:
+    while t + HORIZON < len(bars):  # full horizon required; truncated trades excluded
         # Exact pre-filter: score >= 80 is impossible without the 35-point
         # breakout component (max without it is 25+20+20=65), and both
         # strategies require price >= 5. This only skips bars that
@@ -137,7 +137,7 @@ def _stats(trades, mult):
 
 
 def _buy_hold(bars_by_ticker, year):
-    """Equal-weight buy-and-hold return and daily max drawdown for a year."""
+    """equal-weight daily-rebalanced (not buy-and-hold) return and daily max drawdown for a year."""
     daily = {}
     for bars in bars_by_ticker.values():
         prev = None
