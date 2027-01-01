@@ -22,7 +22,7 @@ def signal_at(bars, t):
     if risk / price > 0.08: return None
     return {"score": score, "risk": risk, "base_volume_ratio": ind.base_volume_ratio(hist)}
 
-def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20):
+def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20, sector="UNKNOWN"):
     bars = bars if bars is not None else data.fetch_bars(ticker, range_="5y")
     trades, t = [], 210
     while t + horizon < len(bars):
@@ -30,8 +30,8 @@ def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20):
         if not sig:
             t += 1; continue
         entry = bars[t + 1]["open"]
-        if entry <= stop or entry >= target:  # gapped through plan: no fill
-            t += 1; continue; risk = sig["risk"]
+        risk = sig["risk"]; stop, target = entry - risk, entry + 2 * risk
+            pass  # stop/target defined before any gap check (was NameError)
         stop, target = entry - risk, entry + 2 * risk
         outcome, exit_i = None, t + horizon
         for i in range(t + 1, t + 1 + horizon):
@@ -41,7 +41,7 @@ def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20):
             outcome = (bars[exit_i]["close"] - entry) / risk
         outcome -= 2 * cost_pct * entry / risk
         trades.append({"ticker": ticker, "sector": sector, "risk_pct_of_entry": round(risk/entry,6) if entry else None, "signal_date": bars[t]["date"],
-                       "entry": round(entry, 2), "outcome_r": round(outcome, 3),
+                       "signal_date": bars[t]["date"], "entry": round(entry, 2), "outcome_r": round(outcome, 3),
                        "exit_date": bars[exit_i]["date"],
                        "base_volume_ratio": round(sig["base_volume_ratio"], 2)
                        if sig["base_volume_ratio"] else None})
