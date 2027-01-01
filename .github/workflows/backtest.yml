@@ -1,0 +1,33 @@
+name: backtest
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Comma-separated tickers"
+        default: "AAPL,MSFT,NVDA"
+        required: true
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regression tests (sector/stop/risk)
+        run: python -m unittest discover -s tests -p "test_backtest_sector_stop_risk.py" -v
+      - name: Run main.py backtest
+        env:
+          TICKERS: ${{ inputs.tickers }}
+        run: |
+          python main.py backtest --tickers "$TICKERS" | tee backtest.json
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat backtest.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-result
+          path: backtest.json
