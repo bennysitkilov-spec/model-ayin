@@ -1,0 +1,32 @@
+name: sectors
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"  # weekly rebuild (Mon 05:17 UTC)
+permissions:
+  contents: write
+jobs:
+  sectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild data/sectors.json (Wikipedia GICS + SEC EDGAR SIC)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/build_sectors.py --no-yahoo --min-coverage 95
+      - name: Coverage report
+        run: cat data/sectors_coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Tests
+        run: |
+          pip install requests
+          python -m unittest tests.test_sectors -v
+      - name: Commit refreshed sectors
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sectors.json data/sectors_coverage.md
+          git diff --cached --quiet || git commit -m "data: refresh sectors.json + coverage report"
+          git push

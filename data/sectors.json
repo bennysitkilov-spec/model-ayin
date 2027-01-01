@@ -1,0 +1,3163 @@
+{
+ "_meta": {
+  "generated_at": "2027-01-01T21:34:53+00:00",
+  "universe": 626,
+  "covered": 620,
+  "coverage_pct": 99.04,
+  "missing": [
+   "BXSL",
+   "FSK",
+   "HTGC",
+   "OBDC",
+   "OTF",
+   "SPY"
+  ],
+  "by_sector": {
+   "Communication": 11,
+   "ConsumerDisc": 70,
+   "ConsumerStaples": 35,
+   "Energy": 39,
+   "Financials": 87,
+   "Health": 80,
+   "Industrials": 81,
+   "Materials": 38,
+   "RealEstate": 44,
+   "Technology": 121,
+   "Utilities": 14
+  },
+  "by_source": {
+   "sec-edgar-sic": 114,
+   "wikipedia-sp400": 132,
+   "wikipedia-sp500": 282,
+   "wikipedia-sp600": 92
+  },
+  "notes": [
+   "wikipedia-sp500: 503 rows, +282 universe tickers",
+   "wikipedia-sp400: 400 rows, +132 universe tickers",
+   "wikipedia-sp600: 603 rows, +92 universe tickers",
+   "sec-edgar-sic: +114 of 120 missing"
+  ],
+  "taxonomy": [
+   "Technology",
+   "Communication",
+   "ConsumerDisc",
+   "ConsumerStaples",
+   "Energy",
+   "Financials",
+   "Health",
+   "Industrials",
+   "Materials",
+   "RealEstate",
+   "Utilities"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
+   "https://en.wikipedia.org/wiki/List_of_S%26P_600_companies",
+   "https://www.sec.gov/files/company_tickers.json",
+   "https://data.sec.gov/submissions/CIK##########.json"
+  ]
+ },
+ "sectors": {
+  "A": {
+   "sector": "Health",
+   "industry": "Life Sciences Tools & Services",
+   "source": "wikipedia-sp500"
+  },
+  "AA": {
+   "sector": "Materials",
+   "industry": "Aluminum",
+   "source": "wikipedia-sp400"
+  },
+  "AAL": {
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "source": "wikipedia-sp400"
+  },
+  "AAOI": {
+   "sector": "Technology",
+   "industry": "Semiconductors & Related Devices",
+   "source": "sec-edgar-sic"
+  },
+  "AAPL": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "ABBV": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp500"
+  },
+  "ABCL": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "ABT": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "ACAD": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp600"
+  },
+  "ACGL": {
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "source": "wikipedia-sp500"
+  },
+  "ACI": {
+   "sector": "ConsumerStaples",
+   "industry": "Food Retail",
+   "source": "wikipedia-sp400"
+  },
+  "ADBE": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "ADI": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "ADM": {
+   "sector": "ConsumerStaples",
+   "industry": "Agricultural Products & Services",
+   "source": "wikipedia-sp500"
+  },
+  "ADMA": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp600"
+  },
+  "ADP": {
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "source": "wikipedia-sp500"
+  },
+  "ADSK": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "AEO": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp600"
+  },
+  "AFL": {
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "source": "wikipedia-sp500"
+  },
+  "AGLT": {
+   "sector": "Industrials",
+   "industry": "General Industrial Machinery & Equipment, NEC",
+   "source": "sec-edgar-sic"
+  },
+  "AGNC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "source": "wikipedia-sp400"
+  },
+  "AHR": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp400"
+  },
+  "AIG": {
+   "sector": "Financials",
+   "industry": "Multi-line Insurance",
+   "source": "wikipedia-sp500"
+  },
+  "AKAM": {
+   "sector": "Technology",
+   "industry": "Internet Services & Infrastructure",
+   "source": "wikipedia-sp500"
+  },
+  "ALAB": {
+   "sector": "Technology",
+   "industry": "Semiconductors & Related Devices",
+   "source": "sec-edgar-sic"
+  },
+  "ALB": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp500"
+  },
+  "ALH": {
+   "sector": "Industrials",
+   "industry": "Refrigeration & Service Industry Machinery",
+   "source": "sec-edgar-sic"
+  },
+  "ALK": {
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "source": "wikipedia-sp400"
+  },
+  "ALKS": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp600"
+  },
+  "ALL": {
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "source": "wikipedia-sp500"
+  },
+  "ALLY": {
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "source": "wikipedia-sp400"
+  },
+  "ALNY": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "AM": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "source": "wikipedia-sp400"
+  },
+  "AMCR": {
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "source": "wikipedia-sp500"
+  },
+  "AMD": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "AMGN": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp500"
+  },
+  "AMKR": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp400"
+  },
+  "AMRX": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp600"
+  },
+  "AMRZ": {
+   "sector": "Materials",
+   "industry": "Cement, Hydraulic",
+   "source": "sec-edgar-sic"
+  },
+  "AMT": {
+   "sector": "RealEstate",
+   "industry": "Telecom Tower REITs",
+   "source": "wikipedia-sp500"
+  },
+  "AMTM": {
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "source": "wikipedia-sp600"
+  },
+  "AMZN": {
+   "sector": "ConsumerDisc",
+   "industry": "Broadline Retail",
+   "source": "wikipedia-sp500"
+  },
+  "ANET": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "ANF": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp400"
+  },
+  "APA": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "APG": {
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "source": "wikipedia-sp400"
+  },
+  "APH": {
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "source": "wikipedia-sp500"
+  },
+  "APLD": {
+   "sector": "Technology",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "source": "sec-edgar-sic"
+  },
+  "APLE": {
+   "sector": "RealEstate",
+   "industry": "Hotel & Resort REITs",
+   "source": "wikipedia-sp600"
+  },
+  "APO": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "APTV": {
+   "sector": "ConsumerDisc",
+   "industry": "Automotive Parts & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "AR": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp400"
+  },
+  "ARE": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Investment Trusts",
+   "source": "sec-edgar-sic"
+  },
+  "ARMK": {
+   "sector": "ConsumerDisc",
+   "industry": "Distributors",
+   "source": "wikipedia-sp400"
+  },
+  "ASB": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "ASO": {
+   "sector": "ConsumerDisc",
+   "industry": "Other Specialty Retail",
+   "source": "wikipedia-sp600"
+  },
+  "ATEN": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp600"
+  },
+  "ATI": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp400"
+  },
+  "AVGO": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "AVPT": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp600"
+  },
+  "AVTR": {
+   "sector": "Health",
+   "industry": "Life Sciences Tools & Services",
+   "source": "wikipedia-sp400"
+  },
+  "AWK": {
+   "sector": "Utilities",
+   "industry": "Water Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "AXON": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "AXP": {
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "source": "wikipedia-sp500"
+  },
+  "AXTA": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp400"
+  },
+  "AXTI": {
+   "sector": "Technology",
+   "industry": "Semiconductors & Related Devices",
+   "source": "sec-edgar-sic"
+  },
+  "BA": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "BAC": {
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "source": "wikipedia-sp500"
+  },
+  "BAH": {
+   "sector": "Industrials",
+   "industry": "Research & Consulting Services",
+   "source": "wikipedia-sp400"
+  },
+  "BALL": {
+   "sector": "Materials",
+   "industry": "Metal, Glass & Plastic Containers",
+   "source": "wikipedia-sp500"
+  },
+  "BANC": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp600"
+  },
+  "BAX": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "BB": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "BBIO": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "BBY": {
+   "sector": "ConsumerDisc",
+   "industry": "Computer & Electronics Retail",
+   "source": "wikipedia-sp500"
+  },
+  "BE": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "BEN": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "BHC": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "BILL": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp400"
+  },
+  "BIRK": {
+   "sector": "ConsumerDisc",
+   "industry": "Footwear, (No Rubber)",
+   "source": "sec-edgar-sic"
+  },
+  "BJ": {
+   "sector": "ConsumerStaples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "source": "wikipedia-sp400"
+  },
+  "BKD": {
+   "sector": "Health",
+   "industry": "Services-Nursing & Personal Care Facilities",
+   "source": "sec-edgar-sic"
+  },
+  "BKNG": {
+   "sector": "ConsumerDisc",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "source": "wikipedia-sp500"
+  },
+  "BKR": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "source": "wikipedia-sp500"
+  },
+  "BLDR": {
+   "sector": "Materials",
+   "industry": "Retail-Lumber & Other Building Materials Dealers",
+   "source": "sec-edgar-sic"
+  },
+  "BMNR": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "BMRN": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp400"
+  },
+  "BMY": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp500"
+  },
+  "BNY": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "BOOT": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp600"
+  },
+  "BOX": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp600"
+  },
+  "BRBR": {
+   "sector": "ConsumerStaples",
+   "industry": "Food and Kindred Products",
+   "source": "sec-edgar-sic"
+  },
+  "BRO": {
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "source": "wikipedia-sp500"
+  },
+  "BRX": {
+   "sector": "RealEstate",
+   "industry": "Retail REITs",
+   "source": "wikipedia-sp400"
+  },
+  "BRZE": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "BSX": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "BTSG": {
+   "sector": "Health",
+   "industry": "Health Care Services",
+   "source": "wikipedia-sp400"
+  },
+  "BTU": {
+   "sector": "Energy",
+   "industry": "Coal & Consumable Fuels",
+   "source": "wikipedia-sp600"
+  },
+  "BURL": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp400"
+  },
+  "BWA": {
+   "sector": "ConsumerDisc",
+   "industry": "Automotive Parts & Equipment",
+   "source": "wikipedia-sp400"
+  },
+  "BX": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "CAG": {
+   "sector": "ConsumerStaples",
+   "industry": "Packaged Foods & Meats",
+   "source": "wikipedia-sp600"
+  },
+  "CAI": {
+   "sector": "Health",
+   "industry": "Services-Medical Laboratories",
+   "source": "sec-edgar-sic"
+  },
+  "CALX": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp600"
+  },
+  "CALY": {
+   "sector": "ConsumerDisc",
+   "industry": "Leisure Products",
+   "source": "wikipedia-sp600"
+  },
+  "CARR": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "source": "wikipedia-sp500"
+  },
+  "CART": {
+   "sector": "ConsumerStaples",
+   "industry": "Food Retail",
+   "source": "wikipedia-sp400"
+  },
+  "CAT": {
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "CAVA": {
+   "sector": "ConsumerDisc",
+   "industry": "Restaurants",
+   "source": "wikipedia-sp400"
+  },
+  "CBRE": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Services",
+   "source": "wikipedia-sp500"
+  },
+  "CCC": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "CCI": {
+   "sector": "RealEstate",
+   "industry": "Telecom Tower REITs",
+   "source": "wikipedia-sp500"
+  },
+  "CCL": {
+   "sector": "ConsumerDisc",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "source": "wikipedia-sp500"
+  },
+  "CDE": {
+   "sector": "Materials",
+   "industry": "Gold",
+   "source": "wikipedia-sp400"
+  },
+  "CDNA": {
+   "sector": "Health",
+   "industry": "Services-Medical Laboratories",
+   "source": "sec-edgar-sic"
+  },
+  "CDNS": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "CE": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp600"
+  },
+  "CELH": {
+   "sector": "ConsumerStaples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "source": "wikipedia-sp400"
+  },
+  "CENX": {
+   "sector": "Materials",
+   "industry": "Aluminum",
+   "source": "wikipedia-sp600"
+  },
+  "CF": {
+   "sector": "Materials",
+   "industry": "Fertilizers & Agricultural Chemicals",
+   "source": "wikipedia-sp500"
+  },
+  "CFG": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp500"
+  },
+  "CG": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp400"
+  },
+  "CGNX": {
+   "sector": "Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "source": "wikipedia-sp400"
+  },
+  "CHDN": {
+   "sector": "ConsumerDisc",
+   "industry": "Casinos & Gaming",
+   "source": "wikipedia-sp400"
+  },
+  "CHRW": {
+   "sector": "Industrials",
+   "industry": "Air Freight & Logistics",
+   "source": "wikipedia-sp500"
+  },
+  "CIEN": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "CIFR": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "CL": {
+   "sector": "ConsumerStaples",
+   "industry": "Household Products",
+   "source": "wikipedia-sp500"
+  },
+  "CLBK": {
+   "sector": "Financials",
+   "industry": "Savings Institution, Federally Chartered",
+   "source": "sec-edgar-sic"
+  },
+  "CLF": {
+   "sector": "Materials",
+   "industry": "Steel",
+   "source": "wikipedia-sp400"
+  },
+  "CLS": {
+   "sector": "Technology",
+   "industry": "Printed Circuit Boards",
+   "source": "sec-edgar-sic"
+  },
+  "CLX": {
+   "sector": "ConsumerStaples",
+   "industry": "Household Products",
+   "source": "wikipedia-sp500"
+  },
+  "CMG": {
+   "sector": "ConsumerDisc",
+   "industry": "Restaurants",
+   "source": "wikipedia-sp500"
+  },
+  "CNC": {
+   "sector": "Health",
+   "industry": "Managed Health Care",
+   "source": "wikipedia-sp500"
+  },
+  "CNH": {
+   "sector": "Industrials",
+   "industry": "Agricultural & Farm Machinery",
+   "source": "wikipedia-sp400"
+  },
+  "CNX": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp400"
+  },
+  "COCO": {
+   "sector": "ConsumerStaples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "source": "wikipedia-sp600"
+  },
+  "COF": {
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "source": "wikipedia-sp500"
+  },
+  "COGT": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "COHR": {
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "source": "wikipedia-sp500"
+  },
+  "COLB": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "COLD": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Investment Trusts",
+   "source": "sec-edgar-sic"
+  },
+  "COMP": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Agents & Managers (For Others)",
+   "source": "sec-edgar-sic"
+  },
+  "COO": {
+   "sector": "Health",
+   "industry": "Health Care Supplies",
+   "source": "wikipedia-sp500"
+  },
+  "COP": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "CORZ": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "COST": {
+   "sector": "ConsumerStaples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "source": "wikipedia-sp500"
+  },
+  "CP": {
+   "sector": "Industrials",
+   "industry": "Railroads, Line-Haul Operating",
+   "source": "sec-edgar-sic"
+  },
+  "CPB": {
+   "sector": "ConsumerStaples",
+   "industry": "Packaged Foods & Meats",
+   "source": "wikipedia-sp600"
+  },
+  "CPRT": {
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "source": "wikipedia-sp500"
+  },
+  "CPT": {
+   "sector": "RealEstate",
+   "industry": "Multi-Family Residential REITs",
+   "source": "wikipedia-sp500"
+  },
+  "CRBG": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp400"
+  },
+  "CRDO": {
+   "sector": "Technology",
+   "industry": "Semiconductors & Related Devices",
+   "source": "sec-edgar-sic"
+  },
+  "CRGY": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp600"
+  },
+  "CRH": {
+   "sector": "Materials",
+   "industry": "Construction Materials",
+   "source": "wikipedia-sp500"
+  },
+  "CRK": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp600"
+  },
+  "CRM": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "CRS": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp400"
+  },
+  "CRSP": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "CRWD": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp500"
+  },
+  "CSCO": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "CSGP": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Services",
+   "source": "wikipedia-sp500"
+  },
+  "CSTM": {
+   "sector": "Materials",
+   "industry": "Secondary Smelting & Refining of  Nonferrous Metals",
+   "source": "sec-edgar-sic"
+  },
+  "CSX": {
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "source": "wikipedia-sp500"
+  },
+  "CTAS": {
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "source": "wikipedia-sp500"
+  },
+  "CTRE": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp400"
+  },
+  "CTRI": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmisison & Distribution",
+   "source": "sec-edgar-sic"
+  },
+  "CTSH": {
+   "sector": "Technology",
+   "industry": "IT Consulting & Other Services",
+   "source": "wikipedia-sp500"
+  },
+  "CTVA": {
+   "sector": "Materials",
+   "industry": "Fertilizers & Agricultural Chemicals",
+   "source": "wikipedia-sp400"
+  },
+  "CURB": {
+   "sector": "RealEstate",
+   "industry": "Retail REITs",
+   "source": "wikipedia-sp600"
+  },
+  "CVBF": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp600"
+  },
+  "CVLT": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp400"
+  },
+  "CVS": {
+   "sector": "Health",
+   "industry": "Health Care Services",
+   "source": "wikipedia-sp500"
+  },
+  "CVX": {
+   "sector": "Energy",
+   "industry": "Integrated Oil & Gas",
+   "source": "wikipedia-sp500"
+  },
+  "CWK": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Services",
+   "source": "wikipedia-sp600"
+  },
+  "CYPH": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "CZR": {
+   "sector": "ConsumerDisc",
+   "industry": "Casinos & Gaming",
+   "source": "wikipedia-sp600"
+  },
+  "DAL": {
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "source": "wikipedia-sp500"
+  },
+  "DAN": {
+   "sector": "ConsumerDisc",
+   "industry": "Automotive Parts & Equipment",
+   "source": "wikipedia-sp600"
+  },
+  "DECK": {
+   "sector": "ConsumerDisc",
+   "industry": "Footwear",
+   "source": "wikipedia-sp500"
+  },
+  "DFTX": {
+   "sector": "Materials",
+   "industry": "Medicinal Chemicals & Botanical Products",
+   "source": "sec-edgar-sic"
+  },
+  "DG": {
+   "sector": "ConsumerStaples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "source": "wikipedia-sp500"
+  },
+  "DHC": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Investment Trusts",
+   "source": "sec-edgar-sic"
+  },
+  "DHI": {
+   "sector": "ConsumerDisc",
+   "industry": "Homebuilding",
+   "source": "wikipedia-sp500"
+  },
+  "DHR": {
+   "sector": "Health",
+   "industry": "Life Sciences Tools & Services",
+   "source": "wikipedia-sp500"
+  },
+  "DIS": {
+   "sector": "Communication",
+   "industry": "Movies & Entertainment",
+   "source": "wikipedia-sp500"
+  },
+  "DLTR": {
+   "sector": "ConsumerStaples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "source": "wikipedia-sp500"
+  },
+  "DNLI": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "DOC": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp500"
+  },
+  "DOCU": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp400"
+  },
+  "DOW": {
+   "sector": "Materials",
+   "industry": "Commodity Chemicals",
+   "source": "wikipedia-sp500"
+  },
+  "DOX": {
+   "sector": "Technology",
+   "industry": "Services-Computer Programming Services",
+   "source": "sec-edgar-sic"
+  },
+  "DPC": {
+   "sector": "Materials",
+   "industry": "Nonferrous Foundries (Castings)",
+   "source": "sec-edgar-sic"
+  },
+  "DRH": {
+   "sector": "RealEstate",
+   "industry": "Hotel & Resort REITs",
+   "source": "wikipedia-sp600"
+  },
+  "DT": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp400"
+  },
+  "DVN": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "DX": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Investment Trusts",
+   "source": "sec-edgar-sic"
+  },
+  "DXC": {
+   "sector": "Technology",
+   "industry": "IT Consulting & Other Services",
+   "source": "wikipedia-sp600"
+  },
+  "DXCM": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "DYN": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "EBAY": {
+   "sector": "ConsumerDisc",
+   "industry": "Broadline Retail",
+   "source": "wikipedia-sp500"
+  },
+  "EBC": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp600"
+  },
+  "ED": {
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "EIX": {
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "ELAN": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp400"
+  },
+  "ELF": {
+   "sector": "ConsumerStaples",
+   "industry": "Personal Care Products",
+   "source": "wikipedia-sp400"
+  },
+  "ELS": {
+   "sector": "RealEstate",
+   "industry": "Single-Family Residential REITs",
+   "source": "wikipedia-sp400"
+  },
+  "EMN": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp600"
+  },
+  "EMR": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "ENB": {
+   "sector": "Energy",
+   "industry": "Pipe Lines (No Natural Gas)",
+   "source": "sec-edgar-sic"
+  },
+  "ENPH": {
+   "sector": "Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "source": "wikipedia-sp600"
+  },
+  "ENTG": {
+   "sector": "Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "source": "wikipedia-sp400"
+  },
+  "EOG": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "EPD": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "source": "sec-edgar-sic"
+  },
+  "EPRT": {
+   "sector": "RealEstate",
+   "industry": "Diversified REITs",
+   "source": "wikipedia-sp600"
+  },
+  "EQH": {
+   "sector": "Financials",
+   "industry": "Diversified Financial Services",
+   "source": "wikipedia-sp400"
+  },
+  "EQT": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "ERAS": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "ESI": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp600"
+  },
+  "ESTC": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "ETN": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "ETSY": {
+   "sector": "ConsumerDisc",
+   "industry": "Broadline Retail",
+   "source": "wikipedia-sp600"
+  },
+  "EW": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "EXE": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "EXEL": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp400"
+  },
+  "EXLS": {
+   "sector": "Industrials",
+   "industry": "Data Processing & Outsourced Services",
+   "source": "wikipedia-sp400"
+  },
+  "EXR": {
+   "sector": "RealEstate",
+   "industry": "Self-Storage REITs",
+   "source": "wikipedia-sp500"
+  },
+  "EXTR": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "source": "wikipedia-sp600"
+  },
+  "FA": {
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "source": "wikipedia-sp600"
+  },
+  "FANG": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "FAST": {
+   "sector": "Industrials",
+   "industry": "Trading Companies & Distributors",
+   "source": "wikipedia-sp500"
+  },
+  "FBIN": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "source": "wikipedia-sp400"
+  },
+  "FCPT": {
+   "sector": "RealEstate",
+   "industry": "Other Specialized REITs",
+   "source": "wikipedia-sp600"
+  },
+  "FCX": {
+   "sector": "Materials",
+   "industry": "Copper",
+   "source": "wikipedia-sp500"
+  },
+  "FHB": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp600"
+  },
+  "FHN": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "FIG": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "FIS": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "source": "wikipedia-sp500"
+  },
+  "FISV": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "source": "wikipedia-sp500"
+  },
+  "FITB": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp500"
+  },
+  "FIVE": {
+   "sector": "ConsumerDisc",
+   "industry": "Other Specialty Retail",
+   "source": "wikipedia-sp400"
+  },
+  "FLEX": {
+   "sector": "Technology",
+   "industry": "Electronic Manufacturing Services",
+   "source": "wikipedia-sp500"
+  },
+  "FLG": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "FLUT": {
+   "sector": "Technology",
+   "industry": "Services-Computer Programming, Data Processing, Etc.",
+   "source": "sec-edgar-sic"
+  },
+  "FLY": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "source": "sec-edgar-sic"
+  },
+  "FNB": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "FND": {
+   "sector": "ConsumerDisc",
+   "industry": "Home Improvement Retail",
+   "source": "wikipedia-sp400"
+  },
+  "FNF": {
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "source": "wikipedia-sp400"
+  },
+  "FORM": {
+   "sector": "Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "source": "wikipedia-sp400"
+  },
+  "FROG": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "FRSH": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp600"
+  },
+  "FSLR": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "FSLY": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "FTNT": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp500"
+  },
+  "FTV": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp500"
+  },
+  "FULT": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp600"
+  },
+  "G": {
+   "sector": "Industrials",
+   "industry": "Data Processing & Outsourced Services",
+   "source": "wikipedia-sp400"
+  },
+  "GAP": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp400"
+  },
+  "GE": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "GEHC": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "GEN": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp500"
+  },
+  "GEV": {
+   "sector": "Industrials",
+   "industry": "Heavy Electrical Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "GGG": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp400"
+  },
+  "GILD": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp500"
+  },
+  "GIS": {
+   "sector": "ConsumerStaples",
+   "industry": "Packaged Foods & Meats",
+   "source": "wikipedia-sp500"
+  },
+  "GLPI": {
+   "sector": "RealEstate",
+   "industry": "Other Specialized REITs",
+   "source": "wikipedia-sp400"
+  },
+  "GLW": {
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "source": "wikipedia-sp500"
+  },
+  "GM": {
+   "sector": "ConsumerDisc",
+   "industry": "Automobile Manufacturers",
+   "source": "wikipedia-sp500"
+  },
+  "GME": {
+   "sector": "ConsumerDisc",
+   "industry": "Computer & Electronics Retail",
+   "source": "wikipedia-sp400"
+  },
+  "GNRC": {
+   "sector": "Industrials",
+   "industry": "Heavy Electrical Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "GNTX": {
+   "sector": "ConsumerDisc",
+   "industry": "Automotive Parts & Equipment",
+   "source": "wikipedia-sp400"
+  },
+  "GNW": {
+   "sector": "Financials",
+   "industry": "Multi-line Insurance",
+   "source": "wikipedia-sp600"
+  },
+  "GPN": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "source": "wikipedia-sp500"
+  },
+  "GRAL": {
+   "sector": "Health",
+   "industry": "Services-Medical Laboratories",
+   "source": "sec-edgar-sic"
+  },
+  "GRND": {
+   "sector": "Technology",
+   "industry": "Services-Computer Programming, Data Processing, Etc.",
+   "source": "sec-edgar-sic"
+  },
+  "GS": {
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "source": "wikipedia-sp500"
+  },
+  "GTES": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp600"
+  },
+  "GTX": {
+   "sector": "ConsumerDisc",
+   "industry": "Motor Vehicle Parts & Accessories",
+   "source": "sec-edgar-sic"
+  },
+  "HAL": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "source": "wikipedia-sp500"
+  },
+  "HAS": {
+   "sector": "ConsumerDisc",
+   "industry": "Leisure Products",
+   "source": "wikipedia-sp500"
+  },
+  "HAWK": {
+   "sector": "Technology",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "source": "sec-edgar-sic"
+  },
+  "HAYW": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "source": "wikipedia-sp600"
+  },
+  "HBAN": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp500"
+  },
+  "HD": {
+   "sector": "ConsumerDisc",
+   "industry": "Home Improvement Retail",
+   "source": "wikipedia-sp500"
+  },
+  "HL": {
+   "sector": "Materials",
+   "industry": "Silver",
+   "source": "wikipedia-sp400"
+  },
+  "HLT": {
+   "sector": "ConsumerDisc",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "source": "wikipedia-sp500"
+  },
+  "HOG": {
+   "sector": "ConsumerDisc",
+   "industry": "Motorcycle Manufacturers",
+   "source": "wikipedia-sp400"
+  },
+  "HOMB": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "HON": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "source": "wikipedia-sp500"
+  },
+  "HONA": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "HPE": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "HPQ": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "HR": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp400"
+  },
+  "HST": {
+   "sector": "RealEstate",
+   "industry": "Hotel & Resort REITs",
+   "source": "wikipedia-sp500"
+  },
+  "HUBS": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp400"
+  },
+  "HUT": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "HWM": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "IBM": {
+   "sector": "Technology",
+   "industry": "IT Consulting & Other Services",
+   "source": "wikipedia-sp500"
+  },
+  "ICE": {
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "source": "wikipedia-sp500"
+  },
+  "IFF": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp500"
+  },
+  "INFQ": {
+   "sector": "Technology",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "source": "sec-edgar-sic"
+  },
+  "INGM": {
+   "sector": "Technology",
+   "industry": "Technology Distributors",
+   "source": "wikipedia-sp600"
+  },
+  "INIO": {
+   "sector": "Technology",
+   "industry": "Motors & Generators",
+   "source": "sec-edgar-sic"
+  },
+  "INSM": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "INTC": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "INTU": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "INVH": {
+   "sector": "RealEstate",
+   "industry": "Single-Family Residential REITs",
+   "source": "wikipedia-sp500"
+  },
+  "IONQ": {
+   "sector": "Technology",
+   "industry": "Services-Computer Integrated Systems Design",
+   "source": "sec-edgar-sic"
+  },
+  "IONS": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "IOVA": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "IP": {
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "source": "wikipedia-sp500"
+  },
+  "IR": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp500"
+  },
+  "IRM": {
+   "sector": "RealEstate",
+   "industry": "Other Specialized REITs",
+   "source": "wikipedia-sp500"
+  },
+  "IRT": {
+   "sector": "RealEstate",
+   "industry": "Multi-Family Residential REITs",
+   "source": "wikipedia-sp400"
+  },
+  "ISRG": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "IVZ": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "JHX": {
+   "sector": "Materials",
+   "industry": "Construction Materials",
+   "source": "wikipedia-sp400"
+  },
+  "JNJ": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp500"
+  },
+  "JPM": {
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "source": "wikipedia-sp500"
+  },
+  "KBH": {
+   "sector": "ConsumerDisc",
+   "industry": "Homebuilding",
+   "source": "wikipedia-sp400"
+  },
+  "KBR": {
+   "sector": "Industrials",
+   "industry": "Heavy Construction Other Than Bldg Const - Contractors",
+   "source": "sec-edgar-sic"
+  },
+  "KD": {
+   "sector": "Technology",
+   "industry": "IT Consulting & Other Services",
+   "source": "wikipedia-sp400"
+  },
+  "KDP": {
+   "sector": "ConsumerStaples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "source": "wikipedia-sp500"
+  },
+  "KEY": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp500"
+  },
+  "KEYS": {
+   "sector": "Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "source": "wikipedia-sp500"
+  },
+  "KHC": {
+   "sector": "ConsumerStaples",
+   "industry": "Packaged Foods & Meats",
+   "source": "wikipedia-sp500"
+  },
+  "KKR": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "KLAC": {
+   "sector": "Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "KMB": {
+   "sector": "ConsumerStaples",
+   "industry": "Household Products",
+   "source": "wikipedia-sp500"
+  },
+  "KMI": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "source": "wikipedia-sp500"
+  },
+  "KO": {
+   "sector": "ConsumerStaples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "source": "wikipedia-sp500"
+  },
+  "KR": {
+   "sector": "ConsumerStaples",
+   "industry": "Food Retail",
+   "source": "wikipedia-sp500"
+  },
+  "KRG": {
+   "sector": "RealEstate",
+   "industry": "Retail REITs",
+   "source": "wikipedia-sp400"
+  },
+  "KRMN": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp600"
+  },
+  "KSS": {
+   "sector": "ConsumerDisc",
+   "industry": "Broadline Retail",
+   "source": "wikipedia-sp600"
+  },
+  "KTOS": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp400"
+  },
+  "KVYO": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "LDOS": {
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "source": "wikipedia-sp500"
+  },
+  "LEN": {
+   "sector": "ConsumerDisc",
+   "industry": "Homebuilding",
+   "source": "wikipedia-sp500"
+  },
+  "LFST": {
+   "sector": "Health",
+   "industry": "Health Care Services",
+   "source": "wikipedia-sp600"
+  },
+  "LFTO": {
+   "sector": "Technology",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "source": "sec-edgar-sic"
+  },
+  "LHX": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "LIN": {
+   "sector": "Materials",
+   "industry": "Industrial Gases",
+   "source": "wikipedia-sp500"
+  },
+  "LINE": {
+   "sector": "RealEstate",
+   "industry": "Real Estate Investment Trusts",
+   "source": "sec-edgar-sic"
+  },
+  "LION": {
+   "sector": "Communication",
+   "industry": "Services-Motion Picture & Video Tape Production",
+   "source": "sec-edgar-sic"
+  },
+  "LITE": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "LKQ": {
+   "sector": "ConsumerDisc",
+   "industry": "Distributors",
+   "source": "wikipedia-sp600"
+  },
+  "LLY": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp500"
+  },
+  "LNC": {
+   "sector": "Financials",
+   "industry": "Multi-line Insurance",
+   "source": "wikipedia-sp600"
+  },
+  "LNG": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "source": "wikipedia-sp500"
+  },
+  "LOW": {
+   "sector": "ConsumerDisc",
+   "industry": "Home Improvement Retail",
+   "source": "wikipedia-sp500"
+  },
+  "LRCX": {
+   "sector": "Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "LSCC": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp400"
+  },
+  "LTH": {
+   "sector": "ConsumerDisc",
+   "industry": "Leisure Facilities",
+   "source": "wikipedia-sp400"
+  },
+  "LULU": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "source": "wikipedia-sp500"
+  },
+  "LUMN": {
+   "sector": "Communication",
+   "industry": "Alternative Carriers",
+   "source": "wikipedia-sp600"
+  },
+  "LUV": {
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "source": "wikipedia-sp500"
+  },
+  "LVS": {
+   "sector": "ConsumerDisc",
+   "industry": "Casinos & Gaming",
+   "source": "wikipedia-sp500"
+  },
+  "LW": {
+   "sector": "ConsumerStaples",
+   "industry": "Packaged Foods & Meats",
+   "source": "wikipedia-sp600"
+  },
+  "LYB": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp500"
+  },
+  "LYFT": {
+   "sector": "Industrials",
+   "industry": "Passenger Ground Transportation",
+   "source": "wikipedia-sp600"
+  },
+  "LYV": {
+   "sector": "Communication",
+   "industry": "Movies & Entertainment",
+   "source": "wikipedia-sp500"
+  },
+  "M": {
+   "sector": "ConsumerDisc",
+   "industry": "Broadline Retail",
+   "source": "wikipedia-sp400"
+  },
+  "MAC": {
+   "sector": "RealEstate",
+   "industry": "Retail REITs",
+   "source": "wikipedia-sp600"
+  },
+  "MAR": {
+   "sector": "ConsumerDisc",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "source": "wikipedia-sp500"
+  },
+  "MAS": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "source": "wikipedia-sp500"
+  },
+  "MAT": {
+   "sector": "ConsumerDisc",
+   "industry": "Leisure Products",
+   "source": "wikipedia-sp400"
+  },
+  "MBGL": {
+   "sector": "Industrials",
+   "industry": "Data Processing & Outsourced Services",
+   "source": "wikipedia-sp600"
+  },
+  "MCD": {
+   "sector": "ConsumerDisc",
+   "industry": "Restaurants",
+   "source": "wikipedia-sp500"
+  },
+  "MCHP": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "MDLZ": {
+   "sector": "ConsumerStaples",
+   "industry": "Packaged Foods & Meats",
+   "source": "wikipedia-sp500"
+  },
+  "MDT": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "MDU": {
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "source": "wikipedia-sp600"
+  },
+  "MET": {
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "source": "wikipedia-sp500"
+  },
+  "MGM": {
+   "sector": "ConsumerDisc",
+   "industry": "Casinos & Gaming",
+   "source": "wikipedia-sp500"
+  },
+  "MGNI": {
+   "sector": "Technology",
+   "industry": "Services-Computer Programming, Data Processing, Etc.",
+   "source": "sec-edgar-sic"
+  },
+  "MGY": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp600"
+  },
+  "MIAX": {
+   "sector": "Financials",
+   "industry": "Security Brokers, Dealers & Flotation Companies",
+   "source": "sec-edgar-sic"
+  },
+  "MLI": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp400"
+  },
+  "MMED": {
+   "sector": "Health",
+   "industry": "Surgical & Medical Instruments & Apparatus",
+   "source": "sec-edgar-sic"
+  },
+  "MMM": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "source": "wikipedia-sp500"
+  },
+  "MNST": {
+   "sector": "ConsumerStaples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "source": "wikipedia-sp500"
+  },
+  "MOD": {
+   "sector": "Technology",
+   "industry": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
+   "source": "sec-edgar-sic"
+  },
+  "MOS": {
+   "sector": "Materials",
+   "industry": "Agricultural Chemicals",
+   "source": "sec-edgar-sic"
+  },
+  "MP": {
+   "sector": "Materials",
+   "industry": "Diversified Metals & Mining",
+   "source": "wikipedia-sp400"
+  },
+  "MPC": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "source": "wikipedia-sp500"
+  },
+  "MRK": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp500"
+  },
+  "MRNA": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp500"
+  },
+  "MRSH": {
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "source": "wikipedia-sp500"
+  },
+  "MRVL": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "MS": {
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "source": "wikipedia-sp500"
+  },
+  "MSFT": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp500"
+  },
+  "MTCH": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "source": "wikipedia-sp600"
+  },
+  "MTDR": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp400"
+  },
+  "MTG": {
+   "sector": "Financials",
+   "industry": "Reinsurance",
+   "source": "wikipedia-sp400"
+  },
+  "MTZ": {
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "source": "wikipedia-sp400"
+  },
+  "MU": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "MWA": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp600"
+  },
+  "MXL": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp600"
+  },
+  "NATL": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "source": "wikipedia-sp600"
+  },
+  "NCLH": {
+   "sector": "ConsumerDisc",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "source": "wikipedia-sp500"
+  },
+  "NDAQ": {
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "source": "wikipedia-sp500"
+  },
+  "NEOG": {
+   "sector": "Health",
+   "industry": "Health Care Supplies",
+   "source": "wikipedia-sp600"
+  },
+  "NESR": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Field Services, NEC",
+   "source": "sec-edgar-sic"
+  },
+  "NFLX": {
+   "sector": "Communication",
+   "industry": "Movies & Entertainment",
+   "source": "wikipedia-sp500"
+  },
+  "NI": {
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "NLST": {
+   "sector": "Technology",
+   "industry": "Semiconductors & Related Devices",
+   "source": "sec-edgar-sic"
+  },
+  "NLY": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "source": "wikipedia-sp400"
+  },
+  "NNN": {
+   "sector": "RealEstate",
+   "industry": "Retail REITs",
+   "source": "wikipedia-sp400"
+  },
+  "NOG": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp600"
+  },
+  "NOV": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "source": "wikipedia-sp400"
+  },
+  "NOW": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp500"
+  },
+  "NRG": {
+   "sector": "Utilities",
+   "industry": "Independent Power Producers & Energy Traders",
+   "source": "wikipedia-sp500"
+  },
+  "NTAP": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "NTNX": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp400"
+  },
+  "NTRS": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "NUE": {
+   "sector": "Materials",
+   "industry": "Steel",
+   "source": "wikipedia-sp500"
+  },
+  "NVDA": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "NVST": {
+   "sector": "Health",
+   "industry": "Health Care Supplies",
+   "source": "wikipedia-sp400"
+  },
+  "NVT": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "source": "wikipedia-sp400"
+  },
+  "NWL": {
+   "sector": "ConsumerDisc",
+   "industry": "Housewares & Specialties",
+   "source": "wikipedia-sp600"
+  },
+  "NXPI": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "NXT": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "source": "wikipedia-sp400"
+  },
+  "O": {
+   "sector": "RealEstate",
+   "industry": "Retail REITs",
+   "source": "wikipedia-sp500"
+  },
+  "OHI": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp400"
+  },
+  "OKE": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "source": "wikipedia-sp500"
+  },
+  "OKLO": {
+   "sector": "Utilities",
+   "industry": "Electric Services",
+   "source": "sec-edgar-sic"
+  },
+  "OMC": {
+   "sector": "Communication",
+   "industry": "Advertising",
+   "source": "wikipedia-sp500"
+  },
+  "ON": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "ONB": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "OPCH": {
+   "sector": "Health",
+   "industry": "Health Care Facilities",
+   "source": "wikipedia-sp400"
+  },
+  "ORCL": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "ORI": {
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "source": "wikipedia-sp400"
+  },
+  "ORLY": {
+   "sector": "ConsumerDisc",
+   "industry": "Automotive Retail",
+   "source": "wikipedia-sp500"
+  },
+  "OTEX": {
+   "sector": "Technology",
+   "industry": "Services-Computer Integrated Systems Design",
+   "source": "sec-edgar-sic"
+  },
+  "OTIS": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp500"
+  },
+  "OUST": {
+   "sector": "Industrials",
+   "industry": "General Industrial Machinery & Equipment, NEC",
+   "source": "sec-edgar-sic"
+  },
+  "OXY": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp500"
+  },
+  "P": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "PANW": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp500"
+  },
+  "PATH": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp400"
+  },
+  "PAYO": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "source": "wikipedia-sp600"
+  },
+  "PAYX": {
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "source": "wikipedia-sp500"
+  },
+  "PBI": {
+   "sector": "Industrials",
+   "industry": "Office Services & Supplies",
+   "source": "wikipedia-sp600"
+  },
+  "PCAR": {
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "PCOR": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "PCVX": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "PEGA": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp400"
+  },
+  "PENG": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp600"
+  },
+  "PENN": {
+   "sector": "ConsumerDisc",
+   "industry": "Casinos & Gaming",
+   "source": "wikipedia-sp600"
+  },
+  "PEP": {
+   "sector": "ConsumerStaples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "source": "wikipedia-sp500"
+  },
+  "PFE": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp500"
+  },
+  "PG": {
+   "sector": "ConsumerStaples",
+   "industry": "Personal Care Products",
+   "source": "wikipedia-sp500"
+  },
+  "PGNY": {
+   "sector": "Health",
+   "industry": "Health Care Services",
+   "source": "wikipedia-sp600"
+  },
+  "PGR": {
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "source": "wikipedia-sp500"
+  },
+  "PK": {
+   "sector": "RealEstate",
+   "industry": "Hotel & Resort REITs",
+   "source": "wikipedia-sp400"
+  },
+  "PM": {
+   "sector": "ConsumerStaples",
+   "industry": "Tobacco",
+   "source": "wikipedia-sp500"
+  },
+  "PNC": {
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "source": "wikipedia-sp500"
+  },
+  "PNW": {
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "PPG": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp500"
+  },
+  "PPTA": {
+   "sector": "Materials",
+   "industry": "Gold and Silver Ores",
+   "source": "sec-edgar-sic"
+  },
+  "PR": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp400"
+  },
+  "PRGO": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp600"
+  },
+  "PRMB": {
+   "sector": "ConsumerStaples",
+   "industry": "Beverages",
+   "source": "sec-edgar-sic"
+  },
+  "PRU": {
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "source": "wikipedia-sp500"
+  },
+  "PSN": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp400"
+  },
+  "PSX": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "source": "wikipedia-sp500"
+  },
+  "PTEN": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Drilling",
+   "source": "wikipedia-sp600"
+  },
+  "PURR": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "PYPL": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "source": "wikipedia-sp500"
+  },
+  "Q": {
+   "sector": "Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "QBTS": {
+   "sector": "Technology",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "source": "sec-edgar-sic"
+  },
+  "QCOM": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "QXO": {
+   "sector": "Materials",
+   "industry": "Wholesale-Lumber & Other Construction Materials",
+   "source": "sec-edgar-sic"
+  },
+  "RAL": {
+   "sector": "Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "source": "wikipedia-sp600"
+  },
+  "RBA": {
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "source": "wikipedia-sp400"
+  },
+  "RCL": {
+   "sector": "ConsumerDisc",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "source": "wikipedia-sp500"
+  },
+  "RCUS": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp600"
+  },
+  "RELY": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "source": "wikipedia-sp600"
+  },
+  "REPL": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "REXR": {
+   "sector": "RealEstate",
+   "industry": "Industrial REITs",
+   "source": "wikipedia-sp400"
+  },
+  "REYN": {
+   "sector": "ConsumerStaples",
+   "industry": "Household Products",
+   "source": "wikipedia-sp600"
+  },
+  "RF": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp500"
+  },
+  "RGTI": {
+   "sector": "Technology",
+   "industry": "Services-Computer Programming Services",
+   "source": "sec-edgar-sic"
+  },
+  "RHI": {
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "source": "wikipedia-sp600"
+  },
+  "RIOT": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "RITM": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "source": "wikipedia-sp600"
+  },
+  "RKLB": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "source": "sec-edgar-sic"
+  },
+  "RLAY": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "ROIV": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp500"
+  },
+  "ROL": {
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "source": "wikipedia-sp500"
+  },
+  "RPM": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp400"
+  },
+  "RRC": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp400"
+  },
+  "RTX": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "RVMD": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "RXO": {
+   "sector": "Industrials",
+   "industry": "Cargo Ground Transportation",
+   "source": "wikipedia-sp600"
+  },
+  "RYTM": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "SAIL": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "SARO": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp400"
+  },
+  "SBRA": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp400"
+  },
+  "SBUX": {
+   "sector": "ConsumerDisc",
+   "industry": "Restaurants",
+   "source": "wikipedia-sp500"
+  },
+  "SCCO": {
+   "sector": "Materials",
+   "industry": "Metal Mining",
+   "source": "sec-edgar-sic"
+  },
+  "SCHW": {
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "source": "wikipedia-sp500"
+  },
+  "SFM": {
+   "sector": "ConsumerStaples",
+   "industry": "Food Retail",
+   "source": "wikipedia-sp400"
+  },
+  "SFNC": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp600"
+  },
+  "SGI": {
+   "sector": "ConsumerDisc",
+   "industry": "Home Furnishings",
+   "source": "wikipedia-sp400"
+  },
+  "SGRY": {
+   "sector": "Health",
+   "industry": "Services-General Medical & Surgical Hospitals, NEC",
+   "source": "sec-edgar-sic"
+  },
+  "SHC": {
+   "sector": "Health",
+   "industry": "Health Care Services",
+   "source": "wikipedia-sp400"
+  },
+  "SHO": {
+   "sector": "RealEstate",
+   "industry": "Hotel & Resort REITs",
+   "source": "wikipedia-sp600"
+  },
+  "SIRI": {
+   "sector": "Communication",
+   "industry": "Broadcasting",
+   "source": "wikipedia-sp400"
+  },
+  "SJM": {
+   "sector": "ConsumerStaples",
+   "industry": "Packaged Foods & Meats",
+   "source": "wikipedia-sp500"
+  },
+  "SLB": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "source": "wikipedia-sp500"
+  },
+  "SLM": {
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "source": "wikipedia-sp400"
+  },
+  "SLS": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "SM": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp600"
+  },
+  "SMCI": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "SMMT": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "SN": {
+   "sector": "ConsumerDisc",
+   "industry": "Household Appliances",
+   "source": "wikipedia-sp500"
+  },
+  "SNDK": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "SNOW": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "SNPS": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "SOFI": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "SOLS": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "source": "wikipedia-sp400"
+  },
+  "SSNC": {
+   "sector": "Industrials",
+   "industry": "Research & Consulting Services",
+   "source": "wikipedia-sp400"
+  },
+  "SSRM": {
+   "sector": "Financials",
+   "industry": "Mineral Royalty Traders",
+   "source": "sec-edgar-sic"
+  },
+  "STAG": {
+   "sector": "RealEstate",
+   "industry": "Industrial REITs",
+   "source": "wikipedia-sp400"
+  },
+  "STT": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "STX": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "SUNB": {
+   "sector": "ConsumerDisc",
+   "industry": "Services-Equipment Rental & Leasing, NEC",
+   "source": "sec-edgar-sic"
+  },
+  "SUPN": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp600"
+  },
+  "SW": {
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "source": "wikipedia-sp500"
+  },
+  "SWK": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp500"
+  },
+  "SWKS": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "SYF": {
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "source": "wikipedia-sp500"
+  },
+  "SYK": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "TALO": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "source": "wikipedia-sp600"
+  },
+  "TDC": {
+   "sector": "Technology",
+   "industry": "IT Consulting & Other Services",
+   "source": "wikipedia-sp600"
+  },
+  "TEL": {
+   "sector": "Technology",
+   "industry": "Electronic Manufacturing Services",
+   "source": "wikipedia-sp500"
+  },
+  "TENB": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp600"
+  },
+  "TER": {
+   "sector": "Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "TEVA": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "TFC": {
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "source": "wikipedia-sp500"
+  },
+  "TGT": {
+   "sector": "ConsumerStaples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "source": "wikipedia-sp500"
+  },
+  "TGTX": {
+   "sector": "Health",
+   "industry": "Biotechnology",
+   "source": "wikipedia-sp400"
+  },
+  "TJX": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp500"
+  },
+  "TMO": {
+   "sector": "Health",
+   "industry": "Life Sciences Tools & Services",
+   "source": "wikipedia-sp500"
+  },
+  "TMUS": {
+   "sector": "Communication",
+   "industry": "Wireless Telecommunication Services",
+   "source": "wikipedia-sp500"
+  },
+  "TNGX": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "TPR": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "source": "wikipedia-sp500"
+  },
+  "TRGP": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "source": "wikipedia-sp500"
+  },
+  "TRMB": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "source": "wikipedia-sp500"
+  },
+  "TROW": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp500"
+  },
+  "TRU": {
+   "sector": "Industrials",
+   "industry": "Research & Consulting Services",
+   "source": "wikipedia-sp400"
+  },
+  "TRVI": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "TSCO": {
+   "sector": "ConsumerDisc",
+   "industry": "Other Specialty Retail",
+   "source": "wikipedia-sp500"
+  },
+  "TSLA": {
+   "sector": "ConsumerDisc",
+   "industry": "Automobile Manufacturers",
+   "source": "wikipedia-sp500"
+  },
+  "TTEK": {
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "source": "wikipedia-sp400"
+  },
+  "TTMI": {
+   "sector": "Technology",
+   "industry": "Electronic Manufacturing Services",
+   "source": "wikipedia-sp400"
+  },
+  "TTWO": {
+   "sector": "Communication",
+   "industry": "Interactive Home Entertainment",
+   "source": "wikipedia-sp500"
+  },
+  "TWLO": {
+   "sector": "Technology",
+   "industry": "Systems Software",
+   "source": "wikipedia-sp500"
+  },
+  "TWST": {
+   "sector": "Health",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "source": "sec-edgar-sic"
+  },
+  "TXN": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "source": "wikipedia-sp500"
+  },
+  "TXT": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "source": "wikipedia-sp500"
+  },
+  "U": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "UAL": {
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "source": "wikipedia-sp500"
+  },
+  "UBER": {
+   "sector": "Industrials",
+   "industry": "Passenger Ground Transportation",
+   "source": "wikipedia-sp500"
+  },
+  "UBSI": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "UDR": {
+   "sector": "RealEstate",
+   "industry": "Multi-Family Residential REITs",
+   "source": "wikipedia-sp500"
+  },
+  "UEC": {
+   "sector": "Materials",
+   "industry": "Miscellaneous Metal Ores",
+   "source": "sec-edgar-sic"
+  },
+  "UGI": {
+   "sector": "Utilities",
+   "industry": "Gas Utilities",
+   "source": "wikipedia-sp400"
+  },
+  "UNH": {
+   "sector": "Health",
+   "industry": "Managed Health Care",
+   "source": "wikipedia-sp500"
+  },
+  "UNP": {
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "source": "wikipedia-sp500"
+  },
+  "URBN": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp600"
+  },
+  "USB": {
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "source": "wikipedia-sp500"
+  },
+  "USFD": {
+   "sector": "ConsumerStaples",
+   "industry": "Food Distributors",
+   "source": "wikipedia-sp400"
+  },
+  "VFC": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "source": "wikipedia-sp400"
+  },
+  "VIAV": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "source": "wikipedia-sp400"
+  },
+  "VICI": {
+   "sector": "RealEstate",
+   "industry": "Hotel & Resort REITs",
+   "source": "wikipedia-sp500"
+  },
+  "VKTX": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "VLO": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "source": "wikipedia-sp500"
+  },
+  "VLTO": {
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "source": "wikipedia-sp500"
+  },
+  "VLY": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "VNT": {
+   "sector": "Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "source": "wikipedia-sp400"
+  },
+  "VRNS": {
+   "sector": "Technology",
+   "industry": "Services-Prepackaged Software",
+   "source": "sec-edgar-sic"
+  },
+  "VRT": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "VSAT": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "source": "wikipedia-sp600"
+  },
+  "VST": {
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "VSXY": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel Retail",
+   "source": "wikipedia-sp600"
+  },
+  "VTR": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp500"
+  },
+  "VTRS": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp500"
+  },
+  "VVV": {
+   "sector": "ConsumerDisc",
+   "industry": "Automotive Retail",
+   "source": "wikipedia-sp400"
+  },
+  "VYLR": {
+   "sector": "ConsumerStaples",
+   "industry": "Agricultural Products & Services",
+   "source": "wikipedia-sp500"
+  },
+  "VZ": {
+   "sector": "Communication",
+   "industry": "Integrated Telecommunication Services",
+   "source": "wikipedia-sp500"
+  },
+  "WAL": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "WCN": {
+   "sector": "Utilities",
+   "industry": "Refuse Systems",
+   "source": "sec-edgar-sic"
+  },
+  "WDC": {
+   "sector": "Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "source": "wikipedia-sp500"
+  },
+  "WEC": {
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "WELL": {
+   "sector": "RealEstate",
+   "industry": "Health Care REITs",
+   "source": "wikipedia-sp500"
+  },
+  "WFC": {
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "source": "wikipedia-sp500"
+  },
+  "WH": {
+   "sector": "ConsumerDisc",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "source": "wikipedia-sp400"
+  },
+  "WING": {
+   "sector": "ConsumerDisc",
+   "industry": "Restaurants",
+   "source": "wikipedia-sp400"
+  },
+  "WMT": {
+   "sector": "ConsumerStaples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "source": "wikipedia-sp500"
+  },
+  "WRBY": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "source": "wikipedia-sp600"
+  },
+  "WSC": {
+   "sector": "Industrials",
+   "industry": "Office Services & Supplies",
+   "source": "wikipedia-sp600"
+  },
+  "WT": {
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "source": "wikipedia-sp600"
+  },
+  "WTRG": {
+   "sector": "Utilities",
+   "industry": "Water Utilities",
+   "source": "wikipedia-sp400"
+  },
+  "WULF": {
+   "sector": "Financials",
+   "industry": "Finance Services",
+   "source": "sec-edgar-sic"
+  },
+  "WY": {
+   "sector": "RealEstate",
+   "industry": "Timber REITs",
+   "source": "wikipedia-sp500"
+  },
+  "WYNN": {
+   "sector": "ConsumerDisc",
+   "industry": "Casinos & Gaming",
+   "source": "wikipedia-sp500"
+  },
+  "XEL": {
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "source": "wikipedia-sp500"
+  },
+  "XENE": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "XERS": {
+   "sector": "Health",
+   "industry": "Pharmaceutical Preparations",
+   "source": "sec-edgar-sic"
+  },
+  "XOM": {
+   "sector": "Energy",
+   "industry": "Integrated Oil & Gas",
+   "source": "wikipedia-sp500"
+  },
+  "XYL": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "source": "wikipedia-sp500"
+  },
+  "YETI": {
+   "sector": "ConsumerDisc",
+   "industry": "Leisure Products",
+   "source": "wikipedia-sp400"
+  },
+  "ZBH": {
+   "sector": "Health",
+   "industry": "Health Care Equipment",
+   "source": "wikipedia-sp500"
+  },
+  "ZGN": {
+   "sector": "ConsumerDisc",
+   "industry": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
+   "source": "sec-edgar-sic"
+  },
+  "ZION": {
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "source": "wikipedia-sp400"
+  },
+  "ZS": {
+   "sector": "Technology",
+   "industry": "Services-Computer Programming Services",
+   "source": "sec-edgar-sic"
+  },
+  "ZTS": {
+   "sector": "Health",
+   "industry": "Pharmaceuticals",
+   "source": "wikipedia-sp500"
+  }
+ }
+}

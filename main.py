@@ -8,7 +8,7 @@ Examples:
 """
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ayin import scanner, journal, backtest, api, report as report_mod, sources, dossier, data
+from ayin import scanner, sectors as sectors_mod, journal, backtest, api, report as report_mod, sources, dossier, data
 
 def load_tickers(args):
     if args.tickers: return [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
@@ -18,19 +18,14 @@ def load_tickers(args):
 def load_sectors(tickers):
     """Sector map for backtest caps: data/sectors.json if present, else current
     Yahoo sector per ticker (not point-in-time; coverage reported by backtest)."""
-    path = os.path.join(os.path.dirname(__file__), "data", "sectors.json")
-    if os.path.exists(path):
-        try:
-            m = json.load(open(path))
-            if isinstance(m, dict): return {t: m.get(t) for t in tickers if m.get(t)}
-        except Exception:
-            pass
+    m = sectors_mod.load_sectors(tickers)
+    if m: return m
     from concurrent.futures import ThreadPoolExecutor
     def one(t):
         try: return t, data.fetch_fundamentals(t).get("sector")
         except Exception: return t, None
     with ThreadPoolExecutor(max_workers=8) as ex:
-        return {t: s for t, s in ex.map(one, tickers) if s}
+        return {t: sectors_mod.normalize_sector(s) for t, s in ex.map(one, tickers) if sectors_mod.normalize_sector(s)}
 
 def main():
     p = argparse.ArgumentParser(description="Model Ayin 2.0 professional multi-source")

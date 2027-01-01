@@ -5,6 +5,16 @@ from . import data, indicators as ind, api, api_sources
 from .history_agent import history_agent
 from .quality_gates import liquidity_gate
 from .risk import kill_switch
+from .sectors import load_sectors as _sector_map, normalize_sector
+
+_SECTORS = None
+def ticker_sector(ticker, fundamentals=None):
+    """Canonical sector: data/sectors.json first, else normalised
+    Yahoo fundamentals sector, else None (NA, never invented)."""
+    global _SECTORS
+    if _SECTORS is None: _SECTORS = _sector_map()
+    return (_SECTORS.get(str(ticker).upper())
+            or normalize_sector((fundamentals or {}).get('sector')))
 
 SECTOR_ETFS = {"XLK": "Technology", "XLC": "Communication", "XLY": "ConsumerDisc",
                "XLP": "ConsumerStaples", "XLE": "Energy", "XLF": "Financials",
@@ -86,7 +96,7 @@ def analyze(ticker, bars=None, fundamentals=None, news=None, cfg=None):
              atr=round(atr, 2) if atr else None, volume_ratio=round(vr, 2) if vr else None,
              base_volume_ratio=round(ind.base_volume_ratio(bars), 2) if ind.base_volume_ratio(bars) else None,
              drawdown_52w_pct=round(dd * 100, 1) if dd is not None else None,
-             dollar_volume=round(dvol), sector=f.get("sector"), market_cap=f.get("market_cap"),
+             dollar_volume=round(dvol), sector=ticker_sector(ticker, f), sector_etf=next((e for e,n in SECTOR_ETFS.items() if n==ticker_sector(ticker, f)), None), market_cap=f.get("market_cap"),
              forward_pe=fpe, plan=plan)
     r["scores"] = {"breakout": bo, "value": val, "news": n["score"]}
     r["reasons"] = {"breakout": reasons, "value": vreasons,

@@ -81,3 +81,14 @@ NA handling: `NA_NO_KEY`, `NA_EMPTY`, `NA_HTTP_*`, `NA_RATE_BUDGET`,
 `NA_ERROR`, `NA_NOT_ENRICHED` — missing data is marked, never invented.
 Verify after a run: `python scripts/verify_api_report.py output/scan.json output/report.md`
 (also a step in the daily workflow; fails if a source is absent or a key leaked).
+
+## Sector map (data/sectors.json)
+
+Built by `scripts/build_sectors.py` (weekly `sectors` workflow), coverage in
+`data/sectors_coverage.md`. Stable keyless sources, first hit wins with
+per-ticker provenance: Wikipedia S&P 500/400/600 constituent tables (GICS
+sector + sub-industry), then SEC EDGAR SIC code/description for the rest
+(mapped to the 11 canonical sectors in `ayin/sectors.py`). Tickers no source
+resolves (e.g. SPY ETF, BDCs with blank SIC) stay NA in the coverage report,
+never invented. Scanner (`ticker_sector`) and backtest (`main.load_sectors`)
+read this file; Yahoo fundamentals sector is only a normalised fallback.
