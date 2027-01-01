@@ -1,0 +1,36 @@
+name: Walk-forward backtest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: walk-forward-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run walk-forward backtest
+        run: python -m ayin.walk_forward
+      - name: Publish report to step summary
+        run: cat output/walk_forward_backtest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/walk_forward_backtest.md output/walk_forward_backtest.json output/walk_forward_trades.csv
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Walk-forward backtest results $(date -u +%F)"
+            git push
+          fi
