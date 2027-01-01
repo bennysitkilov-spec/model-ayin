@@ -371,3 +371,90 @@ def api_status():
             "calls_used": lim.used,
         }
     return out
+
+
+# --- Endpoint corrections/fallbacks (verified against scripts/test_secrets.py) ---
+# Tradytics host is tradytics.com (not api.tradytics.com). Alpha Vantage news
+# can be NA_EMPTY per ticker -> GLOBAL_QUOTE fallback. FMP quote can be
+# NA_HTTP_402 on free plan for some symbols -> profile fallback. Tiingo IEX
+# can be empty when market closed -> daily prices fallback.
+_orig_fetchers = dict(FETCHERS)
+
+
+def _with_fallback(primary, fallback):
+    if primary["status"] == "OK" or fallback["status"] != "OK":
+        return primary
+    fallback = dict(fallback)
+    fallback["data"] = dict(fallback["data"] or {}, fallback_from=primary["status"])
+    return fallback
+
+
+def alphavantage(symbol):  # noqa: F811
+    primary = _orig_fetchers["alphavantage"](symbol)
+    if primary["status"] == "OK":
+        return primary
+    def parse(p):
+        q = (p or {}).get("Global Quote") or {}
+        if not q.get("05. price"):
+            return None
+        data = {"price": q.get("05. price"), "change_percent": q.get("10. change percent"),
+                "volume": q.get("06. volume")}
+        return data, q.get("07. latest trading day")
+    fallback = _fetch("alphavantage", symbol, "https://www.alphavantage.co/query", parse,
+                      params={"function": "GLOBAL_QUOTE", "symbol": symbol,
+                              "apikey": _key("alphavantage")})
+    return _with_fallback(primary, fallback)
+
+
+def fmp(symbol):  # noqa: F811
+    primary = _orig_fetchers["fmp"](symbol)
+    if primary["status"] == "OK":
+        return primary
+    def parse(p):
+        row = p[0] if isinstance(p, list) and p else p if isinstance(p, dict) else None
+        if not row or row.get("price") is None:
+            return None
+        return {k: row.get(k) for k in
+                ("price", "companyName", "sector", "industry", "marketCap", "beta", "exchange")}, None
+    fallback = _fetch("fmp", symbol, "https://financialmodelingprep.com/stable/profile", parse,
+                      params={"symbol": symbol, "apikey": _key("fmp")})
+    return _with_fallback(primary, fallback)
+
+
+def tiingo(symbol):  # noqa: F811
+    primary = _orig_fetchers["tiingo"](symbol)
+    if primary["status"] == "OK":
+        return primary
+    def parse(p):
+        if not isinstance(p, list) or not p:
+            return None
+        row = p[-1]
+        if row.get("close") is None:
+            return None
+        return {k: row.get(k) for k in ("close", "adjClose", "open", "high", "low", "volume")}, row.get("date")
+    fallback = _fetch("tiingo", symbol, f"https://api.tiingo.com/tiingo/daily/{symbol}/prices", parse,
+                      headers={"Authorization": f"Token {_key('tiingo')}",
+                               "Content-Type": "application/json"})
+    return _with_fallback(primary, fallback)
+
+
+def tradytics(symbol):  # noqa: F811
+    def parse(p):
+        if not p:
+            return None
+        if isinstance(p, dict):
+            scalars = {k: v for k, v in p.items()
+                       if isinstance(v, (int, float, str, bool)) and k != "apiKey"}
+            provider_ts = p.get("timestamp") or p.get("date") or p.get("as_of")
+            return {"fields": scalars, "keys": sorted(p.keys())[:20]}, \
+                str(provider_ts) if provider_ts else None
+        if isinstance(p, list):
+            return {"rows": len(p)}, None
+        return None
+    return _fetch("tradytics", symbol,
+                  "https://tradytics.com/api/public/v1/options/exposure", parse,
+                  params={"symbol": symbol, "apiKey": _key("tradytics")})
+
+
+FETCHERS.update({"alphavantage": alphavantage, "fmp": fmp,
+                 "tiingo": tiingo, "tradytics": tradytics})
