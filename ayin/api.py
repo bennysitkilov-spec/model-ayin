@@ -70,3 +70,12 @@ def finnhub_quote(ticker):
 def api_status():
     return {"yahoo_chart": "no_key", "yahoo_rss": "no_key", "sec_edgar": "no_key",
             "finnhub": "key_configured" if os.environ.get("FINNHUB_API_KEY") else "NA_NO_KEY (optional)"}
+
+
+
+# 8 API sources (ayin.api_sources): status only, never key material.
+def api_status():
+    from . import api_sources
+    status = {"yahoo_chart": "no_key", "yahoo_rss": "no_key", "sec_edgar": "no_key"}
+    status.update(api_sources.api_status())
+    return status
