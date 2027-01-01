@@ -1,6 +1,6 @@
 """Model Ayin 1.1 scanner: separate Value / Breakout / News scores, P0-P3 gates.
 No single weighted score. Verdict can be NOT_DECIDED. Official close only."""
-from . import data, indicators as ind, api
+from . import data, indicators as ind, api, api_sources
 
 SECTOR_ETFS = {"XLK": "Technology", "XLC": "Communication", "XLY": "ConsumerDisc",
                "XLP": "ConsumerStaples", "XLE": "Energy", "XLF": "Financials",
@@ -126,4 +126,14 @@ def scan(tickers, cfg=None, with_news=True, enrich_top=30):
             except Exception as e:
                 errors.append({"ticker": r["ticker"], "error": "enrich:" + type(e).__name__})
         results.sort(key=key)
-    return {"results": results, "errors": errors}
+    # All 8 API sources (source+available_ts per record, NA_* on gaps,
+      
+        # a failed source is an explicit NA record, not a scan failure.
+        try:
+            api_summary = api_sources.enrich_candidates(results)
+        except Exception as e:
+            errors.append({"ticker": "API_SOURCES", "error": type(e).__name__})
+            api_summary = api_sources.summarize(results)
+        return {"results": results, "errors": errors,
+                "api_sources": api_summary,
+                "macro_fred": api_sources.fred_macro() if results else None}
