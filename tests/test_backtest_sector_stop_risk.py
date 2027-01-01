@@ -48,7 +48,7 @@ def test_run_ticker_entry_stop_target_and_risk_cap():
                      "high": price + 0.5, "low": price - 0.5, "close": price,
                      "volume": 3000000 if i == 250 else 1000000})
     trades = backtest.run_ticker("AAA", bars=bars, sector="Tech")
-    for tr in [t for t in trades if t.get("status") != "SKIPPED"]:
+    for tr in trades:
         assert tr["entry_date"] > tr["signal_date"]
         assert tr["stop"] < tr["entry"] < tr["target"]
         assert 0 < tr["risk_pct_of_entry"] <= 0.08

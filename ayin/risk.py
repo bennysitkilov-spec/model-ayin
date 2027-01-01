@@ -16,31 +16,16 @@ def position_size(portfolio_value, entry, stop, risk_pct=0.5):
             "planned_loss": round(shares * risk_per_share, 2),
             "weight_pct": round(100 * shares * entry / portfolio_value, 2)}
 
-def aligned_returns(stock,bench):
- def keyed(bars):
-  out={}; seen={}
-  for b in bars:
-   d=b["date"]; seen[d]=seen.get(d,0)+1
-   out[(d,seen[d])]=float(b["close"])
-  return out
- sm,bm=keyed(stock),keyed(bench)
- dates=sorted(set(sm)|set(bm)); out=[]
- for a,b in zip(dates,dates[1:]):
-  if a in sm and b in sm and a in bm and b in bm:
-   out.append((b[0],sm[b]/sm[a]-1,bm[b]/bm[a]-1))
- return out
 def _daily_returns(bars):
- out={}; seen={}
- for prev,cur in zip(bars,bars[1:]):
-  if prev.get("close") and cur.get("close") and cur.get("date"):
-   seen[cur["date"]]=seen.get(cur["date"],0)+1
-   out[(cur["date"],seen[cur["date"]])]=cur["close"]/prev["close"]-1
- return out
+    out = {}; _seen = {}
+    for prev, cur in zip(bars, bars[1:]):
+        if prev.get("close") and cur.get("close") and cur.get("date"):
+            _seen[cur["date"]] = _seen.get(cur["date"], 0) + 1; out[(cur["date"], _seen[cur["date"]])] = cur["close"] / prev["close"] - 1
+    return out
 
 def beta_correlation(bars, bench_bars, n=126):
-    _pairs=aligned_returns(bars,bench_bars)[-n:]
-    a=[x for _,x,_ in _pairs]; b=[y for _,_,y in _pairs]
-    m=len(a)
+    _ra, _rb = _daily_returns(bars), _daily_returns(bench_bars); _dates = sorted(set(_ra) & set(_rb))[-n:]; a = [_ra[d] for d in _dates]; b = [_rb[d] for d in _dates]
+    m = len(a)
     if m < 40:
         return {"status": "NA_NO_SOURCE", "note": "insufficient overlapping history"}
     a, b = a, b  # already date-aligned

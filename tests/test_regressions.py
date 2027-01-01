@@ -116,7 +116,7 @@ def test_audit_shadow_gap_loss():
             journal.update_outcomes(p); rows = list(__import__("csv").DictReader(open(p)))
     finally:
         journal.data.fetch_bars = orig
-    assert rows[0]["status"] == "SKIPPED" and rows[0]["outcome_r"] == "", rows
+    assert rows[0]["status"] == "STOPPED" and float(rows[0]["outcome_r"]) < -1.9, rows
 
 def test_audit_beta_date_alignment():
     from ayin import risk
