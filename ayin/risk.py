@@ -17,10 +17,10 @@ def position_size(portfolio_value, entry, stop, risk_pct=0.5):
             "weight_pct": round(100 * shares * entry / portfolio_value, 2)}
 
 def _daily_returns(bars):
-    out = {}
+    out = {}; _seen = {}
     for prev, cur in zip(bars, bars[1:]):
         if prev.get("close") and cur.get("close") and cur.get("date"):
-            out[cur["date"]] = cur["close"] / prev["close"] - 1
+            _seen[cur["date"]] = _seen.get(cur["date"], 0) + 1; out[(cur["date"], _seen[cur["date"]])] = cur["close"] / prev["close"] - 1
     return out
 
 def beta_correlation(bars, bench_bars, n=126):
