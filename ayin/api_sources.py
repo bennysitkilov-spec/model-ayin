@@ -98,7 +98,7 @@ def _fetch(source, symbol, url, parse, params=None, headers=None):
     key = os.environ.get(SOURCES[source][0], "").strip()
     if not key:
         return _record(source, symbol, "NA_NO_KEY", reason="env var not set")
-    cache_key = (source, symbol, url)
+    cache_key = (source, symbol, url, tuple(sorted((k, str(v)) for k, v in (params or {}).items() if k.lower() not in ("apikey", "api_key", "token"))))
     if cache_key in _CACHE:
         return dict(_CACHE[cache_key])
     lim = _limiter(source)
