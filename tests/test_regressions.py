@@ -112,7 +112,7 @@ def test_audit_shadow_gap_loss():
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "shadow.csv")
             with open(p, "w", newline="") as f:
-                f.write("ticker,as_of,entry,stop,target,status,outcome_r\nTEST,2026-01-01,100,90,120,OPEN,\n")
+                f.write("ticker,as_of,price,stop,target_2r,status,outcome_r\nTEST,2026-01-01,100,90,120,OPEN,\n")
             rows = journal.update_outcomes(p)
     finally:
         journal.data.fetch_bars = orig
