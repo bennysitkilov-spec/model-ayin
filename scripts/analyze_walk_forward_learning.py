@@ -8,7 +8,7 @@ Propose a rule only if improvement>=0.10R in BOTH, validation n>=80,
 PF>=1.20, not worse in >1 validation year. Regime: SPY signal-date close
 vs SMA200 + 63d return (known before next-open entry). Sector: Yahoo
 current sector, not point-in-time (descriptive only)."""
-import csv, json, os, random, statistics, sys
+import csv, json, os, random, statistics, sys; from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, defaultdict
 from datetime import date
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -66,8 +66,8 @@ def main():
             sma=sum(closes[i-199:i+1])/200; ret=closes[i]/closes[i-63]-1
             regime[b["date"]]="bull" if closes[i]>sma and ret>0 else "bear" if closes[i]<sma and ret<0 else "mixed"
     for t in rows: t["regime"]=regime.get(t["signal_date"],"unknown")
-    sectors={}
-    for tk in sorted({t["ticker"] for t in rows}):
+    sectors=dict(ThreadPoolExecutor(24).map(lambda tk:(tk,data.fetch_fundamentals(tk).get('sector') or 'Unknown'),sorted({t['ticker'] for t in rows})))
+    if False:  # superseded by parallel fetch above
         try: sectors[tk]=data.fetch_fundamentals(tk).get("sector") or "Unknown"
         except Exception: sectors[tk]="Unknown"
     for t in rows: t["sector"]=sectors[t["ticker"]]
