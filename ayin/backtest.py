@@ -12,11 +12,11 @@ def signal_at(bars, t):
     ph, vr, rsi = ind.prior_high(hist, 20), ind.volume_ratio(hist), ind.rsi(c)
     sma20, sma50, atr = ind.sma(c, 20), ind.sma(c, 50), ind.atr(hist)
     score = 0
-    if ph and price > ph * 1.005: score += 35
-    if vr and vr >= 1.5: score += 25
-    elif vr and vr >= 1.2: score += 10
-    if price > sma20 > sma50: score += 20
-    if rsi and 55 <= rsi <= 75: score += 20
+    if ph is not None and price > ph * 1.005: score += 35
+    if vr is not None and vr >= 1.5: score += 25
+    elif vr is not None and vr >= 1.2: score += 10
+    if sma20 is not None and sma50 is not None and price > sma20 > sma50: score += 20
+    if rsi is not None and 55 <= rsi <= 75: score += 20
     if score < 80 or not atr: return None
     risk = max(2 * atr, 0.02 * price)
     if risk / price > 0.08: return None
@@ -25,16 +25,16 @@ def signal_at(bars, t):
 def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20):
     bars = bars if bars is not None else data.fetch_bars(ticker, range_="5y")
     trades, t = [], 210
-    while t < len(bars) - 1:
+    while t + horizon < len(bars):
         sig = signal_at(bars, t)
         if not sig:
             t += 1; continue
         entry = bars[t + 1]["open"]; risk = sig["risk"]
         stop, target = entry - risk, entry + 2 * risk
-        outcome, exit_i = None, min(t + horizon, len(bars) - 1)
-        for i in range(t + 1, min(t + 1 + horizon, len(bars))):
-            if bars[i]["low"] <= stop: outcome, exit_i = -1.0, i; break
-            if bars[i]["high"] >= target: outcome, exit_i = 2.0, i; break
+        outcome, exit_i = None, t + horizon
+        for i in range(t + 1, t + 1 + horizon):
+            if bars[i]["low"] <= stop: outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] < stop else -1.0), i; break
+            if bars[i]["high"] >= target: outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] > target else 2.0), i; break
         if outcome is None:
             outcome = (bars[exit_i]["close"] - entry) / risk
         outcome -= 2 * cost_pct * entry / risk
