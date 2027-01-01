@@ -49,7 +49,7 @@ jobs:
         if: env.SKIP != '1'
         run: |
           python tests/test_ayin.py
-        run: pip install pytest && python -m pytest -q
+          pip install pytest && python -m pytest -q
       - name: last_run guard
         id: guard
         run: |
