@@ -1,0 +1,35 @@
+name: Finnhub WS Test
+
+# Manual connection test for ayin/finnhub_ws.py (24 portfolio tickers).
+# The key is passed only via env from secrets and is never printed:
+# the module sanitizes errors and never emits the token-bearing URL.
+# Outside market hours trade_count may be 0 (pings only) - still a pass
+# when connected + all 24 subscribed + no error.
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Connection window in seconds"
+        required: false
+        default: "25"
+
+permissions:
+  contents: read
+
+jobs:
+  finnhub-ws:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests (offline)
+        run: python -m unittest tests.test_finnhub_ws -v
+      - name: Finnhub websocket connection test (key not printed)
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python -m ayin.finnhub_ws --test --seconds "${{ inputs.seconds }}"
