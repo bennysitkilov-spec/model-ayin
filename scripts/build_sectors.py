@@ -18,8 +18,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from ayin.sectors import CANONICAL, normalize_sector
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-UA = {"User-Agent": os.environ.get("SEC_USER_AGENT",
-      "ModelAyin research contact@example.com")}
+# Empty secret in Actions must not blank the UA (SEC answers 403).
+UA = {"User-Agent": os.environ.get("SEC_USER_AGENT")
+      or "ModelAyin research contact@example.com"}
 WIKI = [("wikipedia-sp500", "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"),
         ("wikipedia-sp400", "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies"),
         ("wikipedia-sp600", "https://en.wikipedia.org/wiki/List_of_S%26P_600_companies")]
@@ -176,8 +177,11 @@ def main():
                                 ["https://www.sec.gov/files/company_tickers.json",
                                  "https://data.sec.gov/submissions/CIK##########.json"]},
            "sectors": {t: found[t] for t in universe if t in found}}
-    with open(a.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1, ensure_ascii=False); fh.write("\n")
+    if pct >= a.min_coverage or not os.path.exists(a.out):
+        with open(a.out, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, indent=1, ensure_ascii=False); fh.write("\n")
+    else:  # never overwrite a good map with a degraded rebuild
+        print(f"keeping existing {a.out}; rebuild coverage {pct}% too low")
     lines = ["# Sectors coverage", "", f"- Generated: {now}",
              f"- Universe: {len(universe)} tickers (data/universe.txt)",
              f"- Covered: {len(found)} ({pct}%)", f"- Missing: {len(missing)}",
