@@ -30,8 +30,7 @@ def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20, sector="UNKNOWN"):
         if not sig:
             t += 1; continue
         entry = bars[t + 1]["open"]
-        risk = sig["risk"]; stop, target = entry - risk, entry + 2 * risk
-            pass  # stop/target defined before any gap check (was NameError)
+        risk = sig["risk"]; stop, target = entry - risk, entry + 2 * risk  # stop/target defined before any gap check
         stop, target = entry - risk, entry + 2 * risk
         outcome, exit_i = None, t + horizon
         for i in range(t + 1, t + 1 + horizon):
