@@ -51,7 +51,7 @@ def cluster_ci(ts,iters=2000):
 def main():
     with open(TRADES,newline="") as f: all_rows=list(csv.DictReader(f))
     strategies=dict(Counter(t["strategy"] for t in all_rows))
-    rows=[t for t in all_rows if t["strategy"]=="model"] or all_rows
+    rows=[t for t in all_rows if t["strategy"]=="model" and t.get("exit_date") and all(t.get(k) not in (None,"") for k in ("entry","risk_pct","score","gross_r","net_r_x1","net_r_x2","net_r_x3"))]
     for t in rows:
         for k in ("entry","risk_pct","gross_r","net_r_x1","net_r_x2","net_r_x3"): t[k]=float(t[k])
         t["outcome_r"]=t["net_r_x1"]; t["entry_score"]=int(float(t["score"]))
