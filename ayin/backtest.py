@@ -2,7 +2,9 @@
 signal uses bars[:t+1], entry = next open, stop-first on ambiguous days,
 costs both sides, per-ticker cooldown, chronological 60/20/20 split.
 Limitations: survivorship (current universe), Yahoo adjusted prices, no slippage beyond cost_pct."""
-from . import data, indicators as ind
+from . import data
+from .execution import evaluate_trade
+from . import indicators as ind
 
 def signal_at(bars, t):
     """Breakout score at close of day t using only data up to t."""
@@ -29,30 +31,26 @@ def run_ticker(ticker, bars=None, cost_pct=0.001, horizon=20, sector="UNKNOWN"):
         sig = signal_at(bars, t)
         if not sig:
             t += 1; continue
-        entry = bars[t + 1]["open"]
         risk = sig["risk"]
-        # Re-check stop distance at the actual (next-open) entry: a gap down
-        # can push risk/entry past the 8% cap validated at signal close.
-        if not entry or entry <= 0 or risk <= 0 or risk / entry > 0.08:
-            t += 1; continue
-        stop, target = entry - risk, entry + 2 * risk
-        outcome, exit_i = None, t + horizon
-        for i in range(t + 1, t + 1 + horizon):
-            if bars[i]["low"] <= stop: outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] <= stop else -1.0), i; break
-            if bars[i]["high"] >= target: outcome, exit_i = ((bars[i]["open"] - entry) / risk if i > t + 1 and bars[i]["open"] >= target else 2.0), i; break
-        if outcome is None:
-            outcome = (bars[exit_i]["close"] - entry) / risk
-        outcome -= 2 * cost_pct * entry / risk
-        trades.append({"ticker": ticker, "sector": sector or "UNKNOWN", "risk_pct_of_entry": round(risk/entry, 6),
-                       "signal_date": bars[t]["date"], "entry_date": bars[t + 1]["date"],
-                       "entry": round(entry, 2), "stop": round(stop, 2), "target": round(target, 2),
-                       "outcome_r": round(outcome, 3), "exit_date": bars[exit_i]["date"],
-                       "base_volume_ratio": round(sig["base_volume_ratio"], 2)
-                       if sig["base_volume_ratio"] else None})
-        t = exit_i + 1  # cooldown: no overlapping trades per ticker
+        ev = evaluate_trade(bars[t]["date"], risk, bars[t+1:],
+            horizon=horizon, cost_pct=cost_pct)
+        if ev["status"] in ("PENDING", "OPEN"):
+            break
+        exit_i = next(j for j in range(t+1, len(bars))
+            if bars[j]["date"] == (ev["exit_date"] or ev["entry_date"]))
+        trades.append({"ticker": ticker, "signal_date": bars[t]["date"],
+            "entry_date": ev["entry_date"], "entry": round(ev["entry"],4), "stop": round(ev["stop"],4), "target": round(ev["target"],4), "risk": round(risk,4),
+            "exit_date": ev["exit_date"], "status": ev["status"], "stop": round(ev["stop"],4), "target": round(ev["target"],4),
+            "risk": round(risk,4), "risk_pct_of_entry": round(risk/ev["entry"],5), "risk_pct_of_signal_close": round(risk/bars[t]["close"],5),
+            "base_volume_ratio": sig.get("base_volume_ratio"),
+            "sector": sector, "score": sig.get("score"),
+            "outcome_r": (round(ev["outcome_r"],4)
+                if ev["outcome_r"] is not None else None)})
+        t = exit_i + 1
     return trades
 
 def _stats(trades):
+    trades=[t for t in trades if t.get("outcome_r") is not None]
     if not trades: return {"n": 0}
     rs = [t["outcome_r"] for t in trades]
     return {"n": len(rs), "expectancy_r": round(sum(rs) / len(rs), 3),
@@ -100,7 +98,7 @@ def validate_component(baseline, component, min_n=200, min_improvement_r=0.10, t
 
 def purged_split(trades):
     """60/20/20 by signal order, purging trades whose exit overlaps next split."""
-    ts = sorted(trades, key=lambda x: x["signal_date"])
+    ts = sorted([t for t in trades if t.get("exit_date")], key=lambda x: x["signal_date"])
     n = len(ts); a, b = int(n*0.6), int(n*0.8)
     train, valid, test = ts[:a], ts[a:b], ts[b:]
     if valid: train = [t for t in train if t["exit_date"] < valid[0]["signal_date"]]
@@ -118,7 +116,7 @@ def portfolio_backtest(trades, capital=100000.0, max_positions=10, max_sector_pc
     equity = peak = float(capital); max_dd = 0.0; open_pos = []; taken = []; skipped = []
     def settle(upto, inclusive=False):
         nonlocal equity, peak, max_dd, open_pos
-        due = [p for p in open_pos if p["exit_date"] < upto or (inclusive and p["exit_date"] == upto)]
+        due = [p for p in open_pos if p.get("exit_date") and p["exit_date"] < upto or (inclusive and p["exit_date"] == upto)]
         open_pos = [p for p in open_pos if p not in due]
         for p in sorted(due, key=lambda x: x["exit_date"]):
             equity += p["risk_amount"] * p["outcome_r"]
@@ -126,6 +124,8 @@ def portfolio_backtest(trades, capital=100000.0, max_positions=10, max_sector_pc
             max_dd = max(max_dd, (peak-equity)/peak*100 if peak else 0)
     for t in sorted(trades, key=lambda x: (x.get("entry_date") or x["signal_date"], x["ticker"])):
         # Legacy trades without entry_date keep same-day settlement semantics.
+        if not t.get("exit_date") or t.get("outcome_r") is None:
+            skipped.append({**t, "skip_reason": t.get("status") or "NO_EXIT"}); continue
         settle(t.get("entry_date") or t["signal_date"], inclusive=not t.get("entry_date"))
         dd = (peak-equity)/peak*100 if peak else 0
         if dd >= max_drawdown_pct:
