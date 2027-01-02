@@ -34,16 +34,24 @@ def migrate(path):
  shutil.copy2(path,path+".bak")
  rows=_read(path)
  for r in rows:
-  # Old OPEN used signal close as entry; keep price separate, re-pend.
+  # Old rows entered at signal close: preserve status/outcome with entry_rule=close; update_outcomes skips them, never re-evaluated under next_open.
   if r.get("status")=="OPEN" and not r.get("entry"):
-   r["status"]="PENDING"
-  r.setdefault("entry_rule",ENTRY_RULE)
-  if not r.get("entry_rule"): r["entry_rule"]=ENTRY_RULE
+   r["entry"]=r.get("price","");r["entry_date"]=r.get("as_of","");r["entry_rule"]="close"
+  r["entry_rule"]=r.get("entry_rule") or "close";r["entry"]=r.get("entry") or r.get("price","");r["entry_date"]=r.get("entry_date") or r.get("as_of","")
+  if not r.get("entry_rule"): r["entry_rule"]="close"
   if not r.get("tier"): r["tier"]=_tier(r.get("verdict"))
   if not r.get("risk_pct") and r.get("price") and r.get("stop"):
    try: r["risk_pct"]=round(100*(float(r["price"])-float(r["stop"]))/float(r["price"]),4)
    except Exception: pass
  _write(path,rows); return True
+def _blocking(r,row):
+ # Block a same-ticker plan only while plausibly open (20 trading days ~=35 calendar). Stale PENDING/OPEN rows (entry_rule=close rows update_outcomes skips, decisions rows never updated) must not block forever.
+ if r.get("ticker")!=row["ticker"]: return False
+ try: age=(datetime.fromisoformat(str(row["as_of"])[:10])-datetime.fromisoformat(str(r.get("as_of"))[:10])).days
+ except Exception: return False
+ if age<0 or age>35: return False
+ if r.get("exit_date"): return r["exit_date"]>=row["as_of"]
+ return r.get("status") in ("PENDING","OPEN")
 def record(result,path=None,shadow_path=None,executed=False,notes=""):
  path=path or DEFAULT; shadow_path=shadow_path or SHADOW;migrate(path);migrate(shadow_path)
  pass
@@ -64,9 +72,8 @@ def record(result,path=None,shadow_path=None,executed=False,notes=""):
   v=result.get(src+"_score",(result.get("scores") or {}).get(src))
   row[k]=v.get("score","") if isinstance(v,dict) else (v or "")
  rows=_read(path)
- if not any(r.get("ticker")==row["ticker"] and r.get("as_of")==row["as_of"]
-  and r.get("verdict")==row["verdict"] for r in rows):
-  if plan and any(r.get("ticker")==row["ticker"] and ((r.get("exit_date") or "")>=row["as_of"] or (r.get("status")=="PENDING" and not r.get("exit_date") and (r.get("as_of") or "")<row["as_of"])) for r in rows): return row
+ if any(r.get("ticker")==row["ticker"] and r.get("as_of")==row["as_of"] and r.get("verdict")==row["verdict"] for r in rows): return row
+ if plan and any(_blocking(r,row) for r in rows): return row
  rows.append(row)
  if os.path.exists(path) and os.path.getsize(path):
   with open(path,"a",newline="",encoding="utf-8") as f: csv.DictWriter(f,fieldnames=FIELDS).writerow({k:row.get(k,"") for k in FIELDS})
