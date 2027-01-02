@@ -60,7 +60,7 @@ jobs:
         run: python main.py daily --universe data/universe.txt --top 30 --out output
       - name: Verify report uses all 8 API sources (no keys printed)
         if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
-        run: python scripts/verify_api_report.py output/report.md
+        run: python scripts/verify_api_report.py output/scan.json output/report.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
         with:
