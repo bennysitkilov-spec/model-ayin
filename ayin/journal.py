@@ -73,7 +73,7 @@ def record(result,path=None,shadow_path=None,executed=False,notes=""):
   row[k]=v.get("score","") if isinstance(v,dict) else (v or "")
  rows=_read(path)
  if any(r.get("ticker")==row["ticker"] and r.get("as_of")==row["as_of"] and r.get("verdict")==row["verdict"] for r in rows): return row
- if plan and any(_blocking(r,row) for r in rows): return row
+    # decisions record every signal; cooldown/blocking applies to shadow only
  rows.append(row)
  if os.path.exists(path) and os.path.getsize(path):
   with open(path,"a",newline="",encoding="utf-8") as f: csv.DictWriter(f,fieldnames=FIELDS).writerow({k:row.get(k,"") for k in FIELDS})
@@ -92,7 +92,10 @@ def update_outcomes(path=None,cost_pct=0.001):
   try:
    bars=data.fetch_bars(r["ticker"])
    price=float(r.get("price") or r.get("entry") or 0)
-   risk=(float(r["entry"])*float(r["risk_pct"])/100 if r.get("entry") and r.get("risk_pct") else price-float(r["stop"]))
+   signal_close=next((float(b["close"]) for b in bars if b["date"]==r.get("as_of")),None)
+   # risk_pct is defined on the signal close; bars are split-adjusted, so
+   # derive absolute risk from the adjusted signal close (same R, 2:1).
+   risk=(signal_close*float(r["risk_pct"])/100 if signal_close and r.get("risk_pct") else (float(r["entry"])*float(r["risk_pct"])/100 if r.get("entry") and r.get("risk_pct") else price-float(r["stop"])))
    ev=evaluate_trade(r["as_of"],risk,bars,cost_pct=cost_pct)
    old=dict(r)
    if old.get("status") not in ("STOP","TARGET_1R","TARGET_2R","CLOSED"): r["status"]=ev["status"]
@@ -100,7 +103,7 @@ def update_outcomes(path=None,cost_pct=0.001):
    if ev["entry"] is not None:
     r["entry_date"]=ev["entry_date"]; r["entry"]=round(ev["entry"],4)
     r["stop"]=round(ev["stop"],4); r["target_2r"]=round(ev["target"],4)
-    r["risk_pct"]=round(100*risk/ev["entry"],4)
+    r["risk_pct"]=round(100*risk/signal_close,4) if signal_close else round(100*risk/ev["entry"],4)
    if ev["exit_date"]:
     r["exit_date"]=ev["exit_date"]
     r["outcome_r"]=round(ev["outcome_r"],4)

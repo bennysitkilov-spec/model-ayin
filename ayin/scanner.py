@@ -235,8 +235,14 @@ def publication_gate(results):
  ok=statuses.count('OK')
  if not any(statuses):
   return {'publish':True,'ok':0,'total':len(statuses),'reason':'NO_CANDIDATES'}
+ if any(s=='BLOCKED' for s in statuses):
+     return {'publish':False,'ok':ok,'total':len(statuses),'reason':'BLOCKED'}
  if ok:
-  return {'publish':True,'ok':ok,'total':len(statuses),'reason':'OK'}
- if all(s=='NA_MARKET_OPEN' for s in statuses if s):
-  return {'publish':True,'ok':0,'total':len(statuses),'reason':'NA_MARKET_OPEN'}
- return {'publish':False,'ok':0,'total':len(statuses),'reason':'NO_OK_KILL_SWITCH'}
+     return {'publish':True,'ok':ok,'total':len(statuses),'reason':'OK'}
+ present=[s for s in statuses if s]
+
+ if present and all(s in ('NA_NO_SOURCE','NA_NO_KEY') for s in present):
+
+     return {'publish':False,'ok':0,'total':len(statuses),'reason':'ALL_NA_NO_SOURCE_OR_KEY'}
+
+ return {'publish':True,'ok':0,'total':len(statuses),'reason':'NA_NOT_ALL_NO_SOURCE_OR_KEY'}

@@ -73,9 +73,10 @@ def test_new_signal_only_after_prior_exit_date(tmp_path):
     journal.record(result(as_of="2026-03-01"),path=p,shadow_path=p+".shadow")
     rows=journal._read(p); rows[0]["exit_date"]="2026-03-10"; rows[0]["status"]="CLOSED"; journal._write(p,rows)
     journal.record(result(as_of="2026-03-10"),path=p,shadow_path=p+".shadow")
-    assert len(journal._read(p))==1
+    assert len(journal._read(p))==2  # decisions: all signals; cooldown is shadow-only
+    assert len(journal._read(p+".shadow"))==1
     journal.record(result(as_of="2026-03-11"),path=p,shadow_path=p+".shadow")
-    assert len(journal._read(p))==2
+    assert len(journal._read(p))==3
 
 def test_core_from_signal_at_not_verdict(tmp_path):
     p=str(tmp_path/"decisions.csv")

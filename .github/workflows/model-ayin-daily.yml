@@ -75,5 +75,5 @@ jobs:
           printf "%s %s\n" "$(TZ=Asia/Jerusalem date +%F)" "${{ github.sha }}" > journal/last_run.txt
           git add -f journal/ output/report.md
           git diff --cached --quiet || git commit -m "daily $(TZ=Asia/Jerusalem date +%F)"
-          git pull --rebase origin main
+          git pull --rebase origin "${{ github.ref_name }}"
           git push origin HEAD:${{ github.ref_name }}
