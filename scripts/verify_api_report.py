@@ -16,8 +16,9 @@ ENV = ["ALPHAVANTAGE_API_KEY", "FINNHUB_API_KEY", "FMP_API_KEY", "FRED_API_KEY",
 
 
 def main():
-    scan_path = sys.argv[1] if len(sys.argv) > 1 else "output/scan.json"
-    report_path = sys.argv[2] if len(sys.argv) > 2 else "output/report.md"
+    args=[a for a in sys.argv[1:] if a!="--quiet"]; quiet="--quiet" in sys.argv[1:]
+    scan_path = args[0] if args else "output/scan.json"
+    report_path = args[1] if len(args) > 1 else "output/report.md"
     scan_text = open(scan_path, encoding="utf-8").read()
     report = open(report_path, encoding="utf-8").read()
     scan = json.loads(scan_text)
@@ -28,14 +29,14 @@ def main():
         if not s:
             problems.append(f"{source}: missing from scan api_sources summary")
             continue
-        print(f"{source}: key={s.get('key')} ok={s.get('ok')} na={s.get('na')} "
+        if not quiet: print(f"{source}: key={s.get('key')} ok={s.get('ok')} na={s.get('na')} "
               f"na_statuses={s.get('na_statuses')} available_ts={s.get('available_ts')} "
               f"calls={s.get('calls_used')}/{s.get('budget')} min_interval_s={s.get('min_interval_s')}")
         if source not in report:
             problems.append(f"{source}: missing from report.md")
     results = scan.get("results") or []
     enriched = [r for r in results
-                if any(rec.get("status") != "NA_NOT_ENRICHED"
+                if any(rec.get("status")=="OK"
                        for rec in r.get("api_sources") or [])]
     if results and not enriched:
         problems.append("no candidate was enriched from the API sources")
@@ -59,7 +60,7 @@ def main():
         for p in problems:
             print("-", p)
         return 1
-    print(f"VERIFY OK: 8 sources in scan+report, {len(enriched)} enriched candidates, no keys in output")
+    if not quiet: print(f"VERIFY OK: 8 sources in scan+report, {len(enriched)} enriched candidates, no keys in output")
     return 0
 
 

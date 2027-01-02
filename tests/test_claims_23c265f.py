@@ -29,9 +29,10 @@ def test_record_dedup_and_stale_pending_not_permanent(tmp_path):
     record(_result("2026-01-01"),path=p,shadow_path=s)
     assert len(list(csv.DictReader(open(p))))==1
     record(_result("2026-01-10"),path=p,shadow_path=s)
-    assert len(list(csv.DictReader(open(p))))==1  # recent PENDING still blocks
+    assert len(list(csv.DictReader(open(p))))==2  # decisions all signals; PENDING blocks shadow only
+    assert len(list(csv.DictReader(open(s))))==1
     record(_result("2027-01-02"),path=p,shadow_path=s)
-    assert len(list(csv.DictReader(open(p))))==2  # stale PENDING must not block forever
+    assert len(list(csv.DictReader(open(p))))==3  # stale PENDING must not block forever
 
 def test_build_sectors_zero_never_writes():
     spec=importlib.util.spec_from_file_location("bs","scripts/build_sectors.py"); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)

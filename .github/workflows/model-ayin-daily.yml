@@ -60,7 +60,7 @@ jobs:
         run: python main.py daily --universe data/universe.txt --top 30 --out output
       - name: Verify report uses all 8 API sources (no keys printed)
         if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
-        run: python scripts/verify_api_report.py output/scan.json output/report.md
+        run: python scripts/verify_api_report.py output/scan.json output/report.md && python scripts/verify_api_report.py output/scan.json output/report.md --quiet
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: env.SKIP != '1' && steps.guard.outputs.skip != 'true'
         with:
@@ -75,5 +75,5 @@ jobs:
           printf "%s %s\n" "$(TZ=Asia/Jerusalem date +%F)" "${{ github.sha }}" > journal/last_run.txt
           git add -f journal/ output/report.md
           git diff --cached --quiet || git commit -m "daily $(TZ=Asia/Jerusalem date +%F)"
-          git pull --rebase origin main
+          git pull --rebase origin "${{ github.ref_name }}"
           git push origin HEAD:${{ github.ref_name }}
