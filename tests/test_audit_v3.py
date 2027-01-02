@@ -54,14 +54,14 @@ def test_journal_scores_recorded(tmp_path):
     row=journal._read(p)[0]
     assert (row["breakout_score"],row["value_score"],row["news_score"])==("88","70","2")
 
-def test_migration_not_auto_old_close_unchanged(tmp_path):
+def test_migration_preserves_old_values_by_field(tmp_path):
     p=tmp_path/"decisions.csv"
     old="recorded_at,ticker,as_of,verdict,price,entry_rule,status,entry,stop,target_2r\n2026-01-01,AAA,2026-01-01,BREAKOUT_CANDIDATE,100,close,OPEN,100,95,110\n"
     p.write_text(old)
     journal.update_outcomes(path=str(p))
     assert p.read_text()==old
     journal.record(result(),path=str(p),shadow_path=str(p)+".shadow")
-    assert p.read_text().splitlines()[1]==old.splitlines()[1]
+    rows=journal._read(str(p));assert rows[0]['ticker']=='AAA' and rows[0]['entry']=='100' and rows[0]['status']=='OPEN'
 
 def test_risk_pct_split_adjusted_signal_close():
     b=bars(); trades=backtest.run_ticker("AAA",b+[dict(b[-1],date=f"2027-01-{i+1:02d}",open=b[-1]["close"],close=b[-1]["close"]) for i in range(25)])

@@ -216,7 +216,7 @@ def apply_kill_switch(result,quote,market_closed=None,has_key=None):
  if has_key is None: has_key=bool(os.environ.get("FINNHUB_API_KEY"))
  if market_closed is None: market_closed=market_closed_now()
  yahoo=result.get("price")
- fin=(quote or {}).get("c") if isinstance(quote,dict) else quote
+ fin=(quote or {}).get("price") or (quote or {}).get("c") if isinstance(quote,dict) else quote
  status="OK"; reasons=[]
  if not has_key: status="NA_NO_KEY"; reasons=["NA_NO_KEY: FINNHUB_API_KEY missing"]
  elif not market_closed: status="NA_MARKET_OPEN"; reasons=["NA_MARKET_OPEN: Finnhub/Yahoo not comparable"]
@@ -229,3 +229,8 @@ def apply_kill_switch(result,quote,market_closed=None,has_key=None):
   "market_closed":bool(market_closed),"verdict_before":result.get("verdict")}
  if status!="OK": result["verdict"]="BLOCKED_KILL_SWITCH"
  return result
+
+def publication_gate(results):
+ statuses=[((r.get('kill_switch') or {}).get('status') if isinstance(r.get('kill_switch'),dict) else r.get('kill_switch')) for r in results]
+ ok=statuses.count('OK')
+ return {'publish':ok>0,'ok':ok,'total':len(statuses),'reason':'OK' if ok else 'NO_OK_KILL_SWITCH'}

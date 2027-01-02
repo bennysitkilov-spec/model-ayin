@@ -47,7 +47,7 @@ def fetch_bars(ticker, range_="2y", use_cache=True, max_age_h=12):
             "low": (q["low"][i] or c) * ratio, "close": a,
             "volume": q["volume"][i] or 0,
         })
-    return bars
+    return completed_bars(bars)
 
 def fetch_fundamentals(ticker):
     """Best-effort Yahoo quoteSummary. Returns dict with None for unavailable fields."""
@@ -97,3 +97,14 @@ def fetch_news(ticker, limit=10):
     return {"status": "OK" if items else "NA_NO_SOURCE", "items": items,
             "score": max(0, min(3, net)), "net_keyword": net,
             "source": "yahoo-rss", "fetched_at": datetime.now(timezone.utc).isoformat()}
+
+def completed_bars(bars,now=None,early_close_dates=None,holidays=None):
+ from zoneinfo import ZoneInfo
+ et=ZoneInfo('America/New_York')
+ now=now or datetime.now(et)
+ if now.tzinfo is None: now=now.replace(tzinfo=et)
+ now=now.astimezone(et);today=now.date().isoformat()
+ close_h=13 if today in (early_close_dates or set()) else 16
+ if today in (holidays or set()): return [b for b in bars if b.get('date')!=today]
+ if now.hour<close_h: return [b for b in bars if b.get('date')!=today]
+ return list(bars)

@@ -7,7 +7,7 @@ Never commit keys to the repo. Keys live only in GitHub Secrets / local env."""
 import json, os, urllib.request, urllib.parse
 from datetime import datetime, timezone
 
-SEC_UA = {"User-Agent": os.environ.get("SEC_USER_AGENT", "ModelAyin research contact@example.com"),
+SEC_UA = {"User-Agent": os.environ.get("SEC_USER_AGENT") or ( "ModelAyin research contact@example.com"),
           "Accept-Encoding": "gzip"}
 _cik_cache = {}
 
@@ -67,9 +67,6 @@ def finnhub_quote(ticker):
     except Exception as e:
         return {"source": "finnhub", "status": "NA_NO_SOURCE", "error": type(e).__name__}
 
-def api_status():
-    return {"yahoo_chart": "no_key", "yahoo_rss": "no_key", "sec_edgar": "no_key",
-            "finnhub": "key_configured" if os.environ.get("FINNHUB_API_KEY") else "NA_NO_KEY (optional)"}
 
 
 
@@ -79,3 +76,6 @@ def api_status():
     status = {"yahoo_chart": "no_key", "yahoo_rss": "no_key", "sec_edgar": "no_key"}
     status.update(api_sources.api_status())
     return status
+
+def sec_user_agent():
+ return os.environ.get('SEC_USER_AGENT') or 'ModelAyin research contact@example.com'

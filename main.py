@@ -71,9 +71,11 @@ def main():
         sectors = scanner.sector_strength()
         out = scanner.scan(tickers)
         for r in out["results"]:  # ALL signals to journal+Shadow, not only top
-            if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH"):
+            if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH", "BLOCKED_GATES", "BLOCKED_ENRICHMENT"):
                 journal.record(r)
         shadow = {**journal.update_outcomes(), **journal.summary()}
+        gate=scanner.publication_gate(out.get("results",[]))
+        if not gate["publish"]: raise SystemExit("publication gate: "+gate["reason"])
         md = report_mod.build(out, sectors, shadow, api.api_status())
         for name, obj in (("sectors.json", sectors), ("scan.json", out), ("shadow.json", shadow)):
             json.dump(obj, open(os.path.join(args.out, name), "w"), ensure_ascii=False, indent=2)
@@ -85,7 +87,7 @@ def main():
         shown = out["results"][:args.top]
         if args.record:
             for r in out["results"]:
-                if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH"):
+                if r["verdict"] in ("BREAKOUT_CANDIDATE", "CHEAP_WATCH", "WATCH", "BLOCKED_QUALITY", "BLOCKED_KILL_SWITCH", "BLOCKED_GATES", "BLOCKED_ENRICHMENT"):
                     journal.record(r)
         print(json.dumps({"scanned": len(tickers), "errors": out["errors"],
                           "results": shown}, ensure_ascii=False, indent=2))

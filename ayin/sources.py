@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (ModelAyin/2.0 research)"}
-SEC_UA = {"User-Agent": os.environ.get("SEC_USER_AGENT", "ModelAyin research contact@example.com"),
+SEC_UA = {"User-Agent": os.environ.get("SEC_USER_AGENT") or ( "ModelAyin research contact@example.com"),
           "Accept-Encoding": "gzip"}
 
 def now():
@@ -451,3 +451,6 @@ def coverage(results):
     gaps = {k: v.get("status") for k, v in results.items()
             if isinstance(v, dict) and v.get("status") != "OK"}
     return {"sources_checked": len(results), "ok": len(ok), "ok_ids": ok, "gaps": gaps}
+
+def sec_user_agent():
+ return os.environ.get('SEC_USER_AGENT') or 'ModelAyin research contact@example.com'

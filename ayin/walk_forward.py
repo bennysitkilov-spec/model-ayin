@@ -110,7 +110,7 @@ def _stats(trades, mult):
     trades=[t for t in trades if t.get("gross_r") is not None]
     if not trades:
         return {"n": 0}
-    ordered = sorted(trades, key=lambda x: (x["exit_date"], x["signal_date"], x["ticker"]))
+    ordered = sorted(trades, key=lambda x: (x["exit_date"] or "9999-12-31", x["signal_date"], x["ticker"]))
     rs = [x["gross_r"] - mult * x["cost_r_x1"] for x in ordered]
     cum = peak = max_dd = 0.0
     streak = max_streak = 0
@@ -192,7 +192,7 @@ def run(tickers, out_dir="output"):
         test = [x for x in model_trades if x["signal_date"][:4] == str(year)]
         train = [x for x in model_trades
                  if year - TRAIN_YEARS <= int(x["signal_date"][:4]) < year
-                 and x["exit_date"] < f"{year}-01-01"]  # purge boundary overlap
+                 and x["exit_date"] and x["exit_date"] and x["exit_date"] < f"{year}-01-01"]  # purge boundary overlap
         base_test = [x for x in breakout_trades if x["signal_date"][:4] == str(year)]
         folds.append({
             "test_year": year,

@@ -12,12 +12,15 @@ DEFAULT=os.path.join(BASE,"decisions.csv")
 SHADOW=os.path.join(BASE,"shadow.csv")
 def _read(path):
  if not os.path.exists(path): return []
- with open(path,encoding="utf-8") as f: return list(csv.DictReader(f))
+ rows=list(csv.reader(open(path,encoding="utf-8")))
+ h=rows[0] if rows else []
+ return [{k:(r[h.index(k)] if k in h and h.index(k)<len(r) else r[i] if i<len(r) else "") for i,k in enumerate(FIELDS)} for r in rows[1:] if r]
 def _write(path,rows):
- os.makedirs(os.path.dirname(path) or ".",exist_ok=True)
- with open(path,"w",newline="",encoding="utf-8") as f:
+  os.makedirs(os.path.dirname(path) or ".",exist_ok=True)
+  tmp=str(path)+".tmp";f=open(tmp,"w",newline="",encoding="utf-8")
   w=csv.DictWriter(f,fieldnames=FIELDS); w.writeheader()
   for r in rows: w.writerow({k:r.get(k,"") for k in FIELDS})
+  f.close();os.replace(tmp,path);validate_journal(path)
 def _tier(result):
  if isinstance(result,dict):
   if "signal_at" in result: return "CORE" if result["signal_at"] else "EXPERIMENTAL"
@@ -42,7 +45,7 @@ def migrate(path):
    except Exception: pass
  _write(path,rows); return True
 def record(result,path=None,shadow_path=None,executed=False,notes=""):
- path=path or DEFAULT; shadow_path=shadow_path or SHADOW
+ path=path or DEFAULT; shadow_path=shadow_path or SHADOW;migrate(path);migrate(shadow_path)
  pass
  plan=result.get("plan") or {}
  price=result.get("price"); risk=plan.get("risk")
@@ -78,15 +81,16 @@ def update_outcomes(path=None,cost_pct=0.001):
  path=path or SHADOW; rows=_read(path)
  changed=0; errors=[]
  for r in rows:
-  if r.get("status") not in ("PENDING","OPEN"): continue
+  if r.get("status") not in ("PENDING","OPEN") and r.get("ret_5d") and r.get("ret_20d") and r.get("ret_60d"): continue
   if r.get("entry_rule") and r["entry_rule"]!=ENTRY_RULE: continue
   try:
    bars=data.fetch_bars(r["ticker"])
-   price=float(r["price"])
+   price=float(r.get("price") or r.get("entry") or 0)
    risk=(float(r["entry"])*float(r["risk_pct"])/100 if r.get("entry") and r.get("risk_pct") else price-float(r["stop"]))
    ev=evaluate_trade(r["as_of"],risk,bars,cost_pct=cost_pct)
    old=dict(r)
-   r["status"]=ev["status"]; r["entry_rule"]=ENTRY_RULE
+   if old.get("status") not in ("STOP","TARGET_1R","TARGET_2R","CLOSED"): r["status"]=ev["status"]
+   r["entry_rule"]=ENTRY_RULE
    if ev["entry"] is not None:
     r["entry_date"]=ev["entry_date"]; r["entry"]=round(ev["entry"],4)
     r["stop"]=round(ev["stop"],4); r["target_2r"]=round(ev["target"],4)
@@ -105,9 +109,24 @@ def update_outcomes(path=None,cost_pct=0.001):
  _write(path,rows) if changed else None
  return {"changed":changed,"errors":errors,"rows":len(rows)}
 def summary(path=None):
+ all_rows=_read(path or SHADOW);by={}
+ for r in all_rows:
+  v=r.get("verdict") or "NA";by.setdefault(v,{"n":0,"resolved":0,"expectancy_r":None});by[v]["n"]+=1
+  if r.get("outcome_r") not in ("",None): by[v]["resolved"]+=1
  rows=[r for r in _read(path or SHADOW) if r.get("outcome_r") not in ("",None)]
- if not rows: return {"resolved":0,"note":"no resolved shadow signals yet"}
+ if not rows: return {"resolved":0,"note":"no resolved shadow signals yet","by_verdict":by}
  rs=[float(r["outcome_r"]) for r in rows]
  return {"resolved":len(rs),"expectancy_r":round(sum(rs)/len(rs),3),
   "win_rate":round(sum(r>0 for r in rs)/len(rs),3),
-  "target_2r_rate":round(sum(r["status"]=="TARGET_2R" for r in rows)/len(rows),3)}
+  "target_2r_rate":round(sum(r["status"]=="TARGET_2R" for r in rows)/len(rows),3),"by_verdict":by}
+
+def validate_journal(path):
+ if not os.path.exists(path): return True
+ rows=list(csv.reader(open(path,encoding='utf-8')))
+ if not rows or rows[0]!=FIELDS: raise ValueError('journal header mismatch')
+ for i,r in enumerate(rows[1:],2):
+  if len(r)!=len(FIELDS): raise ValueError(f'journal row {i} width {len(r)} != {len(FIELDS)}')
+ return True
+def r_multiple(entry,exit_price,risk_pct):
+ risk=float(entry)*float(risk_pct)/100.0
+ return (float(exit_price)-float(entry))/risk if risk else None

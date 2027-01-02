@@ -389,24 +389,9 @@ def _with_fallback(primary, fallback):
     return fallback
 
 
-def alphavantage(symbol):  # noqa: F811
-    primary = _orig_fetchers["alphavantage"](symbol)
-    if primary["status"] == "OK":
-        return primary
-    def parse(p):
-        q = (p or {}).get("Global Quote") or {}
-        if not q.get("05. price"):
-            return None
-        data = {"price": q.get("05. price"), "change_percent": q.get("10. change percent"),
-                "volume": q.get("06. volume")}
-        return data, q.get("07. latest trading day")
-    fallback = _fetch("alphavantage", symbol, "https://www.alphavantage.co/query", parse,
-                      params={"function": "GLOBAL_QUOTE", "symbol": symbol,
-                              "apikey": _key("alphavantage")})
-    return _with_fallback(primary, fallback)
 
 
-def fmp(symbol):  # noqa: F811
+def fmp_with_fallback(symbol):
     primary = _orig_fetchers["fmp"](symbol)
     if primary["status"] == "OK":
         return primary
@@ -421,7 +406,7 @@ def fmp(symbol):  # noqa: F811
     return _with_fallback(primary, fallback)
 
 
-def tiingo(symbol):  # noqa: F811
+def tiingo_with_fallback(symbol):
     primary = _orig_fetchers["tiingo"](symbol)
     if primary["status"] == "OK":
         return primary
@@ -438,7 +423,7 @@ def tiingo(symbol):  # noqa: F811
     return _with_fallback(primary, fallback)
 
 
-def tradytics(symbol):  # noqa: F811
+def tradytics_with_fallback(symbol):
     def parse(p):
         if not p:
             return None
@@ -456,14 +441,11 @@ def tradytics(symbol):  # noqa: F811
                   params={"symbol": symbol, "apiKey": _key("tradytics")})
 
 
-FETCHERS.update({"alphavantage": alphavantage, "fmp": fmp,
-                 "tiingo": tiingo, "tradytics": tradytics})
-
 
 # Alpha Vantage: GLOBAL_QUOTE primary (news sentiment was NA_EMPTY for the
 # top tickers; distinct URL also avoids the in-run cache key collision with
 # the news endpoint on the same /query path). News remains the fallback.
-def alphavantage(symbol):  # noqa: F811
+def alphavantage_with_fallback(symbol):
     def parse(p):
         q = (p or {}).get("Global Quote") or {}
         if not q.get("05. price"):
@@ -481,6 +463,7 @@ def alphavantage(symbol):  # noqa: F811
 
 
 
-FETCHERS["alphavantage"] = alphavantage
+FETCHERS["alphavantage"] = alphavantage_with_fallback
 
 
+FETCHERS.update({'alphavantage': alphavantage_with_fallback, 'fmp': fmp_with_fallback, 'tiingo': tiingo_with_fallback, 'tradytics': tradytics_with_fallback})
