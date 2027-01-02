@@ -79,8 +79,7 @@ def record(result,path=None,shadow_path=None,executed=False,notes=""):
   with open(path,"a",newline="",encoding="utf-8") as f: csv.DictWriter(f,fieldnames=FIELDS).writerow({k:row.get(k,"") for k in FIELDS})
  else: _write(path,rows)
  srows=_read(shadow_path)
- active=any(r.get("ticker")==row["ticker"] and
-  r.get("status") in ("PENDING","OPEN") for r in srows)
+ active=any(_blocking(r,row) for r in srows)
  if plan and not active:
   srows.append(row); _write(shadow_path,srows)
  return row
