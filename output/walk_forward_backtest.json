@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T15:17:49+00:00",
+  "generated_at_utc": "2027-01-02T10:58:05+00:00",
   "test_years": [
     2022,
     2023,
@@ -13,6 +13,7 @@
   "universe_size": 626,
   "tickers_fetched": 614,
   "coverage": 0.9808,
+  "data_cleaning": "clean_bars: sorted/deduped/finite consistent OHLCV; invalid dropped",
   "errors": [
     {
       "ticker": "AGLT",
@@ -71,84 +72,84 @@
         2021
       ],
       "train_x1": {
-        "n": 2973,
-        "expectancy_r": 0.0604,
-        "total_r": 179.63,
-        "win_rate": 0.4497,
-        "profit_factor": 1.114,
-        "max_drawdown_r": 132.83,
-        "max_consecutive_losses": 73,
-        "median_r": -0.5497,
-        "stdev_r": 1.2306
+        "n": 3327,
+        "expectancy_r": 0.0609,
+        "total_r": 202.49,
+        "win_rate": 0.4605,
+        "profit_factor": 1.113,
+        "max_drawdown_r": 168.04,
+        "max_consecutive_losses": 51,
+        "median_r": -0.3696,
+        "stdev_r": 1.2741
       },
       "model": {
         "x1": {
-          "n": 618,
-          "expectancy_r": -0.112,
-          "total_r": -69.19,
-          "win_rate": 0.3819,
-          "profit_factor": 0.798,
-          "max_drawdown_r": 99.13,
-          "max_consecutive_losses": 32,
-          "median_r": -0.8279,
-          "stdev_r": 1.1166
+          "n": 695,
+          "expectancy_r": -0.141,
+          "total_r": -98.01,
+          "win_rate": 0.3856,
+          "profit_factor": 0.756,
+          "max_drawdown_r": 129.39,
+          "max_consecutive_losses": 51,
+          "median_r": -1.0254,
+          "stdev_r": 1.1378
         },
         "x2": {
-          "n": 618,
-          "expectancy_r": -0.1495,
-          "total_r": -92.42,
-          "win_rate": 0.3754,
-          "profit_factor": 0.742,
-          "max_drawdown_r": 113.06,
-          "max_consecutive_losses": 32,
-          "median_r": -0.8653,
-          "stdev_r": 1.1174
+          "n": 695,
+          "expectancy_r": -0.1781,
+          "total_r": -123.8,
+          "win_rate": 0.3755,
+          "profit_factor": 0.704,
+          "max_drawdown_r": 144.8,
+          "max_consecutive_losses": 51,
+          "median_r": -1.0509,
+          "stdev_r": 1.1386
         },
         "x3": {
-          "n": 618,
-          "expectancy_r": -0.1871,
-          "total_r": -115.65,
-          "win_rate": 0.3673,
-          "profit_factor": 0.69,
-          "max_drawdown_r": 129.49,
-          "max_consecutive_losses": 32,
-          "median_r": -0.9027,
-          "stdev_r": 1.1184
+          "n": 695,
+          "expectancy_r": -0.2152,
+          "total_r": -149.58,
+          "win_rate": 0.3698,
+          "profit_factor": 0.656,
+          "max_drawdown_r": 162.89,
+          "max_consecutive_losses": 51,
+          "median_r": -1.0763,
+          "stdev_r": 1.1394
         }
       },
       "breakout_only": {
         "x1": {
-          "n": 1548,
-          "expectancy_r": -0.0655,
-          "total_r": -101.35,
-          "win_rate": 0.3966,
-          "profit_factor": 0.885,
-          "max_drawdown_r": 323.07,
-          "max_consecutive_losses": 77,
-          "median_r": -1.0256,
-          "stdev_r": 1.1853
+          "n": 1497,
+          "expectancy_r": -0.0856,
+          "total_r": -128.19,
+          "win_rate": 0.3995,
+          "profit_factor": 0.855,
+          "max_drawdown_r": 315.45,
+          "max_consecutive_losses": 76,
+          "median_r": -1.0257,
+          "stdev_r": 1.2147
         },
         "x2": {
-          "n": 1548,
-          "expectancy_r": -0.1031,
-          "total_r": -159.59,
-          "win_rate": 0.3902,
-          "profit_factor": 0.826,
-          "max_drawdown_r": 348.33,
-          "max_consecutive_losses": 77,
+          "n": 1497,
+          "expectancy_r": -0.1224,
+          "total_r": -183.26,
+          "win_rate": 0.3928,
+          "profit_factor": 0.8,
+          "max_drawdown_r": 339.38,
+          "max_consecutive_losses": 76,
           "median_r": -1.0513,
-          "stdev_r": 1.1859
+          "stdev_r": 1.215
         },
         "x3": {
-          "n": 1548,
-          "expectancy_r": -0.1407,
-          "total_r": -217.84,
-          "win_rate": 0.3844,
-          "profit_factor": 0.772,
-          "max_drawdown_r": 373.59,
-          "max_consecutive_losses": 77,
-          "median_r": -1.0769,
-          "stdev_r": 1.1866
+          "n": 1497,
+          "expectancy_r": -0.1592,
+          "total_r": -238.33,
+          "win_rate": 0.3874,
+          "profit_factor": 0.749,
+          "max_drawdown_r": 363.31,
+          "max_consecutive_losses": 76,
+          "median_r": -1.077,
+          "stdev_r": 1.2154
         }
       },
       "spy_buy_hold": {
@@ -157,7 +158,7 @@
         "n_days": 251
       },
       "universe_equal_weight_buy_hold": {
-        "return_pct": -12.38,
+        "return_pct": -12.41,
         "max_drawdown_pct": 23.32,
         "n_days": 251
       }
@@ -169,84 +170,84 @@
         2022
       ],
       "train_x1": {
-        "n": 2583,
-        "expectancy_r": 0.001,
-        "total_r": 2.61,
-        "win_rate": 0.4212,
-        "profit_factor": 1.002,
-        "max_drawdown_r": 132.83,
-        "max_consecutive_losses": 73,
-        "median_r": -1.0252,
-        "stdev_r": 1.2148
+        "n": 2854,
+        "expectancy_r": -0.0085,
+        "total_r": -24.27,
+        "win_rate": 0.4275,
+        "profit_factor": 0.985,
+        "max_drawdown_r": 168.04,
+        "max_consecutive_losses": 56,
+        "median_r": -0.7579,
+        "stdev_r": 1.26
       },
       "model": {
         "x1": {
-          "n": 1198,
-          "expectancy_r": 0.1097,
-          "total_r": 131.44,
-          "win_rate": 0.4416,
-          "profit_factor": 1.215,
-          "max_drawdown_r": 116.55,
-          "max_consecutive_losses": 25,
-          "median_r": -0.3459,
-          "stdev_r": 1.2525
+          "n": 1329,
+          "expectancy_r": 0.1142,
+          "total_r": 151.8,
+          "win_rate": 0.447,
+          "profit_factor": 1.217,
+          "max_drawdown_r": 134.75,
+          "max_consecutive_losses": 23,
+          "median_r": -0.2997,
+          "stdev_r": 1.3156
         },
         "x2": {
-          "n": 1198,
-          "expectancy_r": 0.0665,
-          "total_r": 79.72,
-          "win_rate": 0.4349,
-          "profit_factor": 1.124,
-          "max_drawdown_r": 131.39,
-          "max_consecutive_losses": 25,
-          "median_r": -0.3875,
-          "stdev_r": 1.2527
+          "n": 1329,
+          "expectancy_r": 0.0723,
+          "total_r": 96.12,
+          "win_rate": 0.4387,
+          "profit_factor": 1.132,
+          "max_drawdown_r": 148.72,
+          "max_consecutive_losses": 23,
+          "median_r": -0.3367,
+          "stdev_r": 1.3158
         },
         "x3": {
-          "n": 1198,
-          "expectancy_r": 0.0234,
-          "total_r": 27.99,
-          "win_rate": 0.429,
-          "profit_factor": 1.042,
-          "max_drawdown_r": 163.91,
-          "max_consecutive_losses": 25,
-          "median_r": -0.4372,
-          "stdev_r": 1.253
+          "n": 1329,
+          "expectancy_r": 0.0304,
+          "total_r": 40.45,
+          "win_rate": 0.4312,
+          "profit_factor": 1.053,
+          "max_drawdown_r": 181.86,
+          "max_consecutive_losses": 23,
+          "median_r": -0.378,
+          "stdev_r": 1.3162
         }
       },
       "breakout_only": {
         "x1": {
-          "n": 2307,
-          "expectancy_r": 0.169,
-          "total_r": 389.85,
-          "win_rate": 0.4686,
-          "profit_factor": 1.342,
-          "max_drawdown_r": 188.78,
-          "max_consecutive_losses": 57,
-          "median_r": -0.1926,
-          "stdev_r": 1.272
+          "n": 2279,
+          "expectancy_r": 0.1614,
+          "total_r": 367.83,
+          "win_rate": 0.477,
+          "profit_factor": 1.317,
+          "max_drawdown_r": 195.45,
+          "max_consecutive_losses": 47,
+          "median_r": -0.1457,
+          "stdev_r": 1.322
         },
         "x2": {
-          "n": 2307,
-          "expectancy_r": 0.1252,
-          "total_r": 288.78,
-          "win_rate": 0.4621,
-          "profit_factor": 1.242,
-          "max_drawdown_r": 209.9,
-          "max_consecutive_losses": 57,
-          "median_r": -0.2349,
-          "stdev_r": 1.2728
+          "n": 2279,
+          "expectancy_r": 0.1189,
+          "total_r": 270.89,
+          "win_rate": 0.4695,
+          "profit_factor": 1.223,
+          "max_drawdown_r": 216.05,
+          "max_consecutive_losses": 47,
+          "median_r": -0.1933,
+          "stdev_r": 1.3228
         },
         "x3": {
-          "n": 2307,
-          "expectancy_r": 0.0814,
-          "total_r": 187.71,
-          "win_rate": 0.4556,
-          "profit_factor": 1.15,
-          "max_drawdown_r": 244.26,
-          "max_consecutive_losses": 57,
-          "median_r": -0.2731,
-          "stdev_r": 1.2739
+          "n": 2279,
+          "expectancy_r": 0.0763,
+          "total_r": 173.94,
+          "win_rate": 0.4612,
+          "profit_factor": 1.137,
+          "max_drawdown_r": 264.08,
+          "max_consecutive_losses": 47,
+          "median_r": -0.23,
+          "stdev_r": 1.3238
         }
       },
       "spy_buy_hold": {
@@ -255,7 +256,7 @@
         "n_days": 250
       },
       "universe_equal_weight_buy_hold": {
-        "return_pct": 30.43,
+        "return_pct": 30.44,
         "max_drawdown_pct": 15.05,
         "n_days": 250
       }
@@ -267,84 +268,84 @@
         2023
       ],
       "train_x1": {
-        "n": 2743,
-        "expectancy_r": 0.0509,
-        "total_r": 139.57,
-        "win_rate": 0.4331,
-        "profit_factor": 1.096,
-        "max_drawdown_r": 145.56,
-        "max_consecutive_losses": 35,
-        "median_r": -0.4868,
-        "stdev_r": 1.2264
+        "n": 3087,
+        "expectancy_r": 0.0462,
+        "total_r": 142.7,
+        "win_rate": 0.4409,
+        "profit_factor": 1.085,
+        "max_drawdown_r": 209.34,
+        "max_consecutive_losses": 56,
+        "median_r": -0.4045,
+        "stdev_r": 1.2721
       },
       "model": {
         "x1": {
-          "n": 1286,
-          "expectancy_r": 0.2023,
-          "total_r": 260.17,
-          "win_rate": 0.4876,
-          "profit_factor": 1.423,
-          "max_drawdown_r": 47.07,
-          "max_consecutive_losses": 26,
-          "median_r": -0.1095,
-          "stdev_r": 1.2662
+          "n": 1379,
+          "expectancy_r": 0.186,
+          "total_r": 256.5,
+          "win_rate": 0.4779,
+          "profit_factor": 1.362,
+          "max_drawdown_r": 57.44,
+          "max_consecutive_losses": 24,
+          "median_r": -0.1771,
+          "stdev_r": 1.3557
         },
         "x2": {
-          "n": 1286,
-          "expectancy_r": 0.158,
-          "total_r": 203.22,
-          "win_rate": 0.4829,
-          "profit_factor": 1.316,
-          "max_drawdown_r": 51.26,
-          "max_consecutive_losses": 26,
-          "median_r": -0.1491,
-          "stdev_r": 1.266
+          "n": 1379,
+          "expectancy_r": 0.1419,
+          "total_r": 195.74,
+          "win_rate": 0.4735,
+          "profit_factor": 1.264,
+          "max_drawdown_r": 59.91,
+          "max_consecutive_losses": 24,
+          "median_r": -0.2165,
+          "stdev_r": 1.3554
         },
         "x3": {
-          "n": 1286,
-          "expectancy_r": 0.1137,
-          "total_r": 146.26,
-          "win_rate": 0.4767,
-          "profit_factor": 1.217,
-          "max_drawdown_r": 57.52,
-          "max_consecutive_losses": 26,
-          "median_r": -0.1861,
-          "stdev_r": 1.2658
+          "n": 1379,
+          "expectancy_r": 0.0979,
+          "total_r": 134.98,
+          "win_rate": 0.467,
+          "profit_factor": 1.175,
+          "max_drawdown_r": 69.79,
+          "max_consecutive_losses": 24,
+          "median_r": -0.2556,
+          "stdev_r": 1.3553
         }
       },
       "breakout_only": {
         "x1": {
-          "n": 2468,
-          "expectancy_r": 0.0706,
-          "total_r": 174.31,
-          "win_rate": 0.44,
-          "profit_factor": 1.131,
-          "max_drawdown_r": 148.71,
-          "max_consecutive_losses": 45,
-          "median_r": -0.5905,
-          "stdev_r": 1.2577
+          "n": 2465,
+          "expectancy_r": 0.0738,
+          "total_r": 182.01,
+          "win_rate": 0.4385,
+          "profit_factor": 1.132,
+          "max_drawdown_r": 147.17,
+          "max_consecutive_losses": 34,
+          "median_r": -0.554,
+          "stdev_r": 1.3452
         },
         "x2": {
-          "n": 2468,
-          "expectancy_r": 0.0238,
-          "total_r": 58.81,
-          "win_rate": 0.4356,
-          "profit_factor": 1.042,
-          "max_drawdown_r": 200.84,
-          "max_consecutive_losses": 45,
-          "median_r": -0.6399,
-          "stdev_r": 1.2577
+          "n": 2465,
+          "expectancy_r": 0.0279,
+          "total_r": 68.86,
+          "win_rate": 0.4341,
+          "profit_factor": 1.048,
+          "max_drawdown_r": 197.6,
+          "max_consecutive_losses": 34,
+          "median_r": -0.598,
+          "stdev_r": 1.3448
         },
         "x3": {
-          "n": 2468,
-          "expectancy_r": -0.023,
-          "total_r": -56.69,
-          "win_rate": 0.4271,
-          "profit_factor": 0.961,
-          "max_drawdown_r": 260.17,
-          "max_consecutive_losses": 45,
-          "median_r": -0.7035,
-          "stdev_r": 1.2579
+          "n": 2465,
+          "expectancy_r": -0.018,
+          "total_r": -44.29,
+          "win_rate": 0.426,
+          "profit_factor": 0.971,
+          "max_drawdown_r": 257.9,
+          "max_consecutive_losses": 34,
+          "median_r": -0.643,
+          "stdev_r": 1.3447
         }
       },
       "spy_buy_hold": {
@@ -365,84 +366,84 @@
         2024
       ],
       "train_x1": {
-        "n": 3091,
-        "expectancy_r": 0.1029,
-        "total_r": 318.22,
-        "win_rate": 0.4484,
-        "profit_factor": 1.203,
-        "max_drawdown_r": 134.48,
-        "max_consecutive_losses": 32,
-        "median_r": -0.3094,
-        "stdev_r": 1.2382
+        "n": 3391,
+        "expectancy_r": 0.0915,
+        "total_r": 310.34,
+        "win_rate": 0.4471,
+        "profit_factor": 1.172,
+        "max_drawdown_r": 182.0,
+        "max_consecutive_losses": 51,
+        "median_r": -0.316,
+        "stdev_r": 1.3045
       },
       "model": {
         "x1": {
-          "n": 1065,
-          "expectancy_r": 0.0586,
-          "total_r": 62.37,
-          "win_rate": 0.4423,
-          "profit_factor": 1.112,
-          "max_drawdown_r": 100.34,
-          "max_consecutive_losses": 21,
-          "median_r": -0.4635,
-          "stdev_r": 1.2317
+          "n": 1229,
+          "expectancy_r": -0.0078,
+          "total_r": -9.54,
+          "win_rate": 0.4312,
+          "profit_factor": 0.986,
+          "max_drawdown_r": 128.29,
+          "max_consecutive_losses": 23,
+          "median_r": -0.6664,
+          "stdev_r": 1.271
         },
         "x2": {
-          "n": 1065,
-          "expectancy_r": 0.0176,
-          "total_r": 18.71,
-          "win_rate": 0.4319,
-          "profit_factor": 1.032,
-          "max_drawdown_r": 111.94,
-          "max_consecutive_losses": 21,
-          "median_r": -0.5033,
-          "stdev_r": 1.2322
+          "n": 1229,
+          "expectancy_r": -0.0478,
+          "total_r": -58.72,
+          "win_rate": 0.4199,
+          "profit_factor": 0.919,
+          "max_drawdown_r": 142.14,
+          "max_consecutive_losses": 23,
+          "median_r": -0.6988,
+          "stdev_r": 1.2711
         },
         "x3": {
-          "n": 1065,
-          "expectancy_r": -0.0234,
-          "total_r": -24.95,
-          "win_rate": 0.4207,
-          "profit_factor": 0.959,
-          "max_drawdown_r": 123.59,
-          "max_consecutive_losses": 21,
-          "median_r": -0.543,
-          "stdev_r": 1.2328
+          "n": 1229,
+          "expectancy_r": -0.0878,
+          "total_r": -107.89,
+          "win_rate": 0.4085,
+          "profit_factor": 0.856,
+          "max_drawdown_r": 167.5,
+          "max_consecutive_losses": 23,
+          "median_r": -0.7312,
+          "stdev_r": 1.2713
         }
       },
       "breakout_only": {
         "x1": {
-          "n": 2382,
-          "expectancy_r": 0.0169,
-          "total_r": 40.16,
-          "win_rate": 0.4249,
-          "profit_factor": 1.031,
-          "max_drawdown_r": 193.67,
-          "max_consecutive_losses": 52,
-          "median_r": -0.9079,
-          "stdev_r": 1.2267
+          "n": 2287,
+          "expectancy_r": -0.0251,
+          "total_r": -57.31,
+          "win_rate": 0.4272,
+          "profit_factor": 0.956,
+          "max_drawdown_r": 227.43,
+          "max_consecutive_losses": 47,
+          "median_r": -0.7234,
+          "stdev_r": 1.2715
         },
         "x2": {
-          "n": 2382,
-          "expectancy_r": -0.0244,
-          "total_r": -58.21,
-          "win_rate": 0.4186,
-          "profit_factor": 0.957,
-          "max_drawdown_r": 222.21,
-          "max_consecutive_losses": 52,
-          "median_r": -0.9641,
-          "stdev_r": 1.2274
+          "n": 2287,
+          "expectancy_r": -0.0655,
+          "total_r": -149.76,
+          "win_rate": 0.422,
+          "profit_factor": 0.89,
+          "max_drawdown_r": 253.48,
+          "max_consecutive_losses": 47,
+          "median_r": -0.7649,
+          "stdev_r": 1.2721
         },
         "x3": {
-          "n": 2382,
-          "expectancy_r": -0.0657,
-          "total_r": -156.58,
-          "win_rate": 0.4139,
-          "profit_factor": 0.889,
-          "max_drawdown_r": 255.26,
-          "max_consecutive_losses": 52,
-          "median_r": -1.0106,
-          "stdev_r": 1.2282
+          "n": 2287,
+          "expectancy_r": -0.1059,
+          "total_r": -242.22,
+          "win_rate": 0.4163,
+          "profit_factor": 0.829,
+          "max_drawdown_r": 330.18,
+          "max_consecutive_losses": 47,
+          "median_r": -0.8166,
+          "stdev_r": 1.2728
         }
       },
       "spy_buy_hold": {
@@ -463,84 +464,84 @@
         2025
       ],
       "train_x1": {
-        "n": 3496,
-        "expectancy_r": 0.1209,
-        "total_r": 422.63,
-        "win_rate": 0.4548,
-        "profit_factor": 1.238,
-        "max_drawdown_r": 128.48,
-        "max_consecutive_losses": 26,
-        "median_r": -0.3092,
-        "stdev_r": 1.2546
+        "n": 3864,
+        "expectancy_r": 0.0935,
+        "total_r": 361.12,
+        "win_rate": 0.4493,
+        "profit_factor": 1.173,
+        "max_drawdown_r": 162.66,
+        "max_consecutive_losses": 24,
+        "median_r": -0.3344,
+        "stdev_r": 1.3212
       },
       "model": {
         "x1": {
-          "n": 1063,
-          "expectancy_r": 0.0547,
-          "total_r": 58.15,
-          "win_rate": 0.4318,
-          "profit_factor": 1.104,
-          "max_drawdown_r": 56.43,
-          "max_consecutive_losses": 22,
-          "median_r": -0.4831,
-          "stdev_r": 1.2319
+          "n": 1125,
+          "expectancy_r": 0.0362,
+          "total_r": 40.75,
+          "win_rate": 0.424,
+          "profit_factor": 1.063,
+          "max_drawdown_r": 78.94,
+          "max_consecutive_losses": 36,
+          "median_r": -0.6565,
+          "stdev_r": 1.3328
         },
         "x2": {
-          "n": 1063,
-          "expectancy_r": 0.0175,
-          "total_r": 18.64,
-          "win_rate": 0.4299,
-          "profit_factor": 1.032,
-          "max_drawdown_r": 64.01,
-          "max_consecutive_losses": 22,
-          "median_r": -0.5369,
-          "stdev_r": 1.2318
+          "n": 1125,
+          "expectancy_r": -0.001,
+          "total_r": -1.08,
+          "win_rate": 0.4213,
+          "profit_factor": 0.998,
+          "max_drawdown_r": 96.22,
+          "max_consecutive_losses": 36,
+          "median_r": -0.6838,
+          "stdev_r": 1.3329
         },
         "x3": {
-          "n": 1063,
-          "expectancy_r": -0.0196,
-          "total_r": -20.87,
-          "win_rate": 0.4224,
-          "profit_factor": 0.965,
-          "max_drawdown_r": 79.34,
-          "max_consecutive_losses": 22,
-          "median_r": -0.5632,
-          "stdev_r": 1.2318
+          "n": 1125,
+          "expectancy_r": -0.0382,
+          "total_r": -42.92,
+          "win_rate": 0.4169,
+          "profit_factor": 0.938,
+          "max_drawdown_r": 126.13,
+          "max_consecutive_losses": 36,
+          "median_r": -0.7331,
+          "stdev_r": 1.3331
         }
       },
       "breakout_only": {
         "x1": {
-          "n": 2272,
-          "expectancy_r": 0.0461,
-          "total_r": 104.63,
-          "win_rate": 0.4274,
-          "profit_factor": 1.085,
-          "max_drawdown_r": 111.47,
-          "max_consecutive_losses": 25,
-          "median_r": -0.8014,
-          "stdev_r": 1.2522
+          "n": 2160,
+          "expectancy_r": 0.0631,
+          "total_r": 136.39,
+          "win_rate": 0.438,
+          "profit_factor": 1.111,
+          "max_drawdown_r": 96.25,
+          "max_consecutive_losses": 21,
+          "median_r": -0.8005,
+          "stdev_r": 1.3443
         },
         "x2": {
-          "n": 2272,
-          "expectancy_r": 0.0077,
-          "total_r": 17.53,
-          "win_rate": 0.4243,
-          "profit_factor": 1.014,
-          "max_drawdown_r": 124.96,
-          "max_consecutive_losses": 25,
-          "median_r": -0.8454,
-          "stdev_r": 1.2519
+          "n": 2160,
+          "expectancy_r": 0.0252,
+          "total_r": 54.38,
+          "win_rate": 0.4347,
+          "profit_factor": 1.043,
+          "max_drawdown_r": 110.54,
+          "max_consecutive_losses": 21,
+          "median_r": -0.8383,
+          "stdev_r": 1.3442
         },
         "x3": {
-          "n": 2272,
-          "expectancy_r": -0.0306,
-          "total_r": -69.57,
-          "win_rate": 0.4173,
-          "profit_factor": 0.948,
-          "max_drawdown_r": 170.15,
-          "max_consecutive_losses": 26,
-          "median_r": -0.8797,
-          "stdev_r": 1.2518
+          "n": 2160,
+          "expectancy_r": -0.0128,
+          "total_r": -27.62,
+          "win_rate": 0.4282,
+          "profit_factor": 0.979,
+          "max_drawdown_r": 138.9,
+          "max_consecutive_losses": 21,
+          "median_r": -0.8757,
+          "stdev_r": 1.3442
         }
       },
       "spy_buy_hold": {
@@ -558,75 +559,75 @@
   "pooled_out_of_sample": {
     "model": {
       "x1": {
-        "n": 5230,
-        "expectancy_r": 0.0847,
-        "total_r": 442.95,
-        "win_rate": 0.444,
-        "profit_factor": 1.165,
-        "max_drawdown_r": 134.48,
-        "max_consecutive_losses": 32,
-        "median_r": -0.359,
-        "stdev_r": 1.2356
+        "n": 5757,
+        "expectancy_r": 0.0593,
+        "total_r": 341.5,
+        "win_rate": 0.4391,
+        "profit_factor": 1.109,
+        "max_drawdown_r": 182.0,
+        "max_consecutive_losses": 51,
+        "median_r": -0.4277,
+        "stdev_r": 1.3033
       },
       "x2": {
-        "n": 5230,
-        "expectancy_r": 0.0436,
-        "total_r": 227.87,
-        "win_rate": 0.438,
-        "profit_factor": 1.081,
-        "max_drawdown_r": 192.5,
-        "max_consecutive_losses": 32,
-        "median_r": -0.3975,
-        "stdev_r": 1.2356
+        "n": 5757,
+        "expectancy_r": 0.0188,
+        "total_r": 108.27,
+        "win_rate": 0.432,
+        "profit_factor": 1.033,
+        "max_drawdown_r": 245.72,
+        "max_consecutive_losses": 51,
+        "median_r": -0.4659,
+        "stdev_r": 1.3032
       },
       "x3": {
-        "n": 5230,
-        "expectancy_r": 0.0024,
-        "total_r": 12.79,
-        "win_rate": 0.4304,
-        "profit_factor": 1.004,
-        "max_drawdown_r": 250.63,
-        "max_consecutive_losses": 32,
-        "median_r": -0.4419,
-        "stdev_r": 1.2357
+        "n": 5757,
+        "expectancy_r": -0.0217,
+        "total_r": -124.96,
+        "win_rate": 0.4247,
+        "profit_factor": 0.963,
+        "max_drawdown_r": 309.44,
+        "max_consecutive_losses": 51,
+        "median_r": -0.5022,
+        "stdev_r": 1.3033
       }
     },
     "breakout_only": {
       "x1": {
-        "n": 10977,
-        "expectancy_r": 0.0554,
-        "total_r": 607.6,
-        "win_rate": 0.434,
-        "profit_factor": 1.103,
-        "max_drawdown_r": 323.07,
-        "max_consecutive_losses": 77,
-        "median_r": -0.6425,
-        "stdev_r": 1.245
+        "n": 10688,
+        "expectancy_r": 0.0468,
+        "total_r": 500.73,
+        "win_rate": 0.4387,
+        "profit_factor": 1.084,
+        "max_drawdown_r": 315.45,
+        "max_consecutive_losses": 76,
+        "median_r": -0.5469,
+        "stdev_r": 1.3093
       },
       "x2": {
-        "n": 10977,
-        "expectancy_r": 0.0134,
-        "total_r": 147.32,
-        "win_rate": 0.4287,
-        "profit_factor": 1.024,
-        "max_drawdown_r": 364.04,
-        "max_consecutive_losses": 77,
-        "median_r": -0.6813,
-        "stdev_r": 1.2453
+        "n": 10688,
+        "expectancy_r": 0.0057,
+        "total_r": 61.1,
+        "win_rate": 0.4334,
+        "profit_factor": 1.01,
+        "max_drawdown_r": 394.54,
+        "max_consecutive_losses": 76,
+        "median_r": -0.5919,
+        "stdev_r": 1.3095
       },
       "x3": {
-        "n": 10977,
-        "expectancy_r": -0.0285,
-        "total_r": -312.96,
-        "win_rate": 0.4222,
-        "profit_factor": 0.951,
-        "max_drawdown_r": 486.73,
-        "max_consecutive_losses": 77,
-        "median_r": -0.7182,
-        "stdev_r": 1.2457
+        "n": 10688,
+        "expectancy_r": -0.0354,
+        "total_r": -378.52,
+        "win_rate": 0.4265,
+        "profit_factor": 0.941,
+        "max_drawdown_r": 558.86,
+        "max_consecutive_losses": 76,
+        "median_r": -0.6362,
+        "stdev_r": 1.3097
       }
     },
     "spy_buy_hold_compounded_return_pct": 62.8,
-    "universe_ew_buy_hold_compounded_return_pct": 115.26
+    "universe_ew_buy_hold_compounded_return_pct": 115.2
   }
 }
