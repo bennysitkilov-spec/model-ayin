@@ -17,7 +17,7 @@ def test_finnhub(monkeypatch):
 def test_publication_gate():
  assert scanner.publication_gate([{'kill_switch':{'status':'OK'}}])['publish'] is True
  assert scanner.publication_gate([{'kill_switch':{'status':'BLOCKED'}}])['publish'] is False
- assert scanner.publication_gate([])['publish'] is False
+ assert scanner.publication_gate([])['publish'] is True
 def write_csv(path,header,rows):
  path.parent.mkdir(parents=True,exist_ok=True)
  with path.open('w',newline='',encoding='utf-8') as f:

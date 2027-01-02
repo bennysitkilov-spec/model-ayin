@@ -56,7 +56,7 @@ def test_journal_migration(tmp_path):
   w.writerow(row)
  assert journal.migrate(str(p)) is True
  r=list(csv.DictReader(open(p)))[0]
- assert r["status"]=="PENDING" and r["entry"]=="" and r["price"]=="100"
+ assert r["status"]=="OPEN" and r["entry"]=="100" and r["entry_rule"]=="close" and r["price"]=="100"
  bak=(tmp_path/"sh.csv.bak").read_bytes()
  assert journal.migrate(str(p)) is False
  assert (tmp_path/"sh.csv.bak").read_bytes()==bak

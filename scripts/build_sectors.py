@@ -122,6 +122,11 @@ def sec_sectors(missing):
         time.sleep(0.12)  # SEC fair-access: <=10 req/s
     return out
 
+def should_write(pct, min_coverage, out_exists, found_count):
+    # Never write an empty map: 0% must not overwrite/create sectors.json
+    # even when no file exists yet or --min-coverage 0 was passed.
+    return bool(found_count) and pct > 0 and (pct >= min_coverage or not out_exists)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--universe", default=os.path.join(ROOT, "data/universe.txt"))
@@ -177,7 +182,7 @@ def main():
                                 ["https://www.sec.gov/files/company_tickers.json",
                                  "https://data.sec.gov/submissions/CIK##########.json"]},
            "sectors": {t: found[t] for t in universe if t in found}}
-    if pct >= a.min_coverage or not os.path.exists(a.out):
+    if should_write(pct, a.min_coverage, os.path.exists(a.out), len(found)):
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, indent=1, ensure_ascii=False); fh.write("\n")
     else:  # never overwrite a good map with a degraded rebuild
@@ -196,7 +201,7 @@ def main():
     print("\n".join(notes))
     print(f"coverage {len(found)}/{len(universe)} = {pct}% missing={missing}")
     print("by_sector", dict(sorted(by_sector.items())))
-    if pct < a.min_coverage:
+    if pct < a.min_coverage or not found:
         print(f"FAIL coverage {pct}% < {a.min_coverage}%"); return 1
     return 0
 
