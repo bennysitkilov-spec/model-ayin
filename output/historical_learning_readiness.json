@@ -1,0 +1,163 @@
+{
+  "generated_at_utc": "2027-01-02T10:34:43.450896+00:00",
+  "baseline_walk_forward_generated_at_utc": "2027-01-01T15:17:49+00:00",
+  "test_years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "coverage": 0.9808,
+  "data_cleaning": "clean_bars(): sorted, deduplicated, finite/consistent OHLCV, as-of slice; invalid bars dropped and counted",
+  "point_in_time": {
+    "signal_uses_bars_up_to_signal_date": true,
+    "entry": "next bar open (existing walk-forward)",
+    "fundamentals_news_sector_in_historical_signal": false,
+    "universe_is_current_not_point_in_time": true,
+    "yahoo_prices_retrospectively_adjusted": true
+  },
+  "purged_walk_forward": {
+    "train_years": null,
+    "rule": "train exit_date < Jan 1 of test year; otherwise purged",
+    "folds": [
+      {
+        "test_year": 2022,
+        "train_n_x1": 2973,
+        "test_n_x1": 618
+      },
+      {
+        "test_year": 2023,
+        "train_n_x1": 2583,
+        "test_n_x1": 1198
+      },
+      {
+        "test_year": 2024,
+        "train_n_x1": 2743,
+        "test_n_x1": 1286
+      },
+      {
+        "test_year": 2025,
+        "train_n_x1": 3091,
+        "test_n_x1": 1065
+      },
+      {
+        "test_year": 2026,
+        "train_n_x1": 3496,
+        "test_n_x1": 1063
+      }
+    ]
+  },
+  "costs_model_pooled_oos": {
+    "x1": {
+      "n": 5230,
+      "expectancy_r": 0.0847,
+      "total_r": 442.95,
+      "win_rate": 0.444,
+      "profit_factor": 1.165,
+      "max_drawdown_r": 134.48,
+      "max_consecutive_losses": 32,
+      "median_r": -0.359,
+      "stdev_r": 1.2356
+    },
+    "x2": {
+      "n": 5230,
+      "expectancy_r": 0.0436,
+      "total_r": 227.87,
+      "win_rate": 0.438,
+      "profit_factor": 1.081,
+      "max_drawdown_r": 192.5,
+      "max_consecutive_losses": 32,
+      "median_r": -0.3975,
+      "stdev_r": 1.2356
+    },
+    "x3": {
+      "n": 5230,
+      "expectancy_r": 0.0024,
+      "total_r": 12.79,
+      "win_rate": 0.4304,
+      "profit_factor": 1.004,
+      "max_drawdown_r": 250.63,
+      "max_consecutive_losses": 32,
+      "median_r": -0.4419,
+      "stdev_r": 1.2357
+    }
+  },
+  "costs_breakout_only_pooled_oos": {
+    "x1": {
+      "n": 10977,
+      "expectancy_r": 0.0554,
+      "total_r": 607.6,
+      "win_rate": 0.434,
+      "profit_factor": 1.103,
+      "max_drawdown_r": 323.07,
+      "max_consecutive_losses": 77,
+      "median_r": -0.6425,
+      "stdev_r": 1.245
+    },
+    "x2": {
+      "n": 10977,
+      "expectancy_r": 0.0134,
+      "total_r": 147.32,
+      "win_rate": 0.4287,
+      "profit_factor": 1.024,
+      "max_drawdown_r": 364.04,
+      "max_consecutive_losses": 77,
+      "median_r": -0.6813,
+      "stdev_r": 1.2453
+    },
+    "x3": {
+      "n": 10977,
+      "expectancy_r": -0.0285,
+      "total_r": -312.96,
+      "win_rate": 0.4222,
+      "profit_factor": 0.951,
+      "max_drawdown_r": 486.73,
+      "max_consecutive_losses": 77,
+      "median_r": -0.7182,
+      "stdev_r": 1.2457
+    }
+  },
+  "shadow_journal": {
+    "path": "journal/shadow.csv",
+    "exists": true,
+    "rows": 51,
+    "unique_ticker_as_of_entry_rule": 51,
+    "duplicate_keys": 0,
+    "as_of_range": [
+      "2026-12-24",
+      "2026-12-31"
+    ],
+    "status": {
+      "OPEN": 37,
+      "STOPPED": 12,
+      "PENDING": 2
+    },
+    "verdict": {
+      "WATCH": 46,
+      "BREAKOUT_CANDIDATE": 3,
+      "BLOCKED_KILL_SWITCH": 2
+    },
+    "entry_rule": {
+      "close": 49,
+      "next_open": 2
+    },
+    "executed": {
+      "no": 49,
+      "0": 2
+    },
+    "closed_with_outcome_r": 12,
+    "closed_mean_outcome_r": -1.0533,
+    "point_in_time_violations": {},
+    "learning_ready": false,
+    "reason": "only 12 closed Shadow outcomes; need >= 200 before learning from Shadow"
+  },
+  "edge_verdict": "weak/fragile edge: positive but near zero after stressed costs; do not size up",
+  "limitations": [
+    "Survivorship: current universe applied to past years.",
+    "Yahoo adjusted prices are retrospective; thresholds are not true point-in-time prints.",
+    "No historical available_ts for fundamentals/news/sector, so they stay out of historical learning.",
+    "Overlapping trades across tickers: R drawdown is trade-sequence, not portfolio equity.",
+    "Shadow is a forward journal, not a substitute for purged historical OOS."
+  ]
+}
