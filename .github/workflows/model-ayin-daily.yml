@@ -21,7 +21,7 @@ jobs:
         if: github.event_name == 'schedule'
         run: |
           H=$(TZ=Asia/Jerusalem date +%H)
-          if [ "" -lt 8 ]; then echo "skip local hour $H"; echo "SKIP=1" >> $GITHUB_ENV; fi
+          if [ "$H" -lt 8 ]; then echo "skip local hour $H"; echo "SKIP=1" >> $GITHUB_ENV; fi
       - uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
         if: env.SKIP != '1'
         with: { python-version: "3.12" }
