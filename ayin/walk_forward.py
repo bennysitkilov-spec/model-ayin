@@ -32,6 +32,7 @@ from . import data
 from .execution import evaluate_trade
 from . import indicators as ind
 from .backtest import signal_at
+from .historical_learning import clean_bars
 
 BASE_COST_PCT = 0.001  # 0.10% per side, same as ayin/backtest.py
 COST_MULTIPLIERS = (1, 2, 3)
@@ -159,7 +160,7 @@ def _buy_hold(bars_by_ticker, year):
 
 def _fetch(ticker):
     try:
-        bars = data.fetch_bars(ticker, range_="10y")
+        bars, _audit = clean_bars(data.fetch_bars(ticker, range_="10y"))
         return ticker, bars, None
     except Exception as e:  # noqa: BLE001 - recorded in the report
         return ticker, None, type(e).__name__
@@ -217,6 +218,7 @@ def run(tickers, out_dir="output"):
         "universe_size": len(tickers),
         "tickers_fetched": len([t for t in tickers if t in bars_by_ticker]),
         "coverage": round(coverage, 4),
+        "data_cleaning": "clean_bars: sorted/deduped/finite consistent OHLCV; invalid dropped",
         "errors": errors,
         "folds": folds,
         "pooled_out_of_sample": {
