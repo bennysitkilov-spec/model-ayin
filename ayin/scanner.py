@@ -233,4 +233,10 @@ def apply_kill_switch(result,quote,market_closed=None,has_key=None):
 def publication_gate(results):
  statuses=[((r.get('kill_switch') or {}).get('status') if isinstance(r.get('kill_switch'),dict) else r.get('kill_switch')) for r in results]
  ok=statuses.count('OK')
- return {'publish':ok>0,'ok':ok,'total':len(statuses),'reason':'OK' if ok else 'NO_OK_KILL_SWITCH'}
+ if not any(statuses):
+  return {'publish':True,'ok':0,'total':len(statuses),'reason':'NO_CANDIDATES'}
+ if ok:
+  return {'publish':True,'ok':ok,'total':len(statuses),'reason':'OK'}
+ if all(s=='NA_MARKET_OPEN' for s in statuses if s):
+  return {'publish':True,'ok':0,'total':len(statuses),'reason':'NA_MARKET_OPEN'}
+ return {'publish':False,'ok':0,'total':len(statuses),'reason':'NO_OK_KILL_SWITCH'}
